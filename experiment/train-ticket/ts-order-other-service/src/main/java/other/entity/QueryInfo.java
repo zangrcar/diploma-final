@@ -8,19 +8,26 @@ import java.util.Date;
  * @author fdse
  */
 @Data
+@io.swagger.v3.oas.annotations.media.Schema(description = "Order query filter. loginId (account UUID) is required. When enableTravelDateQuery / enableBoughtDateQuery is true, the corresponding start/end dates must be present (otherwise the operation fails); note that the upstream travel-date filter compares against boughtDateStart. When enableStateQuery is true, state is compared with the order status.")
 public class QueryInfo {
 
     /**
      * account id
      */
+    @javax.validation.constraints.NotNull
+    @io.swagger.v3.oas.annotations.media.Schema(format = "uuid", description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.")
     private String loginId;
 
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Serialized as epoch milliseconds; on input ISO-8601 date/time strings (e.g. 2030-01-15 or 2030-01-15T08:00:00.000+0000) are also accepted.")
     private Date travelDateStart;
 
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Serialized as epoch milliseconds; on input ISO-8601 date/time strings (e.g. 2030-01-15 or 2030-01-15T08:00:00.000+0000) are also accepted.")
     private Date travelDateEnd;
 
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Serialized as epoch milliseconds; on input ISO-8601 date/time strings (e.g. 2030-01-15 or 2030-01-15T08:00:00.000+0000) are also accepted.")
     private Date boughtDateStart;
 
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Serialized as epoch milliseconds; on input ISO-8601 date/time strings (e.g. 2030-01-15 or 2030-01-15T08:00:00.000+0000) are also accepted.")
     private Date boughtDateEnd;
 
     private int state;

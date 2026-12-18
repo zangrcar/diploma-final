@@ -32,7 +32,8 @@ public class RouteController {
     }
 
     @PostMapping(path = "/routes")
-    public ResponseEntity<Response<Route>> createAndModifyRoute(@RequestBody RouteInfo createAndModifyRouteInfo, @RequestHeader HttpHeaders headers) {
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<Route>> createAndModifyRoute(@javax.validation.Valid @RequestBody RouteInfo createAndModifyRouteInfo, @RequestHeader HttpHeaders headers) {
         RouteController.LOGGER.info("Create Route id: {}", createAndModifyRouteInfo.getId());
         return ok(routeService.createAndModify(createAndModifyRouteInfo, headers));
     }

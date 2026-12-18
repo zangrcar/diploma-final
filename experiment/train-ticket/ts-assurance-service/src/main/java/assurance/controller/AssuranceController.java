@@ -51,23 +51,23 @@ public class AssuranceController {
 
     @CrossOrigin(origins = "*")
     @DeleteMapping(path = "/assurances/assuranceid/{assuranceId}")
-    public ResponseEntity<Response<UUID>> deleteAssurance(@PathVariable String assuranceId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<UUID>> deleteAssurance(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String assuranceId, @RequestHeader HttpHeaders headers) {
         AssuranceController.LOGGER.info("[Assurances Service][Delete Assurance]");
         return ok(assuranceService.deleteById(UUID.fromString(assuranceId), headers));
     }
 
     @CrossOrigin(origins = "*")
     @DeleteMapping(path = "/assurances/orderid/{orderId}")
-    public ResponseEntity<Response<UUID>> deleteAssuranceByOrderId(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<UUID>> deleteAssuranceByOrderId(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
         AssuranceController.LOGGER.info("[Assurances Service][Delete Assurance by orderId]");
         return ok(assuranceService.deleteByOrderId(UUID.fromString(orderId), headers));
     }
 
     @CrossOrigin(origins = "*")
     @PatchMapping(path = "/assurances/{assuranceId}/{orderId}/{typeIndex}")
-    public ResponseEntity<Response<Assurance>> modifyAssurance(@PathVariable String assuranceId,
-                                      @PathVariable String orderId,
-                                      @PathVariable int typeIndex, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Assurance>> modifyAssurance(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String assuranceId,
+                                      @PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId,
+                                      @PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "AssuranceType index; 1 is the only defined type, other values get a controlled failure response", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "integer", format = "int32", minimum = "1", maximum = "1")) int typeIndex, @RequestHeader HttpHeaders headers) {
         AssuranceController.LOGGER.info("[Assurances Service][Modify Assurance]");
         return ok(assuranceService.modify(assuranceId, orderId, typeIndex, headers));
     }
@@ -75,20 +75,20 @@ public class AssuranceController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/assurances/{typeIndex}/{orderId}")
-    public ResponseEntity<Response<Assurance>> createNewAssurance(@PathVariable int typeIndex, @PathVariable String orderId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Assurance>> createNewAssurance(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "AssuranceType index; 1 is the only defined type, other values get a controlled failure response", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "integer", format = "int32", minimum = "1", maximum = "1")) int typeIndex, @PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
         //Assurance
         return ok(assuranceService.create(typeIndex, orderId, headers));
     }
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/assurances/assuranceid/{assuranceId}")
-    public ResponseEntity<Response<Assurance>> getAssuranceById(@PathVariable String assuranceId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Assurance>> getAssuranceById(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String assuranceId, @RequestHeader HttpHeaders headers) {
         return ok(assuranceService.findAssuranceById(UUID.fromString(assuranceId), headers));
     }
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/assurance/orderid/{orderId}")
-    public ResponseEntity<Response<Assurance>> findAssuranceByOrderId(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Assurance>> findAssuranceByOrderId(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
         return ok(assuranceService.findAssuranceByOrderId(UUID.fromString(orderId), headers));
     }
 

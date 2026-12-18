@@ -14,7 +14,7 @@ import java.util.Date;
 @AllArgsConstructor
 public class Seat {
     @Valid
-    @NotNull
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Defaults to the current time when absent. Serialized as epoch milliseconds; ISO-8601 strings are also accepted on input.")
     private Date travelDate;
 
     @Valid
@@ -22,15 +22,12 @@ public class Seat {
     private String trainNumber;
 
     @Valid
-    @NotNull
     private String startStation;
 
     @Valid
-    @NotNull
     private String destStation;
 
     @Valid
-    @NotNull
     private int seatType;
 
     public Seat(){

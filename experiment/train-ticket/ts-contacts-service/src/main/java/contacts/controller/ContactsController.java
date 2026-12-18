@@ -42,16 +42,19 @@ public class ContactsController {
     @CrossOrigin(origins = "*")
     @PostMapping(path = "/contacts")
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<Response<Contacts>> createNewContacts(@RequestBody Contacts aci,
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<Contacts>> createNewContacts(@javax.validation.Valid @RequestBody ContactsRequest request,
                                                       @RequestHeader HttpHeaders headers) {
         ContactsController.LOGGER.info("[ContactsService][VerifyLogin] Success");
-        return new ResponseEntity<>(contactsService.create(aci, headers), HttpStatus.CREATED);
+        return new ResponseEntity<>(contactsService.create(request.toContacts(), headers), HttpStatus.CREATED);
     }
 
     @CrossOrigin(origins = "*")
     @PostMapping(path = "/contacts/admin")
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<Response<Contacts>> createNewContactsAdmin(@RequestBody Contacts aci, @RequestHeader HttpHeaders headers) {
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<Contacts>> createNewContactsAdmin(@javax.validation.Valid @RequestBody ContactsRequest request, @RequestHeader HttpHeaders headers) {
+        Contacts aci = request.toContacts();
         aci.setId(UUID.randomUUID());
         ContactsController.LOGGER.info("[ContactsService][Create Contacts In Admin]");
         return new ResponseEntity<>(contactsService.createContacts(aci, headers), HttpStatus.CREATED);
@@ -60,21 +63,23 @@ public class ContactsController {
 
     @CrossOrigin(origins = "*")
     @DeleteMapping(path = "/contacts/{contactsId}")
-    public ResponseEntity<Response<UUID>> deleteContacts(@PathVariable String contactsId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<UUID>> deleteContacts(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String contactsId, @RequestHeader HttpHeaders headers) {
         return ok(contactsService.delete(UUID.fromString(contactsId), headers));
     }
 
 
     @CrossOrigin(origins = "*")
     @PutMapping(path = "/contacts")
-    public ResponseEntity<Response<Contacts>> modifyContacts(@RequestBody Contacts info, @RequestHeader HttpHeaders headers) {
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<Contacts>> modifyContacts(@javax.validation.Valid @RequestBody ContactsRequest request, @RequestHeader HttpHeaders headers) {
+        Contacts info = request.toContacts();
         ContactsController.LOGGER.info("[Contacts Service][Modify Contacts] ContactsId: {}", info.getId());
         return ok(contactsService.modify(info, headers));
     }
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/contacts/account/{accountId}")
-    public ResponseEntity<Response<List<Contacts>>> findContactsByAccountId(@PathVariable String accountId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<List<Contacts>>> findContactsByAccountId(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String accountId, @RequestHeader HttpHeaders headers) {
         ContactsController.LOGGER.info("[Contacts Service][Find Contacts By Account Id: {}", accountId);
         ContactsController.LOGGER.info("[ContactsService][VerifyLogin] Success");
         return ok(contactsService.findContactsByAccountId(UUID.fromString(accountId), headers));
@@ -82,7 +87,7 @@ public class ContactsController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/contacts/{id}")
-    public ResponseEntity<Response<Contacts>> getContactsByContactsId(@PathVariable String id, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Contacts>> getContactsByContactsId(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String id, @RequestHeader HttpHeaders headers) {
         ContactsController.LOGGER.info("[ContactsService][Contacts Id Print] {}", id);
         ContactsController.LOGGER.info("[ContactsService][VerifyLogin] Success.");
         return ok(contactsService.findContactsById(UUID.fromString(id), headers));

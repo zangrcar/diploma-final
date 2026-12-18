@@ -1,1 +1,3 @@
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=edu.fudan.common.openapi.OpenApiNullabilityConfiguration
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=edu.fudan.common.openapi.OpenApiNullabilityConfiguration,\
+  edu.fudan.common.openapi.OpenApiValidationErrorConfiguration,\
+  edu.fudan.common.openapi.OpenApiPropertyDocumentationConfiguration

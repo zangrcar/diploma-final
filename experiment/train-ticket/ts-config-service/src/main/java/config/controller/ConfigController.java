@@ -1,6 +1,7 @@
 package config.controller;
 
 import config.entity.Config;
+import config.entity.ConfigRequest;
 import config.service.ConfigService;
 import edu.fudan.common.util.Response;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,14 +41,16 @@ public class ConfigController {
     @CrossOrigin(origins = "*")
     @PostMapping(value = "/configs")
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<Response<Config>> createConfig(@RequestBody Config info, @RequestHeader HttpHeaders headers) {
-        return new ResponseEntity<>(configService.create(info, headers), HttpStatus.CREATED);
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<Config>> createConfig(@javax.validation.Valid @RequestBody ConfigRequest request, @RequestHeader HttpHeaders headers) {
+        return new ResponseEntity<>(configService.create(request.toConfig(), headers), HttpStatus.CREATED);
     }
 
     @CrossOrigin(origins = "*")
     @PutMapping(value = "/configs")
-    public ResponseEntity<Response<Config>> updateConfig(@RequestBody Config info, @RequestHeader HttpHeaders headers) {
-        return ok(configService.update(info, headers));
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<Config>> updateConfig(@javax.validation.Valid @RequestBody ConfigRequest request, @RequestHeader HttpHeaders headers) {
+        return ok(configService.update(request.toConfig(), headers));
     }
 
 

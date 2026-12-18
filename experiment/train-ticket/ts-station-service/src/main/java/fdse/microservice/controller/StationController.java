@@ -64,7 +64,7 @@ public class StationController {
     // according to station name list --->  query all station ids
     @CrossOrigin(origins = "*")
     @PostMapping(value = "/stations/idlist")
-    public ResponseEntity<Response<List<String>>> queryForIdBatch(@RequestBody List<String> stationNameList, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<List<String>>> queryForIdBatch(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Station names; an empty list gets a controlled failure response") @RequestBody List<String> stationNameList, @RequestHeader HttpHeaders headers) {
         return ok(stationService.queryForIdBatch(stationNameList, headers));
     }
 
@@ -81,7 +81,7 @@ public class StationController {
     // according to station id list  ---> query all station names
     @CrossOrigin(origins = "*")
     @PostMapping(value = "/stations/namelist")
-    public ResponseEntity<Response<List<String>>> queryForNameBatch(@RequestBody List<String> stationIdList, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<List<String>>> queryForNameBatch(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Station ids; an empty list gets a controlled failure response") @RequestBody List<String> stationIdList, @RequestHeader HttpHeaders headers) {
         return ok(stationService.queryByIdBatch(stationIdList, headers));
     }
 

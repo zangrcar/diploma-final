@@ -15,19 +15,15 @@ import java.util.UUID;
 @Document(collection="payment")
 public class Payment {
     @Id
-    @NotNull
     @Valid
     private String id;
 
-    @NotNull
     @Valid
     private String orderId;
 
-    @NotNull
     @Valid
     private String userId;
 
-    @NotNull
     @Valid
     private String price;
 

@@ -52,7 +52,7 @@ public class UserController {
         return ok(userService.findByUserName(userName, headers));
     }
     @GetMapping("/id/{userId}")
-    public ResponseEntity<Response<User>> getUserByUserId(@PathVariable String userId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<User>> getUserByUserId(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String userId, @RequestHeader HttpHeaders headers) {
         return ok(userService.findByUserId(userId, headers));
     }
 

@@ -53,7 +53,7 @@ public class TravelController {
 
     @GetMapping(value = "/routes/{tripId}")
     @HystrixCommand(fallbackMethod = "getRouteByTripIdFallback")
-    public ResponseEntity<Response<Route>> getRouteByTripId(@PathVariable String tripId,
+    public ResponseEntity<Response<Route>> getRouteByTripId(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Trip id; ids shorter than 2 characters get a controlled failure response", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", minLength = 2)) String tripId,
                                        @RequestHeader HttpHeaders headers) {
         TravelController.LOGGER.info("[Get Route By Trip ID] TripId: {}", tripId);
         //Route
@@ -61,7 +61,7 @@ public class TravelController {
     }
 
     @PostMapping(value = "/trips/routes")
-    public ResponseEntity<Response<ArrayList<ArrayList<Trip>>>> getTripsByRouteId(@RequestBody ArrayList<String> routeIds,
+    public ResponseEntity<Response<ArrayList<ArrayList<Trip>>>> getTripsByRouteId(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Route ids; an empty list gets a controlled failure response") @RequestBody ArrayList<String> routeIds,
                                         @RequestHeader HttpHeaders headers) {
         // ArrayList<ArrayList<Trip>>
         return ok(travelService.getTripByRoute(routeIds, headers));
@@ -70,7 +70,8 @@ public class TravelController {
     @CrossOrigin(origins = "*")
     @PostMapping(value = "/trips")
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<Response<Void>> createTrip(@RequestBody TravelInfo routeIds, @RequestHeader HttpHeaders headers) {
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<Void>> createTrip(@javax.validation.Valid @RequestBody TravelInfo routeIds, @RequestHeader HttpHeaders headers) {
         // null
         return new ResponseEntity<>(travelService.create(routeIds, headers), HttpStatus.CREATED);
     }
@@ -91,7 +92,8 @@ public class TravelController {
 
     @CrossOrigin(origins = "*")
     @PutMapping(value = "/trips")
-    public ResponseEntity<Response<Trip>> updateTrip(@RequestBody TravelInfo info, @RequestHeader HttpHeaders headers) {
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<Trip>> updateTrip(@javax.validation.Valid @RequestBody TravelInfo info, @RequestHeader HttpHeaders headers) {
         // Trip
         return ok(travelService.update(info, headers));
     }
@@ -136,7 +138,8 @@ public class TravelController {
     @CrossOrigin(origins = "*")
     @PostMapping(value = "/trip_detail")
     @HystrixCommand(fallbackMethod = "getTripAllDetailInfoFallback")
-    public ResponseEntity<Response<TripAllDetail>> getTripAllDetailInfo(@RequestBody TripAllDetailInfo gtdi, @RequestHeader HttpHeaders headers) {
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<TripAllDetail>> getTripAllDetailInfo(@javax.validation.Valid @RequestBody TripAllDetailInfo gtdi, @RequestHeader HttpHeaders headers) {
         // TripAllDetailInfo
         // TripAllDetail tripAllDetail
         return ok(travelService.getTripAllDetailInfo(gtdi, headers));

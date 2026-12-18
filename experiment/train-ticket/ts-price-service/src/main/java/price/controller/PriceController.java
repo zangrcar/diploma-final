@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import price.entity.PriceConfig;
+import price.entity.PriceConfigRequest;
 import price.service.PriceService;
 import java.util.List;
 
@@ -41,9 +42,10 @@ public class PriceController {
 
     @PostMapping(value = "/prices")
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<Response<PriceConfig>> create(@RequestBody PriceConfig info,
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<PriceConfig>> create(@javax.validation.Valid @RequestBody PriceConfigRequest request,
                                 @RequestHeader HttpHeaders headers) {
-        return new ResponseEntity<>(service.createNewPriceConfig(info, headers), HttpStatus.CREATED);
+        return new ResponseEntity<>(service.createNewPriceConfig(request.toPriceConfig(), headers), HttpStatus.CREATED);
     }
 
     @DeleteMapping(value = "/prices")
@@ -52,7 +54,8 @@ public class PriceController {
     }
 
     @PutMapping(value = "/prices")
-    public ResponseEntity<Response<PriceConfig>> update(@RequestBody PriceConfig info, @RequestHeader HttpHeaders headers) {
-        return ok(service.updatePriceConfig(info, headers));
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<PriceConfig>> update(@javax.validation.Valid @RequestBody PriceConfigRequest request, @RequestHeader HttpHeaders headers) {
+        return ok(service.updatePriceConfig(request.toPriceConfig(), headers));
     }
 }

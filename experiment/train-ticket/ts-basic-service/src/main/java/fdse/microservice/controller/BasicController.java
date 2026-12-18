@@ -36,7 +36,8 @@ public class BasicController {
 
     @PostMapping(value = "/basic/travel")
     @HystrixCommand(fallbackMethod = "queryForTravelFallback")
-    public ResponseEntity<Response<TravelResult>> queryForTravel(@RequestBody Travel info, @RequestHeader HttpHeaders headers) {
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<TravelResult>> queryForTravel(@javax.validation.Valid @RequestBody Travel info, @RequestHeader HttpHeaders headers) {
         // TravelResult
         return ok(service.queryForTravel(info, headers));
     }

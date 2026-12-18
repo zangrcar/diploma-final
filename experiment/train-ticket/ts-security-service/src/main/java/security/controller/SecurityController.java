@@ -57,7 +57,7 @@ public class SecurityController {
 
     @CrossOrigin(origins = "*")
     @DeleteMapping(path = "/securityConfigs/{id}")
-    public ResponseEntity<Response<String>> delete(@PathVariable String id, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<String>> delete(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String id, @RequestHeader HttpHeaders headers) {
         SecurityController.LOGGER.info("[Security Service][Delete] Id: {}", id);
         return ok(securityService.deleteSecurityConfig(id, headers));
     }
@@ -67,7 +67,7 @@ public class SecurityController {
     @HystrixCommand(fallbackMethod = "checkFallback", commandProperties = {
             @HystrixProperty(name = "execution.isolation.thread.timeoutInMilliseconds", value = "5000")
     })
-    public ResponseEntity<Response<String>> check(@PathVariable String accountId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<String>> check(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String accountId, @RequestHeader HttpHeaders headers) {
         SecurityController.LOGGER.info("[Security Service][Check Security] Check Account Id: {}", accountId);
         return ok(securityService.check(accountId, headers));
     }

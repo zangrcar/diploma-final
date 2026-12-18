@@ -16,6 +16,7 @@ import java.util.UUID;
 public class PriceConfig {
 
     @Id
+    @io.swagger.v3.oas.annotations.media.Schema(requiredMode = io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED, description = "Lookup key; DELETE /prices uses only this property")
     private UUID id;
 
     private String trainType;

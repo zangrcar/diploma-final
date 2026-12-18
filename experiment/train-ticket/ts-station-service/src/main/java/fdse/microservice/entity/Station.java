@@ -12,12 +12,12 @@ import java.util.UUID;
 @Document(collection="station")
 public class Station {
     @Valid
-    @NotNull
     @Id
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Generated random UUID string when absent")
     private String id;
 
     @Valid
-    @NotNull
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Defaults to the empty string when absent")
     private String name;
 
     private int stayTime;

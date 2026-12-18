@@ -7,6 +7,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import train.entity.TrainType;
+import train.entity.TrainTypeRequest;
 import train.service.TrainService;
 
 import java.util.List;
@@ -29,7 +30,9 @@ public class TrainController {
 
     @CrossOrigin(origins = "*")
     @PostMapping(value = "/trains")
-    public ResponseEntity<Response<TrainType>> create(@RequestBody TrainType trainType, @RequestHeader HttpHeaders headers) {
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<TrainType>> create(@javax.validation.Valid @RequestBody TrainTypeRequest request, @RequestHeader HttpHeaders headers) {
+        TrainType trainType = request.toTrainType();
         boolean isCreateSuccess = trainService.create(trainType, headers);
         if (isCreateSuccess) {
             return ok(new Response<TrainType>(1, "create success", null));

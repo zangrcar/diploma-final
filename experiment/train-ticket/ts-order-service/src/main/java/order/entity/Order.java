@@ -20,12 +20,15 @@ public class Order {
     @Id
     private UUID id;
 
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Defaults to the current time when absent. Serialized as epoch milliseconds; ISO-8601 strings are also accepted on input.")
     private Date boughtDate;
 
 
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Defaults to 123456789 ms when absent. Serialized as epoch milliseconds; ISO-8601 strings are also accepted on input.")
     private Date travelDate;
 
 
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Serialized as epoch milliseconds; on input ISO-8601 date/time strings (e.g. 2030-01-15 or 2030-01-15T08:00:00.000+0000) are also accepted.")
     private Date travelTime;
 
     /**
@@ -42,20 +45,28 @@ public class Order {
 
     private String contactsDocumentNumber;
 
+    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "G1235")
     private String trainNumber;
 
+    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "5")
     private int coachNumber;
 
+    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "2")
     private int seatClass;
 
+    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "1")
     private String seatNumber;
 
+    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "shanghai")
     private String from;
 
+    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "taiyuan")
     private String to;
 
+    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "1")
     private int status;
 
+    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "0.0")
     private String price;
 
 

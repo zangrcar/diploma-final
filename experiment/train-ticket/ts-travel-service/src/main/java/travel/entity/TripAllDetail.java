@@ -9,6 +9,7 @@ import lombok.Data;
 public class TripAllDetail {
     private TripResponse tripResponse;
 
+    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the trip does not exist or has no seat information")
     private Trip trip;
 
     public TripAllDetail() {

@@ -40,7 +40,8 @@ public class InsidePaymentController {
 
     @PostMapping(value = "/inside_payment")
     @HystrixCommand(fallbackMethod = "payFallback")
-    public ResponseEntity<Response<Void>> pay(@RequestBody PaymentInfo info, @RequestHeader HttpHeaders headers) {
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<Void>> pay(@javax.validation.Valid @RequestBody PaymentInfo info, @RequestHeader HttpHeaders headers) {
         InsidePaymentController.LOGGER.info("[Inside Payment Service][Pay] Pay for: {}", info.getOrderId());
         return ok(service.pay(info, headers));
     }
@@ -73,8 +74,9 @@ public class InsidePaymentController {
 
     @PostMapping(value = "/inside_payment/difference")
     @HystrixCommand(fallbackMethod = "payDifferenceFallback")
-    public ResponseEntity<Response<Void>> payDifference(@RequestBody PaymentInfo info, @RequestHeader HttpHeaders headers) {
-        return ok(service.payDifference(info, headers));
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<Void>> payDifference(@javax.validation.Valid @RequestBody PaymentDifferenceInfo info, @RequestHeader HttpHeaders headers) {
+        return ok(service.payDifference(info.toPaymentInfo(), headers));
     }
 
     @GetMapping(value = "/inside_payment/money")
@@ -86,7 +88,7 @@ public class InsidePaymentController {
         return ResponseEntity.ok(new Response<Void>());
     }
 
-    private ResponseEntity<Response<Void>> payDifferenceFallback(@RequestBody PaymentInfo info, @RequestHeader HttpHeaders headers) {
+    private ResponseEntity<Response<Void>> payDifferenceFallback(@RequestBody PaymentDifferenceInfo info, @RequestHeader HttpHeaders headers) {
         return ResponseEntity.ok(new Response<Void>());
     }
 }

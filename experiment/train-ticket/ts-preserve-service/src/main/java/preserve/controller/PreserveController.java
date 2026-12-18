@@ -37,7 +37,8 @@ public class PreserveController {
     @HystrixCommand(fallbackMethod = "preserveFallback", commandProperties = {
             @HystrixProperty(name = "execution.isolation.thread.timeoutInMilliseconds", value = "5000")
     })
-    public ResponseEntity<Response<String>> preserve(@RequestBody OrderTicketsInfo oti,
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<String>> preserve(@javax.validation.Valid @RequestBody OrderTicketsInfo oti,
                                @RequestHeader HttpHeaders headers) {
         PreserveController.LOGGER.info("[Preserve Service][Preserve] Account  order from {} -----> {} at {}", oti.getFrom(), oti.getTo(), oti.getDate());
         return ok(preserveService.preserve(oti, headers));

@@ -13,13 +13,14 @@ public class Trip {
 
     @Valid
     @NotNull
+    @javax.validation.constraints.Size(min = 1)
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Train type id; absent defaults to the empty string and is rejected")
     private String trainTypeId;
 
     private String routeId;
 
     //-------------------------------The following variables are temporarily disabled-----------------------
     @Valid
-    @NotNull
     private String startingStationId;
 
     //Intermediate stops. In the initial version, there was only one stop, that is, only one stop and one terminal. In the later version, the stops were expanded to several stops.
@@ -27,15 +28,14 @@ public class Trip {
     private String stationsId;
 
     @Valid
-    @NotNull
     private String terminalStationId;
 
     @Valid
-    @NotNull
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Serialized as epoch milliseconds; on input ISO-8601 date/time strings (e.g. 2030-01-15 or 2030-01-15T08:00:00.000+0000) are also accepted.")
     private Date startingTime;
 
     @Valid
-    @NotNull
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Serialized as epoch milliseconds; on input ISO-8601 date/time strings (e.g. 2030-01-15 or 2030-01-15T08:00:00.000+0000) are also accepted.")
     private Date endTime;
 
     public Trip(TripId tripId, String trainTypeId, String startingStationId, String stationsId, String terminalStationId, Date startingTime, Date endTime) {

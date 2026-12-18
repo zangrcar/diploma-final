@@ -58,7 +58,8 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @PostMapping(path = "/order/query")
-    public ResponseEntity<Response<java.util.List<Order>>> queryOrders(@RequestBody OrderInfo qi,
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<java.util.List<Order>>> queryOrders(@javax.validation.Valid @RequestBody OrderInfo qi,
                                   @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Query Orders] Query Orders for {}", qi.getLoginId());
         OrderController.LOGGER.info("[Order Other Service][Verify Login] Success");
@@ -70,7 +71,8 @@ public class OrderController {
     @HystrixCommand(fallbackMethod = "queryOrdersForRefreshFallback", commandProperties = {
             @HystrixProperty(name = "execution.isolation.thread.timeoutInMilliseconds", value = "5000")
     })
-    public ResponseEntity<Response<java.util.List<Order>>> queryOrdersForRefresh(@RequestBody OrderInfo qi,
+    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+    public ResponseEntity<Response<java.util.List<Order>>> queryOrdersForRefresh(@javax.validation.Valid @RequestBody OrderInfo qi,
                                             @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Query Orders] Query Orders for {}", qi.getLoginId());
         return ok(orderService.queryOrdersForRefresh(qi, qi.getLoginId(), headers));
@@ -78,7 +80,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/order/{travelDate}/{trainNumber}")
-    public ResponseEntity<Response<SoldTicket>> calculateSoldTicket(@PathVariable Date travelDate, @PathVariable String trainNumber,
+    public ResponseEntity<Response<SoldTicket>> calculateSoldTicket(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "java.util.Date bound from the path with Date#parse syntax, e.g. 'Wed Jan 15 00:00:00 GMT 2030'; epoch milliseconds are rejected.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string")) Date travelDate, @PathVariable String trainNumber,
                                           @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Calculate Sold Tickets] Date: {} TrainNumber: {}", travelDate, trainNumber);
         return ok(orderService.queryAlreadySoldOrders(travelDate, trainNumber, headers));
@@ -86,7 +88,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/order/price/{orderId}")
-    public ResponseEntity<Response<String>> getOrderPrice(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<String>> getOrderPrice(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Get Order Price] Order Id: {}", orderId);
         // String
         return ok(orderService.getOrderPrice(orderId, headers));
@@ -95,7 +97,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/order/orderPay/{orderId}")
-    public ResponseEntity<Response<Order>> payOrder(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Order>> payOrder(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Pay Order] Order Id: {}", orderId);
         // Order
         return ok(orderService.payOrder(orderId, headers));
@@ -103,7 +105,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/order/{orderId}")
-    public ResponseEntity<Response<Order>> getOrderById(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Order>> getOrderById(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Get Order By Id] Order Id: {}", orderId);
         // Order
         return ok(orderService.getOrderById(orderId, headers));
@@ -111,7 +113,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/order/status/{orderId}/{status}")
-    public ResponseEntity<Response<Order>> modifyOrder(@PathVariable String orderId, @PathVariable int status, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Order>> modifyOrder(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @PathVariable int status, @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Modify Order Status] Order Id: {}", orderId);
         // Order
         return ok(orderService.modifyOrder(orderId, status, headers));
@@ -120,7 +122,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/order/security/{checkDate}/{accountId}")
-    public ResponseEntity<Response<OrderSecurity>> securityInfoCheck(@PathVariable Date checkDate, @PathVariable String accountId,
+    public ResponseEntity<Response<OrderSecurity>> securityInfoCheck(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "java.util.Date bound from the path with Date#parse syntax, e.g. 'Wed Jan 15 00:00:00 GMT 2030'; epoch milliseconds are rejected.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string")) Date checkDate, @PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String accountId,
                                         @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Security Info Get] {}", accountId);
         return ok(orderService.checkSecurityAboutOrder(checkDate, accountId, headers));
@@ -146,7 +148,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @DeleteMapping(path = "/order/{orderId}")
-    public ResponseEntity<Response<Order>> deleteOrder(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Order>> deleteOrder(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Delete Order] Order Id: {}", orderId);
         // Order
         return ok(orderService.deleteOrder(orderId, headers));
