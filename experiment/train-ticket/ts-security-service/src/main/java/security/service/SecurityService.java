@@ -4,19 +4,21 @@ import edu.fudan.common.util.Response;
 import org.springframework.http.HttpHeaders;
 import security.entity.*;
 
+import java.util.List;
+
 /**
  * @author fdse
  */
 public interface SecurityService {
 
-    Response findAllSecurityConfig(HttpHeaders headers);
+    Response<List<SecurityConfig>> findAllSecurityConfig(HttpHeaders headers);
 
-    Response addNewSecurityConfig(SecurityConfig info, HttpHeaders headers);
+    Response<SecurityConfig> addNewSecurityConfig(SecurityConfig info, HttpHeaders headers);
 
-    Response modifySecurityConfig(SecurityConfig info, HttpHeaders headers);
+    Response<SecurityConfig> modifySecurityConfig(SecurityConfig info, HttpHeaders headers);
 
-    Response deleteSecurityConfig(String id, HttpHeaders headers);
+    Response<String> deleteSecurityConfig(String id, HttpHeaders headers);
 
-    Response check(String accountId, HttpHeaders headers);
+    Response<String> check(String accountId, HttpHeaders headers);
 
 }

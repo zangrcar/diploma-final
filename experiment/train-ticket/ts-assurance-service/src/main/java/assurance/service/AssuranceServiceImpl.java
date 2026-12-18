@@ -25,7 +25,7 @@ public class AssuranceServiceImpl implements AssuranceService {
     private static final Logger LOGGER = LoggerFactory.getLogger(AssuranceServiceImpl.class);
 
     @Override
-    public Response findAssuranceById(UUID id, HttpHeaders headers) {
+    public Response<Assurance> findAssuranceById(UUID id, HttpHeaders headers) {
         Assurance assurance = assuranceRepository.findById(id);
         if (assurance == null) {
             return new Response<>(0, "No Conotent by this id", null);
@@ -35,7 +35,7 @@ public class AssuranceServiceImpl implements AssuranceService {
     }
 
     @Override
-    public Response findAssuranceByOrderId(UUID orderId, HttpHeaders headers) {
+    public Response<Assurance> findAssuranceByOrderId(UUID orderId, HttpHeaders headers) {
         Assurance assurance = assuranceRepository.findByOrderId(orderId);
         if (assurance == null) {
             return new Response<>(0, "No Content by this orderId", null);
@@ -45,7 +45,7 @@ public class AssuranceServiceImpl implements AssuranceService {
     }
 
     @Override
-    public Response create(int typeIndex, String orderId, HttpHeaders headers) {
+    public Response<Assurance> create(int typeIndex, String orderId, HttpHeaders headers) {
         Assurance a = assuranceRepository.findByOrderId(UUID.fromString(orderId));
         AssuranceType at = AssuranceType.getTypeByIndex(typeIndex);
         if (a != null) {
@@ -63,7 +63,7 @@ public class AssuranceServiceImpl implements AssuranceService {
     }
 
     @Override
-    public Response deleteById(UUID assuranceId, HttpHeaders headers) {
+    public Response<UUID> deleteById(UUID assuranceId, HttpHeaders headers) {
         assuranceRepository.deleteById(assuranceId);
         Assurance a = assuranceRepository.findById(assuranceId);
         if (a == null) {
@@ -76,7 +76,7 @@ public class AssuranceServiceImpl implements AssuranceService {
     }
 
     @Override
-    public Response deleteByOrderId(UUID orderId, HttpHeaders headers) {
+    public Response<UUID> deleteByOrderId(UUID orderId, HttpHeaders headers) {
         assuranceRepository.removeAssuranceByOrderId(orderId);
         Assurance isExistAssurace = assuranceRepository.findByOrderId(orderId);
         if (isExistAssurace == null) {
@@ -89,9 +89,9 @@ public class AssuranceServiceImpl implements AssuranceService {
     }
 
     @Override
-    public Response modify(String assuranceId, String orderId, int typeIndex, HttpHeaders headers) {
-        Response oldAssuranceResponse = findAssuranceById(UUID.fromString(assuranceId), headers);
-        Assurance oldAssurance = (Assurance) oldAssuranceResponse.getData();
+    public Response<Assurance> modify(String assuranceId, String orderId, int typeIndex, HttpHeaders headers) {
+        Response<Assurance> oldAssuranceResponse = findAssuranceById(UUID.fromString(assuranceId), headers);
+        Assurance oldAssurance = oldAssuranceResponse.getData();
         if (oldAssurance == null) {
             AssuranceServiceImpl.LOGGER.info("[Assurance-Modify-Service][ModifyAssurance] Fail.Assurance not found.");
             return new Response<>(0, "Fail.Assurance not found.", null);
@@ -110,7 +110,7 @@ public class AssuranceServiceImpl implements AssuranceService {
     }
 
     @Override
-    public Response getAllAssurances(HttpHeaders headers) {
+    public Response<List<PlainAssurance>> getAllAssurances(HttpHeaders headers) {
         List<Assurance> as = assuranceRepository.findAll();
         if (as != null && !as.isEmpty()) {
             ArrayList<PlainAssurance> result = new ArrayList<>();
@@ -130,7 +130,7 @@ public class AssuranceServiceImpl implements AssuranceService {
     }
 
     @Override
-    public Response getAllAssuranceTypes(HttpHeaders headers) {
+    public Response<List<AssuranceTypeBean>> getAllAssuranceTypes(HttpHeaders headers) {
 
         List<AssuranceTypeBean> atlist = new ArrayList<>();
         for (AssuranceType at : AssuranceType.values()) {

@@ -8,22 +8,22 @@ import java.util.List;
 
 public interface StationService {
     //CRUD
-    Response create(Station info, HttpHeaders headers);
+    Response<Station> create(Station info, HttpHeaders headers);
 
     boolean exist(String stationName, HttpHeaders headers);
 
-    Response update(Station info, HttpHeaders headers);
+    Response<Station> update(Station info, HttpHeaders headers);
 
-    Response delete(Station info, HttpHeaders headers);
+    Response<Station> delete(Station info, HttpHeaders headers);
 
-    Response query(HttpHeaders headers);
+    Response<List<Station>> query(HttpHeaders headers);
 
-    Response queryForId(String stationName, HttpHeaders headers);
+    Response<String> queryForId(String stationName, HttpHeaders headers);
 
-    Response queryForIdBatch(List<String> nameList, HttpHeaders headers);
+    Response<List<String>> queryForIdBatch(List<String> nameList, HttpHeaders headers);
 
-    Response queryById(String stationId, HttpHeaders headers);
+    Response<String> queryById(String stationId, HttpHeaders headers);
 
-    Response queryByIdBatch(List<String> stationIdList, HttpHeaders headers);
+    Response<List<String>> queryByIdBatch(List<String> stationIdList, HttpHeaders headers);
 
 }

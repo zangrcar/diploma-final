@@ -28,7 +28,7 @@ public class PriceServiceImpl implements PriceService {
     String noThatConfig = "No that config";
 
     @Override
-    public Response createNewPriceConfig(PriceConfig createAndModifyPriceConfig, HttpHeaders headers) {
+    public Response<PriceConfig> createNewPriceConfig(PriceConfig createAndModifyPriceConfig, HttpHeaders headers) {
         PriceServiceImpl.LOGGER.info("[Price Service][Create New Price Config]");
         PriceConfig priceConfig = null;
         // create
@@ -63,7 +63,7 @@ public class PriceServiceImpl implements PriceService {
     }
 
     @Override
-    public Response findByRouteIdAndTrainType(String routeId, String trainType, HttpHeaders headers) {
+    public Response<PriceConfig> findByRouteIdAndTrainType(String routeId, String trainType, HttpHeaders headers) {
         PriceServiceImpl.LOGGER.info("[Price Service][Find By Route And Train Type] Rote: {}   Train Type: {}", routeId, trainType);
         PriceConfig priceConfig = priceConfigRepository.findByRouteIdAndTrainType(routeId, trainType);
         PriceServiceImpl.LOGGER.info("[Price Service][Find By Route Id And Train Type]");
@@ -77,7 +77,7 @@ public class PriceServiceImpl implements PriceService {
 
 
     @Override
-    public Response findAllPriceConfig(HttpHeaders headers) {
+    public Response<List<PriceConfig>> findAllPriceConfig(HttpHeaders headers) {
         List<PriceConfig> list = priceConfigRepository.findAll();
         if (list == null) {
             list = new ArrayList<>();
@@ -92,7 +92,7 @@ public class PriceServiceImpl implements PriceService {
     }
 
     @Override
-    public Response deletePriceConfig(PriceConfig c, HttpHeaders headers) {
+    public Response<PriceConfig> deletePriceConfig(PriceConfig c, HttpHeaders headers) {
         PriceConfig priceConfig = priceConfigRepository.findById(c.getId());
         if (priceConfig == null) {
             return new Response<>(0, noThatConfig, null);
@@ -109,7 +109,7 @@ public class PriceServiceImpl implements PriceService {
     }
 
     @Override
-    public Response updatePriceConfig(PriceConfig c, HttpHeaders headers) {
+    public Response<PriceConfig> updatePriceConfig(PriceConfig c, HttpHeaders headers) {
         PriceConfig priceConfig = priceConfigRepository.findById(c.getId());
         if (priceConfig == null) {
             return new Response<>(0, noThatConfig, null);

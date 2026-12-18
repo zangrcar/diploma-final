@@ -1,8 +1,11 @@
 package com.trainticket.service;
 
+import com.trainticket.entity.Money;
 import com.trainticket.entity.Payment;
 import edu.fudan.common.util.Response;
 import org.springframework.http.HttpHeaders;
+
+import java.util.List;
 
 /**
  * @author Chenjie
@@ -10,11 +13,11 @@ import org.springframework.http.HttpHeaders;
  */
 public interface PaymentService {
 
-    Response pay(Payment info, HttpHeaders headers);
+    Response<Void> pay(Payment info, HttpHeaders headers);
 
-    Response addMoney(Payment info, HttpHeaders headers);
+    Response<Money> addMoney(Payment info, HttpHeaders headers);
 
-    Response query(HttpHeaders headers);
+    Response<List<Payment>> query(HttpHeaders headers);
 
     void initPayment(Payment payment,HttpHeaders headers);
 

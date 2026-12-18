@@ -36,7 +36,7 @@ public class InsidePaymentServiceImpl implements InsidePaymentService {
     private static final Logger LOGGER = LoggerFactory.getLogger(InsidePaymentServiceImpl.class);
 
     @Override
-    public Response pay(PaymentInfo info, HttpHeaders headers) {
+    public Response<Void> pay(PaymentInfo info, HttpHeaders headers) {
 
         String userId = info.getUserId();
 
@@ -126,7 +126,7 @@ public class InsidePaymentServiceImpl implements InsidePaymentService {
     }
 
     @Override
-    public Response createAccount(AccountInfo info, HttpHeaders headers) {
+    public Response<Void> createAccount(AccountInfo info, HttpHeaders headers) {
         List<Money> list = addMoneyRepository.findByUserId(info.getUserId());
         if (list.isEmpty()) {
             Money addMoney = new Money();
@@ -141,7 +141,7 @@ public class InsidePaymentServiceImpl implements InsidePaymentService {
     }
 
     @Override
-    public Response addMoney(String userId, String money, HttpHeaders headers) {
+    public Response<Void> addMoney(String userId, String money, HttpHeaders headers) {
         if (addMoneyRepository.findByUserId(userId) != null) {
             Money addMoney = new Money();
             addMoney.setUserId(userId);
@@ -155,7 +155,7 @@ public class InsidePaymentServiceImpl implements InsidePaymentService {
     }
 
     @Override
-    public Response queryAccount(HttpHeaders headers) {
+    public Response<List<Balance>> queryAccount(HttpHeaders headers) {
         List<Balance> result = new ArrayList<>();
         List<Money> list = addMoneyRepository.findAll();
         Iterator<Money> ite = list.iterator();
@@ -216,7 +216,7 @@ public class InsidePaymentServiceImpl implements InsidePaymentService {
     }
 
     @Override
-    public Response queryPayment(HttpHeaders headers) {
+    public Response<List<Payment>> queryPayment(HttpHeaders headers) {
         List<Payment> payments = paymentRepository.findAll();
         if (payments != null && !payments.isEmpty()) {
             return new Response<>(1, "Query Payment Success", payments);
@@ -226,7 +226,7 @@ public class InsidePaymentServiceImpl implements InsidePaymentService {
     }
 
     @Override
-    public Response drawBack(String userId, String money, HttpHeaders headers) {
+    public Response<Void> drawBack(String userId, String money, HttpHeaders headers) {
         if (addMoneyRepository.findByUserId(userId) != null) {
             Money addMoney = new Money();
             addMoney.setUserId(userId);
@@ -240,7 +240,7 @@ public class InsidePaymentServiceImpl implements InsidePaymentService {
     }
 
     @Override
-    public Response payDifference(PaymentInfo info, HttpHeaders headers) {
+    public Response<Void> payDifference(PaymentInfo info, HttpHeaders headers) {
 
         String userId = info.getUserId();
 
@@ -298,7 +298,7 @@ public class InsidePaymentServiceImpl implements InsidePaymentService {
     }
 
     @Override
-    public Response queryAddMoney(HttpHeaders headers) {
+    public Response<Void> queryAddMoney(HttpHeaders headers) {
         List<Money> monies = addMoneyRepository.findAll();
         if (monies != null && !monies.isEmpty()) {
             return new Response<>(1, "Query Money Success", null);

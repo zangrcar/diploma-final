@@ -4,6 +4,7 @@ import contacts.entity.*;
 import edu.fudan.common.util.Response;
 import org.springframework.http.HttpHeaders;
 
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -18,7 +19,7 @@ public interface ContactsService {
      * @param headers headers
      * @return Reaponse
      */
-    Response createContacts(Contacts contacts, HttpHeaders headers);
+    Response<Contacts> createContacts(Contacts contacts, HttpHeaders headers);
 
     /**
      * create
@@ -27,7 +28,7 @@ public interface ContactsService {
      * @param headers headers
      * @return Reaponse
      */
-    Response create(Contacts addContacts, HttpHeaders headers);
+    Response<Contacts> create(Contacts addContacts, HttpHeaders headers);
 
     /**
      * delete
@@ -36,7 +37,7 @@ public interface ContactsService {
      * @param headers headers
      * @return Reaponse
      */
-    Response delete(UUID contactsId, HttpHeaders headers);
+    Response<UUID> delete(UUID contactsId, HttpHeaders headers);
 
     /**
      * modify
@@ -45,7 +46,7 @@ public interface ContactsService {
      * @param headers headers
      * @return Reaponse
      */
-    Response modify(Contacts contacts, HttpHeaders headers);
+    Response<Contacts> modify(Contacts contacts, HttpHeaders headers);
 
     /**
      * get all contacts
@@ -53,7 +54,7 @@ public interface ContactsService {
      * @param headers headers
      * @return Reaponse
      */
-    Response getAllContacts(HttpHeaders headers);
+    Response<List<Contacts>> getAllContacts(HttpHeaders headers);
 
     /**
      * find contacts by id
@@ -62,7 +63,7 @@ public interface ContactsService {
      * @param headers headers
      * @return Reaponse
      */
-    Response findContactsById(UUID id, HttpHeaders headers);
+    Response<Contacts> findContactsById(UUID id, HttpHeaders headers);
 
     /**
      * find contacts by account id
@@ -71,6 +72,6 @@ public interface ContactsService {
      * @param headers headers
      * @return Reaponse
      */
-    Response findContactsByAccountId(UUID accountId, HttpHeaders headers);
+    Response<List<Contacts>> findContactsByAccountId(UUID accountId, HttpHeaders headers);
 
 }

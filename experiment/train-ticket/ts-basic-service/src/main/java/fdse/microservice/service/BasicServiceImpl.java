@@ -29,9 +29,9 @@ public class BasicServiceImpl implements BasicService {
     private static final Logger LOGGER = LoggerFactory.getLogger(BasicServiceImpl.class);
 
     @Override
-    public Response queryForTravel(Travel info, HttpHeaders headers) {
+    public Response<TravelResult> queryForTravel(Travel info, HttpHeaders headers) {
 
-        Response response = new Response<>();
+        Response<TravelResult> response = new Response<>();
         TravelResult result = new TravelResult();
         result.setStatus(true);
         response.setStatus(1);
@@ -62,8 +62,8 @@ public class BasicServiceImpl implements BasicService {
         Route route = getRouteByRouteId(routeId, headers);
         PriceConfig priceConfig = queryPriceConfigByRouteIdAndTrainType(routeId, trainTypeString, headers);
 
-        String startingPlaceId = (String) queryForStationId(info.getStartingPlace(), headers).getData();
-        String endPlaceId = (String) queryForStationId(info.getEndPlace(), headers).getData();
+        String startingPlaceId = queryForStationId(info.getStartingPlace(), headers).getData();
+        String endPlaceId = queryForStationId(info.getEndPlace(), headers).getData();
 
         log.info("startingPlaceId : " + startingPlaceId + "endPlaceId : " + endPlaceId);
 
@@ -104,14 +104,15 @@ public class BasicServiceImpl implements BasicService {
 
 
     @Override
-    public Response queryForStationId(String stationName, HttpHeaders headers) {
+    public Response<String> queryForStationId(String stationName, HttpHeaders headers) {
         BasicServiceImpl.LOGGER.info("[Basic Information Service][Query For Station Id] Station Id: {}", stationName);
         HttpEntity requestEntity = new HttpEntity( headers);
-        ResponseEntity<Response> re = restTemplate.exchange(
+        ResponseEntity<Response<String>> re = restTemplate.exchange(
                 "http://ts-station-service:12345/api/v1/stationservice/stations/id/" + stationName,
                 HttpMethod.GET,
                 requestEntity,
-                Response.class);
+                new org.springframework.core.ParameterizedTypeReference<Response<String>>() {
+                });
         return  re.getBody();
     }
 

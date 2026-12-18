@@ -31,7 +31,7 @@ public class CancelServiceImpl implements CancelService {
     String orderStatusCancelNotPermitted = "Order Status Cancel Not Permitted";
 
     @Override
-    public Response cancelOrder(String orderId, String loginId, HttpHeaders headers) {
+    public Response<Void> cancelOrder(String orderId, String loginId, HttpHeaders headers) {
 
         Response<Order> orderResult = getOrderByIdFromOrder(orderId, headers);
         if (orderResult.getStatus() == 1) {
@@ -139,7 +139,7 @@ public class CancelServiceImpl implements CancelService {
     }
 
     @Override
-    public Response calculateRefund(String orderId, HttpHeaders headers) {
+    public Response<String> calculateRefund(String orderId, HttpHeaders headers) {
 
         Response<Order> orderResult = getOrderByIdFromOrder(orderId, headers);
         if (orderResult.getStatus() == 1) {

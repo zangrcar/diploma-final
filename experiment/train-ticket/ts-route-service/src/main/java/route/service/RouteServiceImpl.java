@@ -27,7 +27,7 @@ public class RouteServiceImpl implements RouteService {
     String success = "Success";
 
     @Override
-    public Response createAndModify(RouteInfo info, HttpHeaders headers) {
+    public Response<Route> createAndModify(RouteInfo info, HttpHeaders headers) {
         RouteServiceImpl.LOGGER.info("Create And Modify Start: {} End: {}", info.getStartStation(), info.getEndStation());
 
         String[] stations = info.getStationList().split(",");
@@ -73,7 +73,7 @@ public class RouteServiceImpl implements RouteService {
     }
 
     @Override
-    public Response deleteRoute(String routeId, HttpHeaders headers) {
+    public Response<String> deleteRoute(String routeId, HttpHeaders headers) {
         routeRepository.removeRouteById(routeId);
         Route route = routeRepository.findById(routeId);
         if (route == null) {
@@ -84,7 +84,7 @@ public class RouteServiceImpl implements RouteService {
     }
 
     @Override
-    public Response getRouteById(String routeId, HttpHeaders headers) {
+    public Response<Route> getRouteById(String routeId, HttpHeaders headers) {
         Route route = routeRepository.findById(routeId);
         if (route == null) {
             return new Response<>(0, "No content with the routeId", null);
@@ -95,7 +95,7 @@ public class RouteServiceImpl implements RouteService {
     }
 
     @Override
-    public Response getRouteByStartAndTerminal(String startId, String terminalId, HttpHeaders headers) {
+    public Response<List<Route>> getRouteByStartAndTerminal(String startId, String terminalId, HttpHeaders headers) {
         ArrayList<Route> routes = routeRepository.findAll();
         RouteServiceImpl.LOGGER.info("[Route Service] Find All: {}", routes.size());
         List<Route> resultList = new ArrayList<>();
@@ -114,7 +114,7 @@ public class RouteServiceImpl implements RouteService {
     }
 
     @Override
-    public Response getAllRoutes(HttpHeaders headers) {
+    public Response<List<Route>> getAllRoutes(HttpHeaders headers) {
         ArrayList<Route> routes = routeRepository.findAll();
         if (routes != null && !routes.isEmpty()) {
             return new Response<>(1, success, routes);

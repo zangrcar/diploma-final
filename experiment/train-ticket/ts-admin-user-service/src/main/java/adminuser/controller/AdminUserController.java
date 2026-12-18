@@ -9,6 +9,7 @@ import edu.fudan.common.util.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import static org.springframework.http.ResponseEntity.ok;
@@ -58,7 +59,7 @@ public class AdminUserController {
     }
 
 
-    private HttpEntity fallback() {
+    private ResponseEntity fallback() {
         return ok(new Response<>());
     }
 }

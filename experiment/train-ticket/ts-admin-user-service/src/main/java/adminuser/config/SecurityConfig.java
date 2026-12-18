@@ -69,7 +69,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .and()
                 .authorizeRequests()
                 .antMatchers("/swagger-ui.html", "/webjars/**", "/images/**",
-                        "/configuration/**", "/swagger-resources/**", "/v2/**").permitAll()
+                        "/configuration/**", "/swagger-resources/**", "/v2/**", "/v3/**").permitAll()
                 .antMatchers("/api/v1/adminuserservice/users/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
                 .and()

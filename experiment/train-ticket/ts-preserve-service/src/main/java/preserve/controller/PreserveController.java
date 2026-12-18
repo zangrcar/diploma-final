@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import preserve.entity.*;
 import preserve.service.PreserveService;
@@ -36,14 +37,14 @@ public class PreserveController {
     @HystrixCommand(fallbackMethod = "preserveFallback", commandProperties = {
             @HystrixProperty(name = "execution.isolation.thread.timeoutInMilliseconds", value = "5000")
     })
-    public HttpEntity preserve(@RequestBody OrderTicketsInfo oti,
+    public ResponseEntity<Response<String>> preserve(@RequestBody OrderTicketsInfo oti,
                                @RequestHeader HttpHeaders headers) {
         PreserveController.LOGGER.info("[Preserve Service][Preserve] Account  order from {} -----> {} at {}", oti.getFrom(), oti.getTo(), oti.getDate());
         return ok(preserveService.preserve(oti, headers));
     }
 
 
-    private HttpEntity preserveFallback(@RequestBody OrderTicketsInfo oti, @RequestHeader HttpHeaders headers) {
-        return ok(new Response<>());
+    private ResponseEntity<Response<String>> preserveFallback(@RequestBody OrderTicketsInfo oti, @RequestHeader HttpHeaders headers) {
+        return ResponseEntity.ok(new Response<String>());
     }
 }

@@ -7,8 +7,10 @@ import edu.fudan.common.util.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import seat.entity.Seat;
+import seat.entity.Ticket;
 import seat.service.SeatService;
 
 import static org.springframework.http.ResponseEntity.ok;
@@ -40,8 +42,8 @@ public class SeatController {
      */
     @CrossOrigin(origins = "*")
     @PostMapping(value = "/seats")
-    @HystrixCommand
-    public HttpEntity create(@RequestBody Seat seatRequest, @RequestHeader HttpHeaders headers) {
+    @HystrixCommand(fallbackMethod = "createFallback")
+    public ResponseEntity<Response<Ticket>> create(@RequestBody Seat seatRequest, @RequestHeader HttpHeaders headers) {
         return ok(seatService.distributeSeat(seatRequest, headers));
     }
 
@@ -55,14 +57,17 @@ public class SeatController {
      */
     @CrossOrigin(origins = "*")
     @PostMapping(value = "/seats/left_tickets")
-    @HystrixCommand
-    public HttpEntity getLeftTicketOfInterval(@RequestBody Seat seatRequest, @RequestHeader HttpHeaders headers) {
+    @HystrixCommand(fallbackMethod = "getLeftTicketOfIntervalFallback")
+    public ResponseEntity<Response<Integer>> getLeftTicketOfInterval(@RequestBody Seat seatRequest, @RequestHeader HttpHeaders headers) {
         // int
         return ok(seatService.getLeftTicketOfInterval(seatRequest, headers));
     }
 
+    private ResponseEntity<Response<Ticket>> createFallback(@RequestBody Seat seatRequest, @RequestHeader HttpHeaders headers) {
+        return ResponseEntity.ok(new Response<Ticket>());
+    }
 
-    private HttpEntity fallback() {
-        return ok(new Response<>());
+    private ResponseEntity<Response<Integer>> getLeftTicketOfIntervalFallback(@RequestBody Seat seatRequest, @RequestHeader HttpHeaders headers) {
+        return ResponseEntity.ok(new Response<Integer>());
     }
 }

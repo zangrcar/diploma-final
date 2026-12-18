@@ -29,7 +29,7 @@ public class PaymentServiceImpl implements PaymentService{
     private static final Logger LOGGER = LoggerFactory.getLogger(PaymentServiceImpl.class);
 
     @Override
-    public Response pay(Payment info, HttpHeaders headers){
+    public Response<Void> pay(Payment info, HttpHeaders headers){
 
         if(paymentRepository.findByOrderId(info.getOrderId()) == null){
             Payment payment = new Payment();
@@ -44,7 +44,7 @@ public class PaymentServiceImpl implements PaymentService{
     }
 
     @Override
-    public Response addMoney(Payment info, HttpHeaders headers){
+    public Response<Money> addMoney(Payment info, HttpHeaders headers){
         Money addMoney = new Money();
         addMoney.setUserId(info.getUserId());
         addMoney.setMoney(info.getPrice());
@@ -53,7 +53,7 @@ public class PaymentServiceImpl implements PaymentService{
     }
 
     @Override
-    public Response query(HttpHeaders headers){
+    public Response<List<Payment>> query(HttpHeaders headers){
         List<Payment> payments = paymentRepository.findAll();
         if(payments!= null && !payments.isEmpty()){
             return new Response<>(1,"Query Success",  payments);

@@ -14,6 +14,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Document(collection = "contacts")
 @JsonIgnoreProperties(ignoreUnknown = true)
+@io.swagger.v3.oas.annotations.media.Schema(description = "Passenger contact information")
 public class Contacts {
 
     @Id

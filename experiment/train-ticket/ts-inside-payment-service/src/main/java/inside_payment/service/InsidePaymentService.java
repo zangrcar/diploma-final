@@ -4,6 +4,8 @@ import edu.fudan.common.util.Response;
 import inside_payment.entity.*;
 import org.springframework.http.HttpHeaders;
 
+import java.util.List;
+
 
 /**
  * @author Administrator
@@ -18,7 +20,7 @@ public interface InsidePaymentService {
      * @param headers headers
      * @return Response
      */
-    Response pay(PaymentInfo info , HttpHeaders headers);
+    Response<Void> pay(PaymentInfo info , HttpHeaders headers);
 
     /**
      * create account by payment info
@@ -27,7 +29,7 @@ public interface InsidePaymentService {
      * @param headers headers
      * @return Response
      */
-    Response createAccount(AccountInfo info, HttpHeaders headers);
+    Response<Void> createAccount(AccountInfo info, HttpHeaders headers);
 
     /**
      * add money with user id, money
@@ -37,7 +39,7 @@ public interface InsidePaymentService {
      * @param headers headers
      * @return Response
      */
-    Response addMoney(String userId,String money, HttpHeaders headers);
+    Response<Void> addMoney(String userId,String money, HttpHeaders headers);
 
     /**
      * query payment info
@@ -45,7 +47,7 @@ public interface InsidePaymentService {
      * @param headers headers
      * @return Response
      */
-    Response queryPayment(HttpHeaders headers);
+    Response<List<Payment>> queryPayment(HttpHeaders headers);
 
     /**
      * query account info
@@ -53,7 +55,7 @@ public interface InsidePaymentService {
      * @param headers headers
      * @return Response
      */
-    Response queryAccount(HttpHeaders headers);
+    Response<List<Balance>> queryAccount(HttpHeaders headers);
 
     /**
      * drawback with user id, money
@@ -63,7 +65,7 @@ public interface InsidePaymentService {
      * @param headers headers
      * @return Response
      */
-    Response drawBack(String userId, String money, HttpHeaders headers);
+    Response<Void> drawBack(String userId, String money, HttpHeaders headers);
 
     /**
      * pay difference by payment info
@@ -72,7 +74,7 @@ public interface InsidePaymentService {
      * @param headers headers
      * @return Response
      */
-    Response payDifference(PaymentInfo info, HttpHeaders headers);
+    Response<Void> payDifference(PaymentInfo info, HttpHeaders headers);
 
     /**
      * query add money
@@ -80,7 +82,7 @@ public interface InsidePaymentService {
      * @param headers headers
      * @return Response
      */
-    Response queryAddMoney(HttpHeaders headers);
+    Response<Void> queryAddMoney(HttpHeaders headers);
 
     /**
      * init payment

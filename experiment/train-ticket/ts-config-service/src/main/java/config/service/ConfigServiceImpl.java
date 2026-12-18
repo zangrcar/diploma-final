@@ -23,7 +23,7 @@ public class ConfigServiceImpl implements ConfigService {
     String config0 = "Config ";
 
     @Override
-    public Response create(Config info, HttpHeaders headers) {
+    public Response<Config> create(Config info, HttpHeaders headers) {
         if (repository.findByName(info.getName()) != null) {
             String result = config0 + info.getName() + " already exists.";
             return new Response<>(0, result, null);
@@ -35,7 +35,7 @@ public class ConfigServiceImpl implements ConfigService {
     }
 
     @Override
-    public Response update(Config info, HttpHeaders headers) {
+    public Response<Config> update(Config info, HttpHeaders headers) {
         if (repository.findByName(info.getName()) == null) {
             String result = config0 + info.getName() + " doesn't exist.";
             return new Response<>(0, result, null);
@@ -48,7 +48,7 @@ public class ConfigServiceImpl implements ConfigService {
 
 
     @Override
-    public Response query(String name, HttpHeaders headers) {
+    public Response<Config> query(String name, HttpHeaders headers) {
         Config config = repository.findByName(name);
         if (config == null) {
             return new Response<>(0, "No content", null);
@@ -58,7 +58,7 @@ public class ConfigServiceImpl implements ConfigService {
     }
 
     @Override
-    public Response delete(String name, HttpHeaders headers) {
+    public Response<Config> delete(String name, HttpHeaders headers) {
         Config config = repository.findByName(name);
         if (config == null) {
             String result = config0 + name + " doesn't exist.";
@@ -70,7 +70,7 @@ public class ConfigServiceImpl implements ConfigService {
     }
 
     @Override
-    public Response queryAll(HttpHeaders headers) {
+    public Response<List<Config>> queryAll(HttpHeaders headers) {
         List<Config> configList = repository.findAll();
 
         if (configList != null && !configList.isEmpty()) {

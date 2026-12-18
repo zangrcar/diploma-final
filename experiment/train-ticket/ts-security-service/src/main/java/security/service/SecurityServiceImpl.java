@@ -17,6 +17,7 @@ import security.repository.SecurityRepository;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -36,7 +37,7 @@ public class SecurityServiceImpl implements SecurityService {
     String success = "Success";
 
     @Override
-    public Response findAllSecurityConfig(HttpHeaders headers) {
+    public Response<List<SecurityConfig>> findAllSecurityConfig(HttpHeaders headers) {
         ArrayList<SecurityConfig> securityConfigs = securityRepository.findAll();
         if (securityConfigs != null && !securityConfigs.isEmpty()) {
             return new Response<>(1, success, securityConfigs);
@@ -45,7 +46,7 @@ public class SecurityServiceImpl implements SecurityService {
     }
 
     @Override
-    public Response addNewSecurityConfig(SecurityConfig info, HttpHeaders headers) {
+    public Response<SecurityConfig> addNewSecurityConfig(SecurityConfig info, HttpHeaders headers) {
         SecurityConfig sc = securityRepository.findByName(info.getName());
         if (sc != null) {
             return new Response<>(0, "Security Config Already Exist", null);
@@ -61,7 +62,7 @@ public class SecurityServiceImpl implements SecurityService {
     }
 
     @Override
-    public Response modifySecurityConfig(SecurityConfig info, HttpHeaders headers) {
+    public Response<SecurityConfig> modifySecurityConfig(SecurityConfig info, HttpHeaders headers) {
         SecurityConfig sc = securityRepository.findById(info.getId());
         if (sc == null) {
             return new Response<>(0, "Security Config Not Exist", null);
@@ -75,7 +76,7 @@ public class SecurityServiceImpl implements SecurityService {
     }
 
     @Override
-    public Response deleteSecurityConfig(String id, HttpHeaders headers) {
+    public Response<String> deleteSecurityConfig(String id, HttpHeaders headers) {
         securityRepository.deleteById(UUID.fromString(id));
         SecurityConfig sc = securityRepository.findById(UUID.fromString(id));
         if (sc == null) {
@@ -86,7 +87,7 @@ public class SecurityServiceImpl implements SecurityService {
     }
 
     @Override
-    public Response check(String accountId, HttpHeaders headers) {
+    public Response<String> check(String accountId, HttpHeaders headers) {
         //1.Get the orders in the past one hour and the total effective votes
         SecurityServiceImpl.LOGGER.info("[Security Service][Get Order Num Info]");
         OrderSecurity orderResult = getSecurityOrderInfoFromOrder(new Date(), accountId, headers);

@@ -17,7 +17,7 @@ public interface BasicService {
      * @param  headers headers
      * @return Response
      */
-    Response queryForTravel(Travel info, HttpHeaders headers);
+    Response<TravelResult> queryForTravel(Travel info, HttpHeaders headers);
 
     /**
      * query for station id with station name
@@ -26,5 +26,5 @@ public interface BasicService {
      * @param  headers headers
      * @return Response
      */
-    Response queryForStationId(String stationName, HttpHeaders headers);
+    Response<String> queryForStationId(String stationName, HttpHeaders headers);
 }

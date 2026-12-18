@@ -9,10 +9,17 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.web.bind.annotation.*;
 import user.dto.UserDto;
+import user.dto.UserRegistrationResponse;
+import user.entity.User;
 import user.service.UserService;
 
+import java.util.List;
 import java.util.UUID;
 
 import static org.springframework.http.ResponseEntity.ok;
@@ -36,42 +43,48 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<Response> getAllUser(@RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<List<User>>> getAllUser(@RequestHeader HttpHeaders headers) {
         return ok(userService.getAllUsers(headers));
     }
 
     @GetMapping("/{userName}")
-    public ResponseEntity<Response> getUserByUserName(@PathVariable String userName, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<User>> getUserByUserName(@PathVariable String userName, @RequestHeader HttpHeaders headers) {
         return ok(userService.findByUserName(userName, headers));
     }
     @GetMapping("/id/{userId}")
-    public ResponseEntity<Response> getUserByUserId(@PathVariable String userId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<User>> getUserByUserId(@PathVariable String userId, @RequestHeader HttpHeaders headers) {
         return ok(userService.findByUserId(userId, headers));
     }
 
     @PostMapping("/register")
-    @HystrixCommand
-    public ResponseEntity<Response> registerUser(@RequestBody UserDto userDto, @RequestHeader HttpHeaders headers) {
+    @HystrixCommand(fallbackMethod = "registerUserFallback")
+    @ResponseStatus(HttpStatus.CREATED)
+    @ApiResponses({@ApiResponse(responseCode = "201", description = "Registration envelope", content = @Content(schema = @Schema(implementation = UserRegistrationResponse.class))), @ApiResponse(responseCode = "200", description = "Hystrix fallback with empty envelope", content = @Content(schema = @Schema(implementation = UserRegistrationResponse.class)))})
+    public ResponseEntity<Response<User>> registerUser(@RequestBody UserDto userDto, @RequestHeader HttpHeaders headers) {
         return ResponseEntity.status(HttpStatus.CREATED).body(userService.saveUser(userDto, headers));
     }
 
 
     @DeleteMapping("/{userId}")
-    @HystrixCommand
-    public ResponseEntity<Response> deleteUserById(@PathVariable String userId,
+    @HystrixCommand(fallbackMethod = "deleteUserByIdFallback")
+    public ResponseEntity<Response<Void>> deleteUserById(@PathVariable String userId,
                                                    @RequestHeader HttpHeaders headers) {
         // only admin token can delete
         return ok(userService.deleteUser(UUID.fromString(userId), headers));
     }
 
     @PutMapping
-    public ResponseEntity<Response> updateUser(@RequestBody UserDto user,
+    public ResponseEntity<Response<User>> updateUser(@RequestBody UserDto user,
                                                @RequestHeader HttpHeaders headers) {
         return ok(userService.updateUser(user, headers));
     }
 
+    private ResponseEntity<Response<User>> registerUserFallback(@RequestBody UserDto userDto, @RequestHeader HttpHeaders headers) {
+        return ResponseEntity.ok(new Response<User>());
+    }
 
-    private HttpEntity fallback() {
-        return ok(new Response<>());
+    private ResponseEntity<Response<Void>> deleteUserByIdFallback(@PathVariable String userId,
+                                                   @RequestHeader HttpHeaders headers) {
+        return ResponseEntity.ok(new Response<Void>());
     }
 }

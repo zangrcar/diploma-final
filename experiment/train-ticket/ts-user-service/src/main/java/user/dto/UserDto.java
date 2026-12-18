@@ -12,6 +12,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @ToString
+@io.swagger.v3.oas.annotations.media.Schema(description = "User registration or update request")
 public class UserDto {
 
     private UUID userId;

@@ -14,6 +14,7 @@ public class TravelResult {
 
     private Map<String,String> prices;
 
+    @io.swagger.v3.oas.annotations.media.Schema(nullable = true)
     private String message;
 
     public TravelResult(){

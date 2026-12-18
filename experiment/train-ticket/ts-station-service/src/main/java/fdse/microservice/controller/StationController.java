@@ -31,22 +31,23 @@ public class StationController {
     }
 
     @GetMapping(value = "/stations")
-    public HttpEntity query(@RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<List<Station>>> query(@RequestHeader HttpHeaders headers) {
         return ok(stationService.query(headers));
     }
 
     @PostMapping(value = "/stations")
-    public ResponseEntity<Response> create(@RequestBody Station station, @RequestHeader HttpHeaders headers) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public ResponseEntity<Response<Station>> create(@RequestBody Station station, @RequestHeader HttpHeaders headers) {
         return new ResponseEntity<>(stationService.create(station, headers), HttpStatus.CREATED);
     }
 
     @PutMapping(value = "/stations")
-    public HttpEntity update(@RequestBody Station station, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Station>> update(@RequestBody Station station, @RequestHeader HttpHeaders headers) {
         return ok(stationService.update(station, headers));
     }
 
     @DeleteMapping(value = "/stations")
-    public ResponseEntity<Response> delete(@RequestBody Station station, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Station>> delete(@RequestBody Station station, @RequestHeader HttpHeaders headers) {
         return ok(stationService.delete(station, headers));
     }
 
@@ -54,7 +55,7 @@ public class StationController {
 
     // according to station name ---> query station id
     @GetMapping(value = "/stations/id/{stationNameForId}")
-    public HttpEntity queryForStationId(@PathVariable(value = "stationNameForId")
+    public ResponseEntity<Response<String>> queryForStationId(@PathVariable(value = "stationNameForId")
                                                 String stationName, @RequestHeader HttpHeaders headers) {
         // string
         return ok(stationService.queryForId(stationName, headers));
@@ -63,14 +64,14 @@ public class StationController {
     // according to station name list --->  query all station ids
     @CrossOrigin(origins = "*")
     @PostMapping(value = "/stations/idlist")
-    public HttpEntity queryForIdBatch(@RequestBody List<String> stationNameList, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<List<String>>> queryForIdBatch(@RequestBody List<String> stationNameList, @RequestHeader HttpHeaders headers) {
         return ok(stationService.queryForIdBatch(stationNameList, headers));
     }
 
     // according to station id ---> query station name
     @CrossOrigin(origins = "*")
     @GetMapping(value = "/stations/name/{stationIdForName}")
-    public HttpEntity queryById(@PathVariable(value = "stationIdForName")
+    public ResponseEntity<Response<String>> queryById(@PathVariable(value = "stationIdForName")
                                         String stationId, @RequestHeader HttpHeaders headers) {
         StationController.LOGGER.info("[Station Service] Query By Id: {}", stationId);
         // string
@@ -80,7 +81,7 @@ public class StationController {
     // according to station id list  ---> query all station names
     @CrossOrigin(origins = "*")
     @PostMapping(value = "/stations/namelist")
-    public HttpEntity queryForNameBatch(@RequestBody List<String> stationIdList, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<List<String>>> queryForNameBatch(@RequestBody List<String> stationIdList, @RequestHeader HttpHeaders headers) {
         return ok(stationService.queryByIdBatch(stationIdList, headers));
     }
 

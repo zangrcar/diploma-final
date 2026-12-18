@@ -30,7 +30,7 @@ public class PreserveServiceImpl implements PreserveService {
     private static final Logger LOGGER = LoggerFactory.getLogger(PreserveServiceImpl.class);
 
     @Override
-    public Response preserve(OrderTicketsInfo oti, HttpHeaders headers) {
+    public Response<String> preserve(OrderTicketsInfo oti, HttpHeaders headers) {
         //1.detect ticket scalper
         PreserveServiceImpl.LOGGER.info("[Preserve Service] [Step 1] Check Security");
 
@@ -150,7 +150,7 @@ public class PreserveServiceImpl implements PreserveService {
         }
         PreserveServiceImpl.LOGGER.info("[Preserve Service] [Step 4] Do Order Complete");
 
-        Response returnResponse = new Response<>(1, "Success.", cor.getMsg());
+        Response<String> returnResponse = new Response<>(1, "Success.", cor.getMsg());
         //5.Check insurance options
         if (oti.getAssurance() == 0) {
             PreserveServiceImpl.LOGGER.info("[Preserve Service][Step 5] Do not need to buy assurance");

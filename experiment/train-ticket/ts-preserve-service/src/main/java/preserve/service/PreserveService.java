@@ -9,5 +9,5 @@ import preserve.entity.OrderTicketsInfo;
  */
 public interface PreserveService {
 
-    Response preserve(OrderTicketsInfo oti, HttpHeaders headers);
+    Response<String> preserve(OrderTicketsInfo oti, HttpHeaders headers);
 }

@@ -5,10 +5,12 @@ import com.netflix.hystrix.contrib.javanica.annotation.HystrixCommand;
 import com.netflix.hystrix.contrib.javanica.annotation.HystrixProperty;
 import edu.fudan.common.util.Response;
 import fdse.microservice.entity.Travel;
+import fdse.microservice.entity.TravelResult;
 import fdse.microservice.service.BasicService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import static org.springframework.http.ResponseEntity.ok;
@@ -33,20 +35,24 @@ public class BasicController {
     }
 
     @PostMapping(value = "/basic/travel")
-    @HystrixCommand
-    public HttpEntity queryForTravel(@RequestBody Travel info, @RequestHeader HttpHeaders headers) {
+    @HystrixCommand(fallbackMethod = "queryForTravelFallback")
+    public ResponseEntity<Response<TravelResult>> queryForTravel(@RequestBody Travel info, @RequestHeader HttpHeaders headers) {
         // TravelResult
         return ok(service.queryForTravel(info, headers));
     }
 
     @GetMapping(value = "/basic/{stationName}")
-    @HystrixCommand
-    public HttpEntity queryForStationId(@PathVariable String stationName, @RequestHeader HttpHeaders headers) {
+    @HystrixCommand(fallbackMethod = "queryForStationIdFallback")
+    public ResponseEntity<Response<String>> queryForStationId(@PathVariable String stationName, @RequestHeader HttpHeaders headers) {
         // String id
         return ok(service.queryForStationId(stationName, headers));
     }
 
-    private HttpEntity fallback() {
-        return ok(new Response<>());
+    private ResponseEntity<Response<TravelResult>> queryForTravelFallback(@RequestBody Travel info, @RequestHeader HttpHeaders headers) {
+        return ResponseEntity.ok(new Response<TravelResult>());
+    }
+
+    private ResponseEntity<Response<String>> queryForStationIdFallback(@PathVariable String stationName, @RequestHeader HttpHeaders headers) {
+        return ResponseEntity.ok(new Response<String>());
     }
 }

@@ -4,6 +4,8 @@ import config.entity.Config;
 import edu.fudan.common.util.Response;
 import org.springframework.http.HttpHeaders;
 
+import java.util.List;
+
 
 /**
  * @author fdse
@@ -17,7 +19,7 @@ public interface ConfigService {
      * @param headers headers
      * @return Response
      */
-    Response create(Config info, HttpHeaders headers);
+    Response<Config> create(Config info, HttpHeaders headers);
 
     /**
      * update by config information and headers
@@ -26,7 +28,7 @@ public interface ConfigService {
      * @param headers headers
      * @return Response
      */
-    Response update(Config info, HttpHeaders headers);
+    Response<Config> update(Config info, HttpHeaders headers);
 
     /**
      * Config retrieve
@@ -35,7 +37,7 @@ public interface ConfigService {
      * @param headers headers
      * @return Response
      */
-    Response query(String name, HttpHeaders headers);
+    Response<Config> query(String name, HttpHeaders headers);
 
     /**
      * delete by name and headers
@@ -44,7 +46,7 @@ public interface ConfigService {
      * @param headers headers
      * @return Response
      */
-    Response delete(String name, HttpHeaders headers);
+    Response<Config> delete(String name, HttpHeaders headers);
 
     /**
      * query all by headers
@@ -52,5 +54,5 @@ public interface ConfigService {
      * @param headers headers
      * @return Response
      */
-    Response queryAll(HttpHeaders headers);
+    Response<List<Config>> queryAll(HttpHeaders headers);
 }

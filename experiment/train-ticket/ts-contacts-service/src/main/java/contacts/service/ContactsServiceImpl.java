@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import contacts.repository.ContactsRepository;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 
@@ -29,7 +30,7 @@ public class ContactsServiceImpl implements ContactsService {
     private static final Logger LOGGER = LoggerFactory.getLogger(ContactsServiceImpl.class);
 
     @Override
-    public Response findContactsById(UUID id, HttpHeaders headers) {
+    public Response<Contacts> findContactsById(UUID id, HttpHeaders headers) {
         log.info("FIND CONTACTS BY ID: " + id);
         Contacts contacts = contactsRepository.findById(id);
         if (contacts != null) {
@@ -40,14 +41,14 @@ public class ContactsServiceImpl implements ContactsService {
     }
 
     @Override
-    public Response findContactsByAccountId(UUID accountId, HttpHeaders headers) {
+    public Response<List<Contacts>> findContactsByAccountId(UUID accountId, HttpHeaders headers) {
         ArrayList<Contacts> arr = contactsRepository.findByAccountId(accountId);
         ContactsServiceImpl.LOGGER.info("[Contacts-Query-Service][Query-Contacts] Result Size: {}", arr.size());
         return new Response<>(1, success, arr);
     }
 
     @Override
-    public Response createContacts(Contacts contacts, HttpHeaders headers) {
+    public Response<Contacts> createContacts(Contacts contacts, HttpHeaders headers) {
         Contacts contactsTemp = contactsRepository.findById(contacts.getId());
         if (contactsTemp != null) {
             ContactsServiceImpl.LOGGER.info("[Contacts Service][Init Contacts] Already Exists Id: {}", contacts.getId());
@@ -59,7 +60,7 @@ public class ContactsServiceImpl implements ContactsService {
     }
 
     @Override
-    public Response create(Contacts addContacts, HttpHeaders headers) {
+    public Response<Contacts> create(Contacts addContacts, HttpHeaders headers) {
         Contacts contacts = new Contacts();
         contacts.setId(UUID.randomUUID());
         contacts.setName(addContacts.getName());
@@ -81,7 +82,7 @@ public class ContactsServiceImpl implements ContactsService {
     }
 
     @Override
-    public Response delete(UUID contactsId, HttpHeaders headers) {
+    public Response<UUID> delete(UUID contactsId, HttpHeaders headers) {
         contactsRepository.deleteById(contactsId);
         Contacts contacts = contactsRepository.findById(contactsId);
         if (contacts == null) {
@@ -94,10 +95,10 @@ public class ContactsServiceImpl implements ContactsService {
     }
 
     @Override
-    public Response modify(Contacts contacts, HttpHeaders headers) {
-        Response oldContactResponse = findContactsById(contacts.getId(), headers);
+    public Response<Contacts> modify(Contacts contacts, HttpHeaders headers) {
+        Response<Contacts> oldContactResponse = findContactsById(contacts.getId(), headers);
         log.info(oldContactResponse.toString());
-        Contacts oldContacts = (Contacts) oldContactResponse.getData();
+        Contacts oldContacts = oldContactResponse.getData();
         if (oldContacts == null) {
             ContactsServiceImpl.LOGGER.info("[Contacts-Modify-Service][ModifyContacts] Fail.Contacts not found.");
             return new Response<>(0, "Contacts not found", null);
@@ -113,7 +114,7 @@ public class ContactsServiceImpl implements ContactsService {
     }
 
     @Override
-    public Response getAllContacts(HttpHeaders headers) {
+    public Response<List<Contacts>> getAllContacts(HttpHeaders headers) {
         ArrayList<Contacts> contacts = contactsRepository.findAll();
         if (contacts != null && !contacts.isEmpty()) {
             return new Response<>(1, success, contacts);

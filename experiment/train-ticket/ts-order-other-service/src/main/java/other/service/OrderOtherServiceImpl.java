@@ -36,7 +36,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     String orderNotFound = "Order Not Found";
 
     @Override
-    public Response getSoldTickets(Seat seatRequest, HttpHeaders headers) {
+    public Response<LeftTicketInfo> getSoldTickets(Seat seatRequest, HttpHeaders headers) {
         ArrayList<Order> list = orderOtherRepository.findByTravelDateAndTrainNumber(seatRequest.getTravelDate(),
                 seatRequest.getTrainNumber());
         if (list != null && !list.isEmpty()) {
@@ -60,7 +60,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response findOrderById(UUID id, HttpHeaders headers) {
+    public Response<Order> findOrderById(UUID id, HttpHeaders headers) {
         Order order = orderOtherRepository.findById(id);
         if (order == null) {
             return new Response<>(0, "No Content by this id", null);
@@ -70,7 +70,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response create(Order order, HttpHeaders headers) {
+    public Response<Order> create(Order order, HttpHeaders headers) {
         OrderOtherServiceImpl.LOGGER.info("[Order Other Service][Create Order] Ready Create Order");
         ArrayList<Order> accountOrders = orderOtherRepository.findByAccountId(order.getAccountId());
         if (accountOrders.contains(order)) {
@@ -119,7 +119,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response<ArrayList<Order>> queryOrders(QueryInfo qi, String accountId, HttpHeaders headers) {
+    public Response<List<Order>> queryOrders(QueryInfo qi, String accountId, HttpHeaders headers) {
         //1.Get all orders of the user
         ArrayList<Order> list = orderOtherRepository.findByAccountId(UUID.fromString(accountId));
         OrderOtherServiceImpl.LOGGER.info("[Order Other Service][Query Order][Step 1] Get Orders Number of Account: {}", list.size());
@@ -180,8 +180,8 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response queryOrdersForRefresh(QueryInfo qi, String accountId, HttpHeaders headers) {
-        ArrayList<Order> orders = queryOrders(qi, accountId, headers).getData();
+    public Response<List<Order>> queryOrdersForRefresh(QueryInfo qi, String accountId, HttpHeaders headers) {
+        List<Order> orders = queryOrders(qi, accountId, headers).getData();
         ArrayList<String> stationIds = new ArrayList<>();
         for (Order order : orders) {
             stationIds.add(order.getFrom());
@@ -209,7 +209,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response saveChanges(Order order, HttpHeaders headers) {
+    public Response<Order> saveChanges(Order order, HttpHeaders headers) {
         Order oldOrder = orderOtherRepository.findById(order.getId());
         if (oldOrder == null) {
             OrderOtherServiceImpl.LOGGER.info("[Order Other Service][Modify Order] Fail.Order not found.");
@@ -239,7 +239,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response cancelOrder(UUID accountId, UUID orderId, HttpHeaders headers) {
+    public Response<Order> cancelOrder(UUID accountId, UUID orderId, HttpHeaders headers) {
 
         Order oldOrder = orderOtherRepository.findById(orderId);
         if (oldOrder == null) {
@@ -254,7 +254,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response queryAlreadySoldOrders(Date travelDate, String trainNumber, HttpHeaders headers) {
+    public Response<SoldTicket> queryAlreadySoldOrders(Date travelDate, String trainNumber, HttpHeaders headers) {
         ArrayList<Order> orders = orderOtherRepository.findByTravelDateAndTrainNumber(travelDate, trainNumber);
         SoldTicket cstr = new SoldTicket();
         cstr.setTravelDate(travelDate);
@@ -290,7 +290,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response getAllOrders(HttpHeaders headers) {
+    public Response<List<Order>> getAllOrders(HttpHeaders headers) {
         ArrayList<Order> orders = orderOtherRepository.findAll();
         if (orders == null) {
             return new Response<>(0, "No Content", null);
@@ -300,7 +300,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response modifyOrder(String orderId, int status, HttpHeaders headers) {
+    public Response<Order> modifyOrder(String orderId, int status, HttpHeaders headers) {
         Order order = orderOtherRepository.findById(UUID.fromString(orderId));
         if (order == null) {
             return new Response<>(0, orderNotFound, null);
@@ -312,7 +312,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response getOrderPrice(String orderId, HttpHeaders headers) {
+    public Response<String> getOrderPrice(String orderId, HttpHeaders headers) {
         Order order = orderOtherRepository.findById(UUID.fromString(orderId));
         if (order == null) {
             return new Response<>(0, orderNotFound, "-1.0");
@@ -323,7 +323,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response payOrder(String orderId, HttpHeaders headers) {
+    public Response<Order> payOrder(String orderId, HttpHeaders headers) {
         Order order = orderOtherRepository.findById(UUID.fromString(orderId));
         if (order == null) {
             return new Response<>(0, orderNotFound, null);
@@ -335,7 +335,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response getOrderById(String orderId, HttpHeaders headers) {
+    public Response<Order> getOrderById(String orderId, HttpHeaders headers) {
         Order order = orderOtherRepository.findById(UUID.fromString(orderId));
 
         if (order == null) {
@@ -346,7 +346,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response checkSecurityAboutOrder(Date dateFrom, String accountId, HttpHeaders headers) {
+    public Response<OrderSecurity> checkSecurityAboutOrder(Date dateFrom, String accountId, HttpHeaders headers) {
         OrderSecurity result = new OrderSecurity();
         ArrayList<Order> orders = orderOtherRepository.findByAccountId(UUID.fromString(accountId));
         int countOrderInOneHour = 0;
@@ -371,7 +371,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response deleteOrder(String orderId, HttpHeaders headers) {
+    public Response<UUID> deleteOrder(String orderId, HttpHeaders headers) {
         UUID orderUuid = UUID.fromString(orderId);
         Order order = orderOtherRepository.findById(orderUuid);
         if (order == null) {
@@ -383,7 +383,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response addNewOrder(Order order, HttpHeaders headers) {
+    public Response<Order> addNewOrder(Order order, HttpHeaders headers) {
         OrderOtherServiceImpl.LOGGER.info("[Order Service][Admin Add Order] Ready Add Order.");
         ArrayList<Order> accountOrders = orderOtherRepository.findByAccountId(order.getAccountId());
         if (accountOrders.contains(order)) {
@@ -399,7 +399,7 @@ public class OrderOtherServiceImpl implements OrderOtherService {
     }
 
     @Override
-    public Response updateOrder(Order order, HttpHeaders headers) {
+    public Response<Order> updateOrder(Order order, HttpHeaders headers) {
         log.info("UPDATE ORDER INFO :" + order.toString());
         Order oldOrder = orderOtherRepository.findById(order.getId());
         if (oldOrder == null) {

@@ -4,6 +4,8 @@ import edu.fudan.common.util.Response;
 import org.springframework.http.HttpHeaders;
 import route.entity.*;
 
+import java.util.List;
+
 
 /**
  * @author fdse
@@ -18,7 +20,7 @@ public interface RouteService {
      * @param headers headers
      * @return Response
      */
-    Response getRouteByStartAndTerminal(String startId, String terminalId, HttpHeaders headers);
+    Response<List<Route>> getRouteByStartAndTerminal(String startId, String terminalId, HttpHeaders headers);
 
     /**
      * get all routes
@@ -26,7 +28,7 @@ public interface RouteService {
      * @param headers headers
      * @return Response
      */
-    Response getAllRoutes(HttpHeaders headers);
+    Response<List<Route>> getAllRoutes(HttpHeaders headers);
 
     /**
      * get route by id
@@ -35,7 +37,7 @@ public interface RouteService {
      * @param headers headers
      * @return Response
      */
-    Response getRouteById(String routeId, HttpHeaders headers);
+    Response<Route> getRouteById(String routeId, HttpHeaders headers);
 
     /**
      * delete route by id
@@ -44,7 +46,7 @@ public interface RouteService {
      * @param headers headers
      * @return Response
      */
-    Response deleteRoute(String routeId, HttpHeaders headers);
+    Response<String> deleteRoute(String routeId, HttpHeaders headers);
 
     /**
      * create route and modify
@@ -53,6 +55,6 @@ public interface RouteService {
      * @param headers headers
      * @return Response
      */
-    Response createAndModify(RouteInfo info, HttpHeaders headers);
+    Response<Route> createAndModify(RouteInfo info, HttpHeaders headers);
 
 }

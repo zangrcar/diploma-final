@@ -28,7 +28,7 @@ public class SeatServiceImpl implements SeatService {
     private static final Logger LOGGER = LoggerFactory.getLogger(SeatServiceImpl.class);
 
     @Override
-    public Response distributeSeat(Seat seatRequest, HttpHeaders headers) {
+    public Response<Ticket> distributeSeat(Seat seatRequest, HttpHeaders headers) {
         Response<Route> routeResult;
 
         LeftTicketInfo leftTicketInfo;
@@ -168,7 +168,7 @@ public class SeatServiceImpl implements SeatService {
     }
 
     @Override
-    public Response getLeftTicketOfInterval(Seat seatRequest, HttpHeaders headers) {
+    public Response<Integer> getLeftTicketOfInterval(Seat seatRequest, HttpHeaders headers) {
         int numOfLeftTicket = 0;
         Response<Route> routeResult;
         TrainType trainTypeResult;

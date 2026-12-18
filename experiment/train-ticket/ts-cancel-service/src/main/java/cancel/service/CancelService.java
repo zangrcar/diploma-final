@@ -17,7 +17,7 @@ public interface CancelService {
      * @throws  Exception
      * @return Response
      */
-    Response cancelOrder(String orderId, String loginId, HttpHeaders headers);
+    Response<Void> cancelOrder(String orderId, String loginId, HttpHeaders headers);
 
     /**
      * calculate refund by login id
@@ -26,6 +26,6 @@ public interface CancelService {
      * @param headers headers
      * @return Response
      */
-    Response calculateRefund(String orderId, HttpHeaders headers);
+    Response<String> calculateRefund(String orderId, HttpHeaders headers);
 
 }

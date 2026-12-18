@@ -12,6 +12,7 @@ import java.util.UUID;
 @Data
 @AllArgsConstructor
 @Document(collection="price_config")
+@io.swagger.v3.oas.annotations.media.Schema(description = "Price configuration for a route and train type")
 public class PriceConfig {
 
     @Id

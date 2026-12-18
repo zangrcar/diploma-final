@@ -5,6 +5,7 @@ import org.springframework.http.HttpHeaders;
 import travel.entity.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author  Chenjie Xu
@@ -12,25 +13,25 @@ import java.util.ArrayList;
  */
 public interface TravelService {
 
-    Response create(TravelInfo info, HttpHeaders headers);
+    Response<Void> create(TravelInfo info, HttpHeaders headers);
 
-    Response retrieve(String tripId, HttpHeaders headers);
+    Response<Trip> retrieve(String tripId, HttpHeaders headers);
 
-    Response update(TravelInfo info, HttpHeaders headers);
+    Response<Trip> update(TravelInfo info, HttpHeaders headers);
 
-    Response delete(String tripId, HttpHeaders headers);
+    Response<String> delete(String tripId, HttpHeaders headers);
 
-    Response query(TripInfo info, HttpHeaders headers);
+    Response<List<TripResponse>> query(TripInfo info, HttpHeaders headers);
 
-    Response getTripAllDetailInfo(TripAllDetailInfo gtdi, HttpHeaders headers);
+    Response<TripAllDetail> getTripAllDetailInfo(TripAllDetailInfo gtdi, HttpHeaders headers);
 
-    Response getRouteByTripId(String tripId, HttpHeaders headers);
+    Response<Route> getRouteByTripId(String tripId, HttpHeaders headers);
 
-    Response getTrainTypeByTripId(String tripId, HttpHeaders headers);
+    Response<TrainType> getTrainTypeByTripId(String tripId, HttpHeaders headers);
 
-    Response queryAll(HttpHeaders headers);
+    Response<List<Trip>> queryAll(HttpHeaders headers);
 
-    Response  getTripByRoute(ArrayList<String> routeIds, HttpHeaders headers);
+    Response<ArrayList<ArrayList<Trip>>>  getTripByRoute(ArrayList<String> routeIds, HttpHeaders headers);
 
-    Response adminQueryAll(HttpHeaders headers);
+    Response<List<AdminTrip>> adminQueryAll(HttpHeaders headers);
 }

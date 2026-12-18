@@ -1,8 +1,12 @@
 package assurance.service;
 
+import assurance.entity.Assurance;
+import assurance.entity.AssuranceTypeBean;
+import assurance.entity.PlainAssurance;
 import edu.fudan.common.util.Response;
 import org.springframework.http.HttpHeaders;
 
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -17,7 +21,7 @@ public interface AssuranceService {
      * @param headers headers
      * @return Response
      */
-    Response findAssuranceById(UUID id, HttpHeaders headers);
+    Response<Assurance> findAssuranceById(UUID id, HttpHeaders headers);
 
     /**
      * find assurance by order id
@@ -26,7 +30,7 @@ public interface AssuranceService {
      * @param headers headers
      * @return Response
      */
-    Response findAssuranceByOrderId(UUID orderId, HttpHeaders headers);
+    Response<Assurance> findAssuranceByOrderId(UUID orderId, HttpHeaders headers);
 
     /**
      * find assurance by type index, order id
@@ -36,7 +40,7 @@ public interface AssuranceService {
      * @param headers headers
      * @return Response
      */
-    Response create(int typeIndex,String orderId , HttpHeaders headers);
+    Response<Assurance> create(int typeIndex,String orderId , HttpHeaders headers);
 
     /**
      * delete by order id
@@ -45,7 +49,7 @@ public interface AssuranceService {
      * @param headers headers
      * @return Response
      */
-    Response deleteById(UUID assuranceId, HttpHeaders headers);
+    Response<UUID> deleteById(UUID assuranceId, HttpHeaders headers);
 
     /**
      * delete by order id
@@ -54,7 +58,7 @@ public interface AssuranceService {
      * @param headers headers
      * @return Response
      */
-    Response deleteByOrderId(UUID orderId, HttpHeaders headers);
+    Response<UUID> deleteByOrderId(UUID orderId, HttpHeaders headers);
 
     /**
      * modify by assurance id, order id, type index
@@ -65,7 +69,7 @@ public interface AssuranceService {
      * @param headers headers
      * @return Response
      */
-    Response modify(String assuranceId, String orderId, int typeIndex , HttpHeaders headers);
+    Response<Assurance> modify(String assuranceId, String orderId, int typeIndex , HttpHeaders headers);
 
     /**
      * get all assurances
@@ -73,7 +77,7 @@ public interface AssuranceService {
      * @param headers headers
      * @return Response
      */
-    Response getAllAssurances(HttpHeaders headers);
+    Response<List<PlainAssurance>> getAllAssurances(HttpHeaders headers);
 
     /**
      * get all assurance types
@@ -81,5 +85,5 @@ public interface AssuranceService {
      * @param headers headers
      * @return Response
      */
-    Response getAllAssuranceTypes(HttpHeaders headers);
+    Response<List<AssuranceTypeBean>> getAllAssuranceTypes(HttpHeaders headers);
 }

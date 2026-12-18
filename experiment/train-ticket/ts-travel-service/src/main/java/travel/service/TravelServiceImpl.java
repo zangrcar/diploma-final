@@ -35,7 +35,7 @@ public class TravelServiceImpl implements TravelService {
     String noContent = "No Content";
 
     @Override
-    public Response create(TravelInfo info, HttpHeaders headers) {
+    public Response<Void> create(TravelInfo info, HttpHeaders headers) {
         TripId ti = new TripId(info.getTripId());
         if (repository.findByTripId(ti) == null) {
             Trip trip = new Trip(ti, info.getTrainTypeId(), info.getStartingStationId(),
@@ -49,7 +49,7 @@ public class TravelServiceImpl implements TravelService {
     }
 
     @Override
-    public Response getRouteByTripId(String tripId, HttpHeaders headers) {
+    public Response<Route> getRouteByTripId(String tripId, HttpHeaders headers) {
         Route route = null;
         if (null != tripId && tripId.length() >= 2) {
             TripId tripId1 = new TripId(tripId);
@@ -66,7 +66,7 @@ public class TravelServiceImpl implements TravelService {
     }
 
     @Override
-    public Response getTrainTypeByTripId(String tripId, HttpHeaders headers) {
+    public Response<TrainType> getTrainTypeByTripId(String tripId, HttpHeaders headers) {
         TripId tripId1 = new TripId(tripId);
         TrainType trainType = null;
         Trip trip = repository.findByTripId(tripId1);
@@ -81,7 +81,7 @@ public class TravelServiceImpl implements TravelService {
     }
 
     @Override
-    public Response getTripByRoute(ArrayList<String> routeIds, HttpHeaders headers) {
+    public Response<ArrayList<ArrayList<Trip>>> getTripByRoute(ArrayList<String> routeIds, HttpHeaders headers) {
         ArrayList<ArrayList<Trip>> tripList = new ArrayList<>();
         for (String routeId : routeIds) {
             ArrayList<Trip> tempTripList = repository.findByRouteId(routeId);
@@ -99,7 +99,7 @@ public class TravelServiceImpl implements TravelService {
 
 
     @Override
-    public Response retrieve(String tripId, HttpHeaders headers) {
+    public Response<Trip> retrieve(String tripId, HttpHeaders headers) {
         TripId ti = new TripId(tripId);
         Trip trip = repository.findByTripId(ti);
         if (trip != null) {
@@ -110,7 +110,7 @@ public class TravelServiceImpl implements TravelService {
     }
 
     @Override
-    public Response update(TravelInfo info, HttpHeaders headers) {
+    public Response<Trip> update(TravelInfo info, HttpHeaders headers) {
         TripId ti = new TripId(info.getTripId());
         if (repository.findByTripId(ti) != null) {
             Trip trip = new Trip(ti, info.getTrainTypeId(), info.getStartingStationId(),
@@ -124,7 +124,7 @@ public class TravelServiceImpl implements TravelService {
     }
 
     @Override
-    public Response delete(String tripId, HttpHeaders headers) {
+    public Response<String> delete(String tripId, HttpHeaders headers) {
         TripId ti = new TripId(tripId);
         if (repository.findByTripId(ti) != null) {
             repository.deleteByTripId(ti);
@@ -135,7 +135,7 @@ public class TravelServiceImpl implements TravelService {
     }
 
     @Override
-    public Response query(TripInfo info, HttpHeaders headers) {
+    public Response<List<TripResponse>> query(TripInfo info, HttpHeaders headers) {
 
         //Gets the start and arrival stations of the train number to query. The originating and arriving stations received here are both station names, so two requests need to be sent to convert to station ids
         String startingPlaceName = info.getStartingPlace();
@@ -167,7 +167,7 @@ public class TravelServiceImpl implements TravelService {
     }
 
     @Override
-    public Response getTripAllDetailInfo(TripAllDetailInfo gtdi, HttpHeaders headers) {
+    public Response<TripAllDetail> getTripAllDetailInfo(TripAllDetailInfo gtdi, HttpHeaders headers) {
         TripAllDetail gtdr = new TripAllDetail();
         TravelServiceImpl.LOGGER.info("[TravelService] [TripAllDetailInfo] TripId: {}", gtdi.getTripId());
         Trip trip = repository.findByTripId(new TripId(gtdi.getTripId()));
@@ -275,7 +275,7 @@ public class TravelServiceImpl implements TravelService {
     }
 
     @Override
-    public Response queryAll(HttpHeaders headers) {
+    public Response<List<Trip>> queryAll(HttpHeaders headers) {
         List<Trip> tripList = repository.findAll();
         if (tripList != null && !tripList.isEmpty()) {
             return new Response<>(1, success, tripList);
@@ -377,7 +377,7 @@ public class TravelServiceImpl implements TravelService {
     }
 
     @Override
-    public Response adminQueryAll(HttpHeaders headers) {
+    public Response<List<AdminTrip>> adminQueryAll(HttpHeaders headers) {
         List<Trip> trips = repository.findAll();
         ArrayList<AdminTrip> adminTrips = new ArrayList<>();
         for (Trip trip : trips) {

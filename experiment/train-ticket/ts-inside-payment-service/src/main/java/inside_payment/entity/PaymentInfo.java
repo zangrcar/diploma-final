@@ -8,6 +8,7 @@ import lombok.Data;
  */
 @Data
 @AllArgsConstructor
+@io.swagger.v3.oas.annotations.media.Schema(description = "Internal payment request")
 public class PaymentInfo {
     public PaymentInfo(){
         //Default Constructor

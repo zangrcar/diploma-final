@@ -31,7 +31,7 @@ public class UserServiceImpl implements UserService {
     private static final String AUHT_SERVICE_URI = "http://ts-auth-service:12340/api/v1";
 
     @Override
-    public Response saveUser(UserDto userDto, HttpHeaders headers) {
+    public Response<User> saveUser(UserDto userDto, HttpHeaders headers) {
         log.info("Save User Name id：" + userDto.getUserName());
         UUID userId = userDto.getUserId();
         if (userDto.getUserId() == null) {
@@ -60,7 +60,7 @@ public class UserServiceImpl implements UserService {
 
             return new Response<>(1, "REGISTER USER SUCCESS", userSaveResult);
         } else {
-            return new Response(0, "USER HAS ALREADY EXISTS", null);
+            return new Response<>(0, "USER HAS ALREADY EXISTS", null);
         }
     }
 
@@ -78,7 +78,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Response getAllUsers(HttpHeaders headers) {
+    public Response<List<User>> getAllUsers(HttpHeaders headers) {
         List<User> users = userRepository.findAll();
         if (users != null && !users.isEmpty()) {
             return new Response<>(1, "Success", users);
@@ -87,7 +87,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Response findByUserName(String userName, HttpHeaders headers) {
+    public Response<User> findByUserName(String userName, HttpHeaders headers) {
         User user = userRepository.findByUserName(userName);
         if (user != null) {
             return new Response<>(1, "Find User Success", user);
@@ -96,7 +96,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Response findByUserId(String userId, HttpHeaders headers) {
+    public Response<User> findByUserId(String userId, HttpHeaders headers) {
         User user = userRepository.findByUserId(UUID.fromString(userId));
         if (user != null) {
             return new Response<>(1, "Find User Success", user);
@@ -105,7 +105,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Response deleteUser(UUID userId, HttpHeaders headers) {
+    public Response<Void> deleteUser(UUID userId, HttpHeaders headers) {
         log.info("DELETE USER BY ID :" + userId);
         User user = userRepository.findByUserId(userId);
         if (user != null) {
@@ -121,7 +121,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Response updateUser(UserDto userDto, HttpHeaders headers) {
+    public Response<User> updateUser(UserDto userDto, HttpHeaders headers) {
         log.info("UPDATE USER :" + userDto.toString());
         User oldUser = userRepository.findByUserName(userDto.getUserName());
         if (oldUser != null) {
@@ -136,7 +136,7 @@ public class UserServiceImpl implements UserService {
             userRepository.save(newUser);
             return new Response<>(1, "SAVE USER SUCCESS", newUser);
         } else {
-            return new Response(0, "USER NOT EXISTS", null);
+            return new Response<>(0, "USER NOT EXISTS", null);
         }
     }
 

@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
+import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,14 +37,14 @@ public class OrderController {
     /***************************For Normal Use***************************/
 
     @PostMapping(value = "/order/tickets")
-    public HttpEntity getTicketListByDateAndTripId(@RequestBody Seat seatRequest, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<LeftTicketInfo>> getTicketListByDateAndTripId(@RequestBody Seat seatRequest, @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Service][Get Sold Ticket] Date: {}", seatRequest.getTravelDate().toString());
         return ok(orderService.getSoldTickets(seatRequest, headers));
     }
 
     @CrossOrigin(origins = "*")
     @PostMapping(path = "/order")
-    public HttpEntity createNewOrder(@RequestBody Order createOrder, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Order>> createNewOrder(@RequestBody Order createOrder, @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Service][Create Order] Create Order form {} ---> {} at {}", createOrder.getFrom(), createOrder.getTo(), createOrder.getTravelDate());
         OrderController.LOGGER.info("[Order Service][Verify Login] Success");
         return ok(orderService.create(createOrder, headers));
@@ -51,13 +52,13 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @PostMapping(path = "/order/admin")
-    public HttpEntity addcreateNewOrder(@RequestBody Order order, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Order>> addcreateNewOrder(@RequestBody Order order, @RequestHeader HttpHeaders headers) {
         return ok(orderService.addNewOrder(order, headers));
     }
 
     @CrossOrigin(origins = "*")
     @PostMapping(path = "/order/query")
-    public HttpEntity queryOrders(@RequestBody OrderInfo qi,
+    public ResponseEntity<Response<java.util.List<Order>>> queryOrders(@RequestBody OrderInfo qi,
                                   @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Query Orders] Query Orders for {}", qi.getLoginId());
         OrderController.LOGGER.info("[Order Other Service][Verify Login] Success");
@@ -69,7 +70,7 @@ public class OrderController {
     @HystrixCommand(fallbackMethod = "queryOrdersForRefreshFallback", commandProperties = {
             @HystrixProperty(name = "execution.isolation.thread.timeoutInMilliseconds", value = "5000")
     })
-    public HttpEntity queryOrdersForRefresh(@RequestBody OrderInfo qi,
+    public ResponseEntity<Response<java.util.List<Order>>> queryOrdersForRefresh(@RequestBody OrderInfo qi,
                                             @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Query Orders] Query Orders for {}", qi.getLoginId());
         return ok(orderService.queryOrdersForRefresh(qi, qi.getLoginId(), headers));
@@ -77,7 +78,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/order/{travelDate}/{trainNumber}")
-    public HttpEntity calculateSoldTicket(@PathVariable Date travelDate, @PathVariable String trainNumber,
+    public ResponseEntity<Response<SoldTicket>> calculateSoldTicket(@PathVariable Date travelDate, @PathVariable String trainNumber,
                                           @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Calculate Sold Tickets] Date: {} TrainNumber: {}", travelDate, trainNumber);
         return ok(orderService.queryAlreadySoldOrders(travelDate, trainNumber, headers));
@@ -85,7 +86,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/order/price/{orderId}")
-    public HttpEntity getOrderPrice(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<String>> getOrderPrice(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Get Order Price] Order Id: {}", orderId);
         // String
         return ok(orderService.getOrderPrice(orderId, headers));
@@ -94,7 +95,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/order/orderPay/{orderId}")
-    public HttpEntity payOrder(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Order>> payOrder(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Pay Order] Order Id: {}", orderId);
         // Order
         return ok(orderService.payOrder(orderId, headers));
@@ -102,7 +103,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/order/{orderId}")
-    public HttpEntity getOrderById(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Order>> getOrderById(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Get Order By Id] Order Id: {}", orderId);
         // Order
         return ok(orderService.getOrderById(orderId, headers));
@@ -110,7 +111,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/order/status/{orderId}/{status}")
-    public HttpEntity modifyOrder(@PathVariable String orderId, @PathVariable int status, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Order>> modifyOrder(@PathVariable String orderId, @PathVariable int status, @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Modify Order Status] Order Id: {}", orderId);
         // Order
         return ok(orderService.modifyOrder(orderId, status, headers));
@@ -119,7 +120,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/order/security/{checkDate}/{accountId}")
-    public HttpEntity securityInfoCheck(@PathVariable Date checkDate, @PathVariable String accountId,
+    public ResponseEntity<Response<OrderSecurity>> securityInfoCheck(@PathVariable Date checkDate, @PathVariable String accountId,
                                         @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Security Info Get] {}", accountId);
         return ok(orderService.checkSecurityAboutOrder(checkDate, accountId, headers));
@@ -128,7 +129,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @PutMapping(path = "/order")
-    public HttpEntity saveOrderInfo(@RequestBody Order orderInfo,
+    public ResponseEntity<Response<Order>> saveOrderInfo(@RequestBody Order orderInfo,
                                     @RequestHeader HttpHeaders headers) {
 
         OrderController.LOGGER.info("[Order Other Service][Verify Login] Success");
@@ -137,7 +138,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @PutMapping(path = "/order/admin")
-    public HttpEntity updateOrder(@RequestBody Order order, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Order>> updateOrder(@RequestBody Order order, @RequestHeader HttpHeaders headers) {
         // Order
         return ok(orderService.updateOrder(order, headers));
     }
@@ -145,7 +146,7 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @DeleteMapping(path = "/order/{orderId}")
-    public HttpEntity deleteOrder(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<Order>> deleteOrder(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Delete Order] Order Id: {}", orderId);
         // Order
         return ok(orderService.deleteOrder(orderId, headers));
@@ -155,14 +156,14 @@ public class OrderController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/order")
-    public HttpEntity findAllOrder(@RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Response<java.util.List<Order>>> findAllOrder(@RequestHeader HttpHeaders headers) {
         OrderController.LOGGER.info("[Order Other Service][Find All Order]");
         // ArrayList<Order>
         return ok(orderService.getAllOrders(headers));
     }
 
 
-    private HttpEntity queryOrdersForRefreshFallback(@RequestBody OrderInfo qi, @RequestHeader HttpHeaders headers) {
-        return ok(new Response<>());
+    private ResponseEntity<Response<java.util.List<Order>>> queryOrdersForRefreshFallback(@RequestBody OrderInfo qi, @RequestHeader HttpHeaders headers) {
+        return ResponseEntity.ok(new Response<java.util.List<Order>>());
     }
 }

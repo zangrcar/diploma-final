@@ -12,6 +12,7 @@ import java.util.Date;
 @Data
 @AllArgsConstructor
 @Builder
+@io.swagger.v3.oas.annotations.media.Schema(description = "Validated reservation request")
 public class OrderTicketsInfo {
     private String accountId;
 

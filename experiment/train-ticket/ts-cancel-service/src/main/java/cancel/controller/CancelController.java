@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import static org.springframework.http.ResponseEntity.ok;
@@ -36,16 +37,16 @@ public class CancelController {
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/cancel/refound/{orderId}")
-    @HystrixCommand
-    public HttpEntity calculate(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
+    @HystrixCommand(fallbackMethod = "calculateFallback")
+    public ResponseEntity<Response<String>> calculate(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
         CancelController.LOGGER.info("[Cancel Order Service][Calculate Cancel Refund] OrderId: {}", orderId);
         return ok(cancelService.calculateRefund(orderId, headers));
     }
 
     @CrossOrigin(origins = "*")
     @GetMapping(path = "/cancel/{orderId}/{loginId}")
-    @HystrixCommand
-    public HttpEntity cancelTicket(@PathVariable String orderId, @PathVariable String loginId,
+    @HystrixCommand(fallbackMethod = "cancelTicketFallback")
+    public ResponseEntity<Response<Void>> cancelTicket(@PathVariable String orderId, @PathVariable String loginId,
                                    @RequestHeader HttpHeaders headers) {
 
         CancelController.LOGGER.info("[Cancel Order Service][Cancel Ticket] info: {}", orderId);
@@ -58,8 +59,12 @@ public class CancelController {
         }
     }
 
+    private ResponseEntity<Response<String>> calculateFallback(@PathVariable String orderId, @RequestHeader HttpHeaders headers) {
+        return ResponseEntity.ok(new Response<String>());
+    }
 
-    private HttpEntity fallback() {
-        return ok(new Response<>());
+    private ResponseEntity<Response<Void>> cancelTicketFallback(@PathVariable String orderId, @PathVariable String loginId,
+                                   @RequestHeader HttpHeaders headers) {
+        return ResponseEntity.ok(new Response<Void>());
     }
 }
