@@ -1,0 +1,290 @@
+x-java-env: &java-env
+  OPENTRACING_JAEGER_ENABLED: "false"
+
+services:
+
+  ts-user-service:
+    build: ./train-ticket/ts-user-service
+    image: train-ticket-experiment/ts-user-service
+    depends_on: 
+      - ts-user-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-user-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-route-service:
+    build: ./train-ticket/ts-route-service
+    image: train-ticket-experiment/ts-route-service
+    depends_on:
+      - ts-route-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-route-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+        - my-network
+
+  ts-contacts-service:
+    build: ./train-ticket/ts-contacts-service
+    image: train-ticket-experiment/ts-contacts-service
+    depends_on:
+      - ts-contacts-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-contacts-mongo:
+      image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+      networks:
+        - my-network
+
+  ts-order-service:
+    build: ./train-ticket/ts-order-service
+    image: train-ticket-experiment/ts-order-service
+    depends_on:
+      - ts-order-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-order-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+      - my-network
+    environment: *java-env
+
+
+  ts-order-other-service:
+    build: ./train-ticket/ts-order-other-service
+    image: train-ticket-experiment/ts-order-other-service
+    depends_on:
+      - ts-order-other-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-order-other-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+      - my-network
+    environment: *java-env
+
+
+  ts-config-service:
+    build: ./train-ticket/ts-config-service
+    image: train-ticket-experiment/ts-config-service
+    depends_on:
+      - ts-config-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-config-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-station-service:
+    build: ./train-ticket/ts-station-service
+    image: train-ticket-experiment/ts-station-service
+    depends_on:
+      - ts-station-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-station-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-train-service:
+    build: ./train-ticket/ts-train-service
+    image: train-ticket-experiment/ts-train-service
+    depends_on:
+      - ts-train-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-train-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-travel-service:
+    build: ./train-ticket/ts-travel-service
+    image: train-ticket-experiment/ts-travel-service
+    depends_on:
+      - ts-travel-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-travel-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-preserve-service:
+    build: ./train-ticket/ts-preserve-service
+    image: train-ticket-experiment/ts-preserve-service
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-basic-service:
+    build: ./train-ticket/ts-basic-service
+    image: train-ticket-experiment/ts-basic-service
+    networks:
+        - my-network
+
+  ts-ticketinfo-service:
+    build: ./train-ticket/ts-ticketinfo-service
+    image: train-ticket-experiment/ts-ticketinfo-service
+    depends_on:
+      - ts-ticketinfo-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-ticketinfo-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-price-service:
+    build: ./train-ticket/ts-price-service
+    image: train-ticket-experiment/ts-price-service
+    depends_on:
+        - ts-price-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-price-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-notification-service:
+    build: ./train-ticket/ts-notification-service
+    image: train-ticket-experiment/ts-notification-service
+    networks:
+      - my-network
+    environment:
+      <<: *java-env
+      SPRING_MAIL_HOST: mailpit
+      SPRING_MAIL_PORT: "1025"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: "false"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_SSL_ENABLE: "false"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: "false"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_REQUIRED: "false"
+      SPRING_MAIL_USERNAME: ""
+      SPRING_MAIL_PASSWORD: ""
+    depends_on:
+      - mailpit
+
+  ts-security-service:
+    build: ./train-ticket/ts-security-service
+    image: train-ticket-experiment/ts-security-service
+    depends_on:
+        - ts-security-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-security-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-inside-payment-service:
+    build: ./train-ticket/ts-inside-payment-service
+    image: train-ticket-experiment/ts-inside-payment-service
+    depends_on:
+        - ts-inside-payment-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-inside-payment-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-payment-service:
+    build: ./train-ticket/ts-payment-service
+    image: train-ticket-experiment/ts-payment-service
+    depends_on:
+        - ts-payment-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-payment-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-cancel-service:
+    build: ./train-ticket/ts-cancel-service
+    image: train-ticket-experiment/ts-cancel-service
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-assurance-service:
+    build: ./train-ticket/ts-assurance-service
+    image: train-ticket-experiment/ts-assurance-service
+    depends_on:
+        - ts-assurance-mongo
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-assurance-mongo:
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    networks:
+      - my-network
+    environment: *java-env
+
+  ts-seat-service:
+    build: ./train-ticket/ts-seat-service
+    image: train-ticket-experiment/ts-seat-service
+    networks:
+      - my-network
+    environment: *java-env
+  
+  mailpit:
+    image: axllent/mailpit:v1.34.0@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+    networks:
+      - my-network
+    environment: *java-env
+
+networks:
+  my-network:
+    # driver: overlay
+    driver: bridge
+
+
+
+
+
