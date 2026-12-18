@@ -34,13 +34,14 @@ public class TicketInfoServiceImplTest {
     public void testQueryForTravel() {
         Travel info = new Travel();
         HttpEntity requestEntity = new HttpEntity(info, headers);
-        Response response = new Response();
-        ResponseEntity<Response> re = new ResponseEntity<>(response, HttpStatus.OK);
+        Response<ticketinfo.entity.TravelResult> response = new Response<>();
+        ResponseEntity<Response<ticketinfo.entity.TravelResult>> re = new ResponseEntity<>(response, HttpStatus.OK);
+        //baseline v2: queryForTravel() uses exchange(..., ParameterizedTypeReference) since the technical layer
         Mockito.when(restTemplate.exchange(
-                "http://ts-basic-service:15680/api/v1/basicservice/basic/travel",
-                HttpMethod.POST,
-                requestEntity,
-                Response.class)).thenReturn(re);
+                Mockito.eq("http://ts-basic-service:15680/api/v1/basicservice/basic/travel"),
+                Mockito.eq(HttpMethod.POST),
+                Mockito.eq(requestEntity),
+                Mockito.<org.springframework.core.ParameterizedTypeReference<Response<ticketinfo.entity.TravelResult>>>any())).thenReturn(re);
         Response result = ticketInfoServiceImpl.queryForTravel(info, headers);
         Assert.assertEquals(new Response<>(null, null, null), result);
     }
@@ -48,13 +49,14 @@ public class TicketInfoServiceImplTest {
     @Test
     public void testQueryForStationId() {
         HttpEntity requestEntity = new HttpEntity(headers);
-        Response response = new Response();
-        ResponseEntity<Response> re = new ResponseEntity<>(response, HttpStatus.OK);
+        Response<String> response = new Response<>();
+        ResponseEntity<Response<String>> re = new ResponseEntity<>(response, HttpStatus.OK);
+        //baseline v2: queryForStationId() uses exchange(..., ParameterizedTypeReference) since the technical layer
         Mockito.when( restTemplate.exchange(
-                "http://ts-basic-service:15680/api/v1/basicservice/basic/name",
-                HttpMethod.GET,
-                requestEntity,
-                Response.class)).thenReturn(re);
+                Mockito.eq("http://ts-basic-service:15680/api/v1/basicservice/basic/name"),
+                Mockito.eq(HttpMethod.GET),
+                Mockito.eq(requestEntity),
+                Mockito.<org.springframework.core.ParameterizedTypeReference<Response<String>>>any())).thenReturn(re);
         Response result = ticketInfoServiceImpl.queryForStationId("name", headers);
         Assert.assertEquals(new Response<>(null, null, null), result);
     }

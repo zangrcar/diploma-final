@@ -46,6 +46,10 @@ public class BasicControllerTest {
     @Test
     public void testQueryForTravel() throws Exception {
         Travel info = new Travel();
+        // baseline v2: set the fields required by the approved request validation
+        fdse.microservice.entity.Trip trip = new fdse.microservice.entity.Trip();
+        trip.setTrainTypeId("GaoTieOne");
+        info.setTrip(trip);
         Mockito.when(basicService.queryForTravel(Mockito.any(Travel.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(info);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/basicservice/basic/travel").contentType(MediaType.APPLICATION_JSON).content(requestJson))

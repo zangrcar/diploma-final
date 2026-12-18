@@ -46,6 +46,13 @@ public class PreserveControllerTest {
     @Test
     public void testPreserve() throws Exception {
         OrderTicketsInfo oti = new OrderTicketsInfo();
+        // baseline v2: set the fields required by the approved request validation
+        oti.setAccountId("4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f");
+        oti.setContactsId("4d2a46c7-71cb-4cf1-c5bb-b68406d9da6f");
+        oti.setTripId("G1234");
+        oti.setDate(new java.util.Date());
+        oti.setFrom("Shang Hai");
+        oti.setTo("Su Zhou");
         Mockito.when(preserveService.preserve(Mockito.any(OrderTicketsInfo.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(oti);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/preserveservice/preserve").contentType(MediaType.APPLICATION_JSON).content(requestJson))

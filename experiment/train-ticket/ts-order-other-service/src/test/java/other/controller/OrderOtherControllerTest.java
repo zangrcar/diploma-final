@@ -83,6 +83,8 @@ public class OrderOtherControllerTest {
     @Test
     public void testQueryOrders() throws Exception {
         QueryInfo qi = new QueryInfo();
+        // baseline v2: set the fields required by the approved request validation
+        qi.setLoginId("4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f");
         Mockito.when(orderService.queryOrders(Mockito.any(QueryInfo.class), Mockito.anyString(), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(qi);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/orderOtherService/orderOther/query").contentType(MediaType.APPLICATION_JSON).content(requestJson))
@@ -94,6 +96,8 @@ public class OrderOtherControllerTest {
     @Test
     public void testQueryOrdersForRefresh() throws Exception {
         QueryInfo qi = new QueryInfo();
+        // baseline v2: set the fields required by the approved request validation
+        qi.setLoginId("4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f");
         Mockito.when(orderService.queryOrdersForRefresh(Mockito.any(QueryInfo.class), Mockito.anyString(), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(qi);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/orderOtherService/orderOther/refresh").contentType(MediaType.APPLICATION_JSON).content(requestJson))

@@ -57,6 +57,8 @@ public class ContactsControllerTest {
     @Test
     public void testCreateNewContacts() throws Exception {
         Contacts aci = new Contacts();
+        // baseline v2: set the fields required by the approved request validation
+        aci.setName("Contacts_One");
         Mockito.when(contactsService.create(Mockito.any(Contacts.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(aci);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/contactservice/contacts").contentType(MediaType.APPLICATION_JSON).content(requestJson))
@@ -68,6 +70,8 @@ public class ContactsControllerTest {
     @Test
     public void testCreateNewContactsAdmin() throws Exception {
         Contacts aci = new Contacts();
+        // baseline v2: set the fields required by the approved request validation
+        aci.setName("Contacts_One");
         Mockito.when(contactsService.createContacts(Mockito.any(Contacts.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(aci);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/contactservice/contacts/admin").contentType(MediaType.APPLICATION_JSON).content(requestJson))
@@ -89,6 +93,8 @@ public class ContactsControllerTest {
     @Test
     public void testModifyContacts() throws Exception {
         Contacts info = new Contacts();
+        // baseline v2: set the fields required by the approved request validation
+        info.setName("Contacts_One");
         Mockito.when(contactsService.modify(Mockito.any(Contacts.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(info);
         String result = mockMvc.perform(MockMvcRequestBuilders.put("/api/v1/contactservice/contacts").contentType(MediaType.APPLICATION_JSON).content(requestJson))

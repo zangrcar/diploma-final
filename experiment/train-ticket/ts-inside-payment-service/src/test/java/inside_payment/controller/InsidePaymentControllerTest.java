@@ -47,6 +47,9 @@ public class InsidePaymentControllerTest {
     @Test
     public void testPay() throws Exception {
         PaymentInfo info = new PaymentInfo();
+        // baseline v2: set the fields required by the approved request validation
+        info.setTripId("G1234");
+        info.setOrderId("5ad7750b-a68b-49c0-a8c0-32776b067703");
         Mockito.when(service.pay(Mockito.any(PaymentInfo.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(info);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/inside_pay_service/inside_payment").contentType(MediaType.APPLICATION_JSON).content(requestJson))
@@ -105,6 +108,8 @@ public class InsidePaymentControllerTest {
     @Test
     public void testPayDifference() throws Exception {
         PaymentInfo info = new PaymentInfo();
+        // baseline v2: set the fields required by the approved request validation
+        info.setPrice("100.0");
         Mockito.when(service.payDifference(Mockito.any(PaymentInfo.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(info);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/inside_pay_service/inside_payment/difference").contentType(MediaType.APPLICATION_JSON).content(requestJson))

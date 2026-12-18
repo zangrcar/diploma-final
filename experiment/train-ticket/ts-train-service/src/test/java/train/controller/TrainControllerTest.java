@@ -48,6 +48,8 @@ public class TrainControllerTest {
     @Test
     public void testCreate1() throws Exception {
         TrainType trainType = new TrainType();
+        // baseline v2: set the fields required by the approved request validation
+        trainType.setId("GaoTieOne");
         Mockito.when(trainService.create(Mockito.any(TrainType.class), Mockito.any(HttpHeaders.class))).thenReturn(true);
         String requestJson = JSONObject.toJSONString(trainType);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/trainservice/trains").contentType(MediaType.APPLICATION_JSON).content(requestJson))
@@ -59,6 +61,8 @@ public class TrainControllerTest {
     @Test
     public void testCreate2() throws Exception {
         TrainType trainType = new TrainType();
+        // baseline v2: set the fields required by the approved request validation
+        trainType.setId("GaoTieOne");
         Mockito.when(trainService.create(Mockito.any(TrainType.class), Mockito.any(HttpHeaders.class))).thenReturn(false);
         String requestJson = JSONObject.toJSONString(trainType);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/trainservice/trains").contentType(MediaType.APPLICATION_JSON).content(requestJson))

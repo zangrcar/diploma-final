@@ -55,6 +55,8 @@ public class ConfigControllerTest {
     @Test
     public void testCreateConfig() throws Exception {
         Config info = new Config();
+        // baseline v2: set the fields required by the approved request validation
+        info.setName("DirectTicketAllocationProportion");
         Mockito.when(configService.create(Mockito.any(Config.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(info);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/configservice/configs").contentType(MediaType.APPLICATION_JSON).content(requestJson))
@@ -66,6 +68,8 @@ public class ConfigControllerTest {
     @Test
     public void testUpdateConfig() throws Exception {
         Config info = new Config();
+        // baseline v2: set the fields required by the approved request validation
+        info.setName("DirectTicketAllocationProportion");
         Mockito.when(configService.update(Mockito.any(Config.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(info);
         String result = mockMvc.perform(MockMvcRequestBuilders.put("/api/v1/configservice/configs").contentType(MediaType.APPLICATION_JSON).content(requestJson))

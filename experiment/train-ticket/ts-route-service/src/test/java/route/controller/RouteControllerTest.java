@@ -46,6 +46,9 @@ public class RouteControllerTest {
     @Test
     public void testCreateAndModifyRoute() throws Exception {
         RouteInfo createAndModifyRouteInfo = new RouteInfo();
+        // baseline v2: set the fields required by the approved request validation
+        createAndModifyRouteInfo.setStationList("shanghai,suzhou");
+        createAndModifyRouteInfo.setDistanceList("0,50");
         Mockito.when(routeService.createAndModify(Mockito.any(RouteInfo.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(createAndModifyRouteInfo);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/routeservice/routes").contentType(MediaType.APPLICATION_JSON).content(requestJson))

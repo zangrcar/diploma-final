@@ -51,6 +51,15 @@ public class BasicServiceImplTest {
                 HttpMethod.GET,
                 requestEntity,
                 Response.class)).thenReturn(re);
+        //baseline v2: queryForStationId() uses exchange(..., ParameterizedTypeReference) since the technical layer
+        ResponseEntity<Response<String>> reStation = new ResponseEntity<>(new Response<String>(1, null, null), HttpStatus.OK);
+        for (String place : new String[]{"starting_place", "end_place"}) {
+            Mockito.when(restTemplate.exchange(
+                    Mockito.eq("http://ts-station-service:12345/api/v1/stationservice/stations/id/" + place),
+                    Mockito.eq(HttpMethod.GET),
+                    Mockito.eq(requestEntity),
+                    Mockito.<org.springframework.core.ParameterizedTypeReference<Response<String>>>any())).thenReturn(reStation);
+        }
         //mock queryTrainType()
         Mockito.when(restTemplate.exchange(
                 "http://ts-train-service:14567/api/v1/trainservice/trains/" + "",
@@ -79,13 +88,14 @@ public class BasicServiceImplTest {
 
     @Test
     public void testQueryForStationId() {
-        Response response = new Response<>();
-        ResponseEntity<Response> re = new ResponseEntity<>(response, HttpStatus.OK);
+        Response<String> response = new Response<>();
+        ResponseEntity<Response<String>> re = new ResponseEntity<>(response, HttpStatus.OK);
+        //baseline v2: queryForStationId() uses exchange(..., ParameterizedTypeReference) since the technical layer
         Mockito.when(restTemplate.exchange(
-                "http://ts-station-service:12345/api/v1/stationservice/stations/id/" + "stationName",
-                HttpMethod.GET,
-                requestEntity,
-                Response.class)).thenReturn(re);
+                Mockito.eq("http://ts-station-service:12345/api/v1/stationservice/stations/id/" + "stationName"),
+                Mockito.eq(HttpMethod.GET),
+                Mockito.eq(requestEntity),
+                Mockito.<org.springframework.core.ParameterizedTypeReference<Response<String>>>any())).thenReturn(re);
         Response result = basicServiceImpl.queryForStationId("stationName", headers);
         Assert.assertEquals(new Response<>(null, null, null), result);
     }

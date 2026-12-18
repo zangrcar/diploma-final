@@ -78,6 +78,8 @@ public class TravelControllerTest {
     @Test
     public void testCreateTrip() throws Exception {
         TravelInfo routeIds = new TravelInfo();
+        // baseline v2: set the fields required by the approved request validation
+        routeIds.setTripId("G1234");
         Mockito.when(service.create(Mockito.any(TravelInfo.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(routeIds);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/travelservice/trips").contentType(MediaType.APPLICATION_JSON).content(requestJson))
@@ -98,6 +100,8 @@ public class TravelControllerTest {
     @Test
     public void testUpdateTrip() throws Exception {
         TravelInfo info = new TravelInfo();
+        // baseline v2: set the fields required by the approved request validation
+        info.setTripId("G1234");
         Mockito.when(service.update(Mockito.any(TravelInfo.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(info);
         String result = mockMvc.perform(MockMvcRequestBuilders.put("/api/v1/travelservice/trips").contentType(MediaType.APPLICATION_JSON).content(requestJson))
@@ -140,6 +144,11 @@ public class TravelControllerTest {
     @Test
     public void testGetTripAllDetailInfo() throws Exception {
         TripAllDetailInfo gtdi = new TripAllDetailInfo();
+        // baseline v2: set the fields required by the approved request validation
+        gtdi.setTripId("G1234");
+        gtdi.setTravelDate(new java.util.Date());
+        gtdi.setFrom("Shang Hai");
+        gtdi.setTo("Su Zhou");
         Mockito.when(service.getTripAllDetailInfo(Mockito.any(TripAllDetailInfo.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(gtdi);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/travelservice/trip_detail").contentType(MediaType.APPLICATION_JSON).content(requestJson))

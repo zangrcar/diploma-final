@@ -46,6 +46,10 @@ public class TicketInfoControllerTest {
     @Test
     public void testQueryForTravel() throws Exception {
         Travel info = new Travel();
+        // baseline v2: set the fields required by the approved request validation
+        ticketinfo.entity.Trip trip = new ticketinfo.entity.Trip();
+        trip.setTrainTypeId("GaoTieOne");
+        info.setTrip(trip);
         Mockito.when(service.queryForTravel(Mockito.any(Travel.class), Mockito.any(HttpHeaders.class))).thenReturn(response);
         String requestJson = JSONObject.toJSONString(info);
         String result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/ticketinfoservice/ticketinfo").contentType(MediaType.APPLICATION_JSON).content(requestJson))
