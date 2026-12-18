@@ -61,6 +61,34 @@ public class OpenApiValidationErrorConfiguration {
                 openApi.setComponents(new Components());
             }
             schemas.forEach((name, schema) -> openApi.getComponents().addSchemas(name, schema));
+            freeFormFieldErrorValues(openApi.getComponents().getSchemas().get("ValidationFieldError"));
         };
+    }
+
+    /**
+     * Baseline-v3 correction C-VFE: FieldError.arguments holds the constraint's message arguments (a
+     * DefaultMessageSourceResolvable object followed by constraint attributes such as @Size max/min (integers) or
+     * @DecimalMin inclusive (boolean) / value (string)), and rejectedValue holds the rejected input (any JSON value or
+     * null). swagger-core renders List<Object>/Object as {type: object}; both are documented here as free-form values:
+     * arguments keeps its array structure with unconstrained items, rejectedValue is an unconstrained nullable value.
+     */
+    @SuppressWarnings("unchecked")
+    static void freeFormFieldErrorValues(Schema fieldError) {
+        if (fieldError == null || fieldError.getProperties() == null) {
+            return;
+        }
+        java.util.Map<String, Schema> props = fieldError.getProperties();
+        Schema arguments = props.get("arguments");
+        if (arguments instanceof io.swagger.v3.oas.models.media.ArraySchema) {
+            Schema anyValue = new Schema<>();
+            anyValue.setDescription("Any JSON value (object, string, number, integer or boolean)");
+            ((io.swagger.v3.oas.models.media.ArraySchema) arguments).setItems(anyValue);
+        }
+        if (props.containsKey("rejectedValue")) {
+            Schema rejected = new Schema<>();
+            rejected.setNullable(Boolean.TRUE);
+            rejected.setDescription(props.get("rejectedValue").getDescription());
+            props.put("rejectedValue", rejected);
+        }
     }
 }

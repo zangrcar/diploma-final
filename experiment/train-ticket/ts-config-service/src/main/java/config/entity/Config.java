@@ -23,6 +23,7 @@ public class Config {
     private String value;
 
     @Valid
+    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the configuration was created or updated without a description (ConfigRequest.description has no default)")
     private String description;
 
     public Config() {

@@ -26,8 +26,10 @@ public class Contacts {
 
     private int documentType;
 
+    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the contact was created or modified without a document number")
     private String documentNumber;
 
+    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the contact was created or modified without a phone number")
     private String phoneNumber;
 
     public Contacts() {

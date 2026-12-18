@@ -19,6 +19,7 @@ public class SecurityConfig {
 
     private String value;
 
+    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the configuration was created or modified without a description")
     private String description;
 
     public SecurityConfig() {

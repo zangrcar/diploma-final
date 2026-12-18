@@ -19,8 +19,10 @@ public class PriceConfig {
     @io.swagger.v3.oas.annotations.media.Schema(requiredMode = io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED, description = "Lookup key; DELETE /prices uses only this property")
     private UUID id;
 
+    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when absent from the request; DELETE /prices echoes the request body, which only requires id")
     private String trainType;
 
+    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when absent from the request; DELETE /prices echoes the request body, which only requires id")
     private String routeId;
 
     private double basicPriceRate;
