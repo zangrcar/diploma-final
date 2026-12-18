@@ -19,6 +19,9 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import java.util.TimeZone;
 
 /**
  * @author fdse
@@ -112,7 +115,7 @@ public class SecurityServiceImpl implements SecurityService {
         SecurityServiceImpl.LOGGER.info("[Security Service][Get Order Info For Security] Getting....");
         HttpEntity requestEntity = new HttpEntity(headers);
         ResponseEntity<Response<OrderSecurity>> re = restTemplate.exchange(
-                "http://ts-order-service:12031/api/v1/orderservice/order/security/" + checkDate + "/" + accountId,
+                "http://ts-order-service:12031/api/v1/orderservice/order/security/" + gmtDate(checkDate) + "/" + accountId,
                 HttpMethod.GET,
                 requestEntity,
                 new ParameterizedTypeReference<Response<OrderSecurity>>() {
@@ -127,7 +130,7 @@ public class SecurityServiceImpl implements SecurityService {
         SecurityServiceImpl.LOGGER.info("[Security Service][Get Order Other Info For Security] Getting....");
         HttpEntity requestEntity = new HttpEntity(headers);
         ResponseEntity<Response<OrderSecurity>> re = restTemplate.exchange(
-                "http://ts-order-other-service:12032/api/v1/orderOtherService/orderOther/security/" + checkDate + "/" + accountId,
+                "http://ts-order-other-service:12032/api/v1/orderOtherService/orderOther/security/" + gmtDate(checkDate) + "/" + accountId,
                 HttpMethod.GET,
                 requestEntity,
                 new ParameterizedTypeReference<Response<OrderSecurity>>() {
@@ -138,4 +141,16 @@ public class SecurityServiceImpl implements SecurityService {
         return result;
     }
 
+
+    /**
+     * Baseline-v3 correction C-SEC-TZ: Date#toString() renders the service zone abbreviation (Asia/Shanghai -> "CST"),
+     * which the receiving Order/Order-other path binding (java.util.Date#parse) reads as US Central Standard Time.
+     * The same instant is now transmitted in the Date#toString() layout with an explicit "GMT" zone, which Date#parse
+     * interprets unambiguously. Endpoint paths and parameter types are unchanged.
+     */
+    static String gmtDate(Date date) {
+        SimpleDateFormat format = new SimpleDateFormat("EEE MMM dd HH:mm:ss 'GMT' yyyy", Locale.US);
+        format.setTimeZone(TimeZone.getTimeZone("GMT"));
+        return format.format(date);
+    }
 }
