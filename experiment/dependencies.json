@@ -1,0 +1,2235 @@
+{
+  "tests/test_assurance.py::test_asr_01_a": {
+    "direct": [
+      "assurance:GET:/api/v1/assuranceservice/assurances",
+      "assurance:GET:/api/v1/assuranceservice/assurances/{typeIndex}/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_01_c": {
+    "direct": [
+      "assurance:GET:/api/v1/assuranceservice/assurances"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_02_a": {
+    "direct": [
+      "assurance:GET:/api/v1/assuranceservice/assurances/{typeIndex}/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_02_c": {
+    "direct": [
+      "assurance:GET:/api/v1/assuranceservice/assurances/{typeIndex}/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_02_d": {
+    "direct": [
+      "assurance:GET:/api/v1/assuranceservice/assurances/{typeIndex}/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_03_a": {
+    "direct": [
+      "assurance:GET:/api/v1/assuranceservice/assurances/{typeIndex}/{orderId}",
+      "assurance:PATCH:/api/v1/assuranceservice/assurances/{assuranceId}/{orderId}/{typeIndex}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_03_c": {
+    "direct": [
+      "assurance:PATCH:/api/v1/assuranceservice/assurances/{assuranceId}/{orderId}/{typeIndex}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_03_d": {
+    "direct": [
+      "assurance:GET:/api/v1/assuranceservice/assurances/{typeIndex}/{orderId}",
+      "assurance:PATCH:/api/v1/assuranceservice/assurances/{assuranceId}/{orderId}/{typeIndex}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_04_a": {
+    "direct": [
+      "assurance:GET:/api/v1/assuranceservice/assurances/types"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_05_a": {
+    "direct": [
+      "assurance:DELETE:/api/v1/assuranceservice/assurances/orderid/{orderId}",
+      "assurance:GET:/api/v1/assuranceservice/assurances/{typeIndex}/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_05_c": {
+    "direct": [
+      "assurance:DELETE:/api/v1/assuranceservice/assurances/orderid/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_06_a": {
+    "direct": [
+      "assurance:GET:/api/v1/assuranceservice/assurances/assuranceid/{assuranceId}",
+      "assurance:GET:/api/v1/assuranceservice/assurances/{typeIndex}/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_06_c": {
+    "direct": [
+      "assurance:GET:/api/v1/assuranceservice/assurances/assuranceid/{assuranceId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_07_a": {
+    "direct": [
+      "assurance:DELETE:/api/v1/assuranceservice/assurances/assuranceid/{assuranceId}",
+      "assurance:GET:/api/v1/assuranceservice/assurances/{typeIndex}/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_07_c": {
+    "direct": [
+      "assurance:DELETE:/api/v1/assuranceservice/assurances/assuranceid/{assuranceId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_08_a": {
+    "direct": [
+      "assurance:GET:/api/v1/assuranceservice/assurance/orderid/{orderId}",
+      "assurance:GET:/api/v1/assuranceservice/assurances/{typeIndex}/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_assurance.py::test_asr_08_c": {
+    "direct": [
+      "assurance:GET:/api/v1/assuranceservice/assurance/orderid/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_basic.py::test_bas_01_a": {
+    "direct": [
+      "basic:GET:/api/v1/basicservice/basic/{stationName}"
+    ],
+    "indirect": [
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}"
+    ]
+  },
+  "tests/test_basic.py::test_bas_01_c": {
+    "direct": [
+      "basic:GET:/api/v1/basicservice/basic/{stationName}"
+    ],
+    "indirect": [
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}"
+    ]
+  },
+  "tests/test_basic.py::test_bas_02_a": {
+    "direct": [
+      "basic:POST:/api/v1/basicservice/basic/travel"
+    ],
+    "indirect": [
+      "price:GET:/api/v1/priceservice/prices/{routeId}/{trainType}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "train:GET:/api/v1/trainservice/trains/{id}"
+    ]
+  },
+  "tests/test_basic.py::test_bas_02_b": {
+    "direct": [
+      "basic:POST:/api/v1/basicservice/basic/travel"
+    ],
+    "indirect": [
+      "price:GET:/api/v1/priceservice/prices/{routeId}/{trainType}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "train:GET:/api/v1/trainservice/trains/{id}"
+    ]
+  },
+  "tests/test_basic.py::test_bas_02_e": {
+    "direct": [
+      "basic:POST:/api/v1/basicservice/basic/travel"
+    ],
+    "indirect": [
+      "price:GET:/api/v1/priceservice/prices/{routeId}/{trainType}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "train:GET:/api/v1/trainservice/trains/{id}"
+    ]
+  },
+  "tests/test_basic.py::test_bas_02_f": {
+    "direct": [
+      "basic:POST:/api/v1/basicservice/basic/travel"
+    ],
+    "indirect": []
+  },
+  "tests/test_cancel.py::test_can_01_a": {
+    "direct": [
+      "cancel:GET:/api/v1/cancelservice/cancel/{orderId}/{loginId}",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": [
+      "inside-payment:GET:/api/v1/inside_pay_service/inside_payment/drawback/{userId}/{money}",
+      "notification:POST:/api/v1/notifyservice/notification/order_cancel_success",
+      "order:GET:/api/v1/orderservice/order/{orderId}",
+      "order:PUT:/api/v1/orderservice/order",
+      "user:GET:/api/v1/userservice/users/id/{userId}"
+    ]
+  },
+  "tests/test_cancel.py::test_can_01_c1": {
+    "direct": [
+      "cancel:GET:/api/v1/cancelservice/cancel/{orderId}/{loginId}",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": [
+      "inside-payment:GET:/api/v1/inside_pay_service/inside_payment/drawback/{userId}/{money}",
+      "order-other:GET:/api/v1/orderOtherService/orderOther/{orderId}",
+      "order-other:PUT:/api/v1/orderOtherService/orderOther",
+      "order:GET:/api/v1/orderservice/order/{orderId}"
+    ]
+  },
+  "tests/test_cancel.py::test_can_01_c2": {
+    "direct": [
+      "cancel:GET:/api/v1/cancelservice/cancel/{orderId}/{loginId}",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account",
+      "order:GET:/api/v1/orderservice/order/{orderId}",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": [
+      "inside-payment:GET:/api/v1/inside_pay_service/inside_payment/drawback/{userId}/{money}",
+      "notification:POST:/api/v1/notifyservice/notification/order_cancel_success",
+      "order:GET:/api/v1/orderservice/order/{orderId}",
+      "order:PUT:/api/v1/orderservice/order",
+      "user:GET:/api/v1/userservice/users/id/{userId}"
+    ]
+  },
+  "tests/test_cancel.py::test_can_01_d": {
+    "direct": [
+      "cancel:GET:/api/v1/cancelservice/cancel/{orderId}/{loginId}",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": [
+      "order:GET:/api/v1/orderservice/order/{orderId}"
+    ]
+  },
+  "tests/test_cancel.py::test_can_01_e": {
+    "direct": [
+      "cancel:GET:/api/v1/cancelservice/cancel/{orderId}/{loginId}",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account"
+    ],
+    "indirect": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/{orderId}",
+      "order:GET:/api/v1/orderservice/order/{orderId}"
+    ]
+  },
+  "tests/test_cancel.py::test_can_02_a": {
+    "direct": [
+      "cancel:GET:/api/v1/cancelservice/cancel/refound/{orderId}",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": [
+      "order:GET:/api/v1/orderservice/order/{orderId}"
+    ]
+  },
+  "tests/test_cancel.py::test_can_02_c": {
+    "direct": [
+      "cancel:GET:/api/v1/cancelservice/cancel/refound/{orderId}",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": [
+      "order:GET:/api/v1/orderservice/order/{orderId}"
+    ]
+  },
+  "tests/test_cancel.py::test_can_02_d": {
+    "direct": [
+      "cancel:GET:/api/v1/cancelservice/cancel/refound/{orderId}",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": [
+      "order:GET:/api/v1/orderservice/order/{orderId}"
+    ]
+  },
+  "tests/test_cancel.py::test_can_02_e": {
+    "direct": [
+      "cancel:GET:/api/v1/cancelservice/cancel/refound/{orderId}"
+    ],
+    "indirect": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/{orderId}",
+      "order:GET:/api/v1/orderservice/order/{orderId}"
+    ]
+  },
+  "tests/test_config.py::test_cfg_01_a": {
+    "direct": [
+      "config:GET:/api/v1/configservice/configs"
+    ],
+    "indirect": []
+  },
+  "tests/test_config.py::test_cfg_02_a": {
+    "direct": [
+      "config:POST:/api/v1/configservice/configs",
+      "config:PUT:/api/v1/configservice/configs"
+    ],
+    "indirect": []
+  },
+  "tests/test_config.py::test_cfg_02_b": {
+    "direct": [
+      "config:POST:/api/v1/configservice/configs",
+      "config:PUT:/api/v1/configservice/configs"
+    ],
+    "indirect": []
+  },
+  "tests/test_config.py::test_cfg_02_c": {
+    "direct": [
+      "config:PUT:/api/v1/configservice/configs"
+    ],
+    "indirect": []
+  },
+  "tests/test_config.py::test_cfg_02_d": {
+    "direct": [
+      "config:PUT:/api/v1/configservice/configs"
+    ],
+    "indirect": []
+  },
+  "tests/test_config.py::test_cfg_03_a": {
+    "direct": [
+      "config:POST:/api/v1/configservice/configs"
+    ],
+    "indirect": []
+  },
+  "tests/test_config.py::test_cfg_03_b": {
+    "direct": [
+      "config:POST:/api/v1/configservice/configs"
+    ],
+    "indirect": []
+  },
+  "tests/test_config.py::test_cfg_03_c": {
+    "direct": [
+      "config:POST:/api/v1/configservice/configs"
+    ],
+    "indirect": []
+  },
+  "tests/test_config.py::test_cfg_03_d": {
+    "direct": [
+      "config:POST:/api/v1/configservice/configs"
+    ],
+    "indirect": []
+  },
+  "tests/test_config.py::test_cfg_04_a": {
+    "direct": [
+      "config:GET:/api/v1/configservice/configs/{configName}"
+    ],
+    "indirect": []
+  },
+  "tests/test_config.py::test_cfg_04_c": {
+    "direct": [
+      "config:GET:/api/v1/configservice/configs/{configName}"
+    ],
+    "indirect": []
+  },
+  "tests/test_config.py::test_cfg_05_a": {
+    "direct": [
+      "config:DELETE:/api/v1/configservice/configs/{configName}",
+      "config:POST:/api/v1/configservice/configs"
+    ],
+    "indirect": []
+  },
+  "tests/test_config.py::test_cfg_05_c": {
+    "direct": [
+      "config:DELETE:/api/v1/configservice/configs/{configName}"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_01_a": {
+    "direct": [
+      "contacts:GET:/api/v1/contactservice/contacts"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_02_a": {
+    "direct": [
+      "contacts:POST:/api/v1/contactservice/contacts",
+      "contacts:PUT:/api/v1/contactservice/contacts"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_02_b": {
+    "direct": [
+      "contacts:POST:/api/v1/contactservice/contacts",
+      "contacts:PUT:/api/v1/contactservice/contacts"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_02_c": {
+    "direct": [
+      "contacts:PUT:/api/v1/contactservice/contacts"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_02_d": {
+    "direct": [
+      "contacts:POST:/api/v1/contactservice/contacts",
+      "contacts:PUT:/api/v1/contactservice/contacts"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_03_a": {
+    "direct": [
+      "contacts:POST:/api/v1/contactservice/contacts"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_03_b": {
+    "direct": [
+      "contacts:POST:/api/v1/contactservice/contacts"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_03_c": {
+    "direct": [
+      "contacts:POST:/api/v1/contactservice/contacts"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_03_d": {
+    "direct": [
+      "contacts:POST:/api/v1/contactservice/contacts"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_04_a": {
+    "direct": [
+      "contacts:GET:/api/v1/contactservice/contacts/{id}"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_04_c": {
+    "direct": [
+      "contacts:GET:/api/v1/contactservice/contacts/{id}"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_05_a": {
+    "direct": [
+      "contacts:DELETE:/api/v1/contactservice/contacts/{contactsId}",
+      "contacts:POST:/api/v1/contactservice/contacts"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_05_c": {
+    "direct": [
+      "contacts:DELETE:/api/v1/contactservice/contacts/{contactsId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_06_a": {
+    "direct": [
+      "contacts:POST:/api/v1/contactservice/contacts/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_06_b": {
+    "direct": [
+      "contacts:POST:/api/v1/contactservice/contacts/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_06_d": {
+    "direct": [
+      "contacts:POST:/api/v1/contactservice/contacts/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_07_a": {
+    "direct": [
+      "contacts:GET:/api/v1/contactservice/contacts/account/{accountId}",
+      "contacts:POST:/api/v1/contactservice/contacts"
+    ],
+    "indirect": []
+  },
+  "tests/test_contacts.py::test_con_07_d": {
+    "direct": [
+      "contacts:GET:/api/v1/contactservice/contacts/account/{accountId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_inside_payment.py::test_ipy_01_a": {
+    "direct": [
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": [
+      "order:GET:/api/v1/orderservice/order/status/{orderId}/{status}",
+      "order:GET:/api/v1/orderservice/order/{orderId}"
+    ]
+  },
+  "tests/test_inside_payment.py::test_ipy_01_c": {
+    "direct": [
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": [
+      "order:GET:/api/v1/orderservice/order/status/{orderId}/{status}",
+      "order:GET:/api/v1/orderservice/order/{orderId}",
+      "payment:POST:/api/v1/paymentservice/payment"
+    ]
+  },
+  "tests/test_inside_payment.py::test_ipy_01_e": {
+    "direct": [
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account"
+    ],
+    "indirect": [
+      "order:GET:/api/v1/orderservice/order/{orderId}"
+    ]
+  },
+  "tests/test_inside_payment.py::test_ipy_01_f": {
+    "direct": [
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": [
+      "order:GET:/api/v1/orderservice/order/status/{orderId}/{status}",
+      "order:GET:/api/v1/orderservice/order/{orderId}"
+    ]
+  },
+  "tests/test_inside_payment.py::test_ipy_01_g": {
+    "direct": [
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account"
+    ],
+    "indirect": []
+  },
+  "tests/test_inside_payment.py::test_ipy_02_a": {
+    "direct": [
+      "inside-payment:GET:/api/v1/inside_pay_service/inside_payment/{userId}/{money}",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account"
+    ],
+    "indirect": []
+  },
+  "tests/test_inside_payment.py::test_ipy_03_a": {
+    "direct": [
+      "inside-payment:GET:/api/v1/inside_pay_service/inside_payment/payment",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/difference"
+    ],
+    "indirect": []
+  },
+  "tests/test_inside_payment.py::test_ipy_04_a": {
+    "direct": [
+      "inside-payment:GET:/api/v1/inside_pay_service/inside_payment/money"
+    ],
+    "indirect": []
+  },
+  "tests/test_inside_payment.py::test_ipy_05_a": {
+    "direct": [
+      "inside-payment:GET:/api/v1/inside_pay_service/inside_payment/drawback/{userId}/{money}",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account"
+    ],
+    "indirect": []
+  },
+  "tests/test_inside_payment.py::test_ipy_06_a": {
+    "direct": [
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/difference"
+    ],
+    "indirect": []
+  },
+  "tests/test_inside_payment.py::test_ipy_06_b": {
+    "direct": [
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/difference"
+    ],
+    "indirect": []
+  },
+  "tests/test_inside_payment.py::test_ipy_06_g": {
+    "direct": [
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/difference"
+    ],
+    "indirect": []
+  },
+  "tests/test_inside_payment.py::test_ipy_07_a": {
+    "direct": [
+      "inside-payment:GET:/api/v1/inside_pay_service/inside_payment/account",
+      "inside-payment:GET:/api/v1/inside_pay_service/inside_payment/{userId}/{money}",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account",
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/difference"
+    ],
+    "indirect": []
+  },
+  "tests/test_inside_payment.py::test_ipy_08_a": {
+    "direct": [
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account"
+    ],
+    "indirect": []
+  },
+  "tests/test_inside_payment.py::test_ipy_08_c": {
+    "direct": [
+      "inside-payment:POST:/api/v1/inside_pay_service/inside_payment/account"
+    ],
+    "indirect": []
+  },
+  "tests/test_notification.py::test_not_01_a": {
+    "direct": [
+      "notification:POST:/api/v1/notifyservice/notification/preserve_success"
+    ],
+    "indirect": []
+  },
+  "tests/test_notification.py::test_not_01_b": {
+    "direct": [
+      "notification:POST:/api/v1/notifyservice/notification/preserve_success"
+    ],
+    "indirect": []
+  },
+  "tests/test_notification.py::test_not_01_d": {
+    "direct": [
+      "notification:POST:/api/v1/notifyservice/notification/preserve_success"
+    ],
+    "indirect": []
+  },
+  "tests/test_notification.py::test_not_02_a": {
+    "direct": [
+      "notification:POST:/api/v1/notifyservice/notification/order_create_success"
+    ],
+    "indirect": []
+  },
+  "tests/test_notification.py::test_not_02_b": {
+    "direct": [
+      "notification:POST:/api/v1/notifyservice/notification/order_create_success"
+    ],
+    "indirect": []
+  },
+  "tests/test_notification.py::test_not_02_d": {
+    "direct": [
+      "notification:POST:/api/v1/notifyservice/notification/order_create_success"
+    ],
+    "indirect": []
+  },
+  "tests/test_notification.py::test_not_03_a": {
+    "direct": [
+      "notification:POST:/api/v1/notifyservice/notification/order_changed_success"
+    ],
+    "indirect": []
+  },
+  "tests/test_notification.py::test_not_03_b": {
+    "direct": [
+      "notification:POST:/api/v1/notifyservice/notification/order_changed_success"
+    ],
+    "indirect": []
+  },
+  "tests/test_notification.py::test_not_03_d": {
+    "direct": [
+      "notification:POST:/api/v1/notifyservice/notification/order_changed_success"
+    ],
+    "indirect": []
+  },
+  "tests/test_notification.py::test_not_04_a": {
+    "direct": [
+      "notification:POST:/api/v1/notifyservice/notification/order_cancel_success"
+    ],
+    "indirect": []
+  },
+  "tests/test_notification.py::test_not_04_b": {
+    "direct": [
+      "notification:POST:/api/v1/notifyservice/notification/order_cancel_success"
+    ],
+    "indirect": []
+  },
+  "tests/test_notification.py::test_not_04_d": {
+    "direct": [
+      "notification:POST:/api/v1/notifyservice/notification/order_cancel_success"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_01_a": {
+    "direct": [
+      "order:GET:/api/v1/orderservice/order",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_02_a": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "order:PUT:/api/v1/orderservice/order"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_02_c": {
+    "direct": [
+      "order:PUT:/api/v1/orderservice/order"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_14_a": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "order:PUT:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_14_c": {
+    "direct": [
+      "order:PUT:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_03_a": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_03_b": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_03_c": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_15_a": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_15_b": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_15_c": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_04_a": {
+    "direct": [
+      "order:GET:/api/v1/orderservice/order/{travelDate}/{trainNumber}",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_04_d": {
+    "direct": [
+      "order:GET:/api/v1/orderservice/order/{travelDate}/{trainNumber}"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_05_a": {
+    "direct": [
+      "order:GET:/api/v1/orderservice/order/{orderId}",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_05_c": {
+    "direct": [
+      "order:GET:/api/v1/orderservice/order/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_06_a": {
+    "direct": [
+      "order:DELETE:/api/v1/orderservice/order/{orderId}",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_06_c": {
+    "direct": [
+      "order:DELETE:/api/v1/orderservice/order/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_07_a": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "order:POST:/api/v1/orderservice/order/tickets"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_07_b": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "order:POST:/api/v1/orderservice/order/tickets"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_07_d": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/tickets"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_08_a": {
+    "direct": [
+      "order:GET:/api/v1/orderservice/order/status/{orderId}/{status}",
+      "order:GET:/api/v1/orderservice/order/{orderId}",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_08_e": {
+    "direct": [
+      "order:GET:/api/v1/orderservice/order/status/{orderId}/{status}"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_09_a": {
+    "direct": [
+      "order:GET:/api/v1/orderservice/order/security/{checkDate}/{accountId}",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_09_e": {
+    "direct": [
+      "order:GET:/api/v1/orderservice/order/security/{checkDate}/{accountId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_10_a": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "order:POST:/api/v1/orderservice/order/refresh"
+    ],
+    "indirect": [
+      "station:POST:/api/v1/stationservice/stations/namelist"
+    ]
+  },
+  "tests/test_order.py::test_ord_10_b": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "order:POST:/api/v1/orderservice/order/refresh"
+    ],
+    "indirect": [
+      "station:POST:/api/v1/stationservice/stations/namelist"
+    ]
+  },
+  "tests/test_order.py::test_ord_10_d": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "order:POST:/api/v1/orderservice/order/refresh"
+    ],
+    "indirect": [
+      "station:POST:/api/v1/stationservice/stations/namelist"
+    ]
+  },
+  "tests/test_order.py::test_ord_10_f": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "order:POST:/api/v1/orderservice/order/refresh"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_11_a": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "order:POST:/api/v1/orderservice/order/query"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_11_b": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "order:POST:/api/v1/orderservice/order/query"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_11_d": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "order:POST:/api/v1/orderservice/order/query"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_11_f": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "order:POST:/api/v1/orderservice/order/query"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_12_a": {
+    "direct": [
+      "order:GET:/api/v1/orderservice/order/price/{orderId}",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_12_c": {
+    "direct": [
+      "order:GET:/api/v1/orderservice/order/price/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_13_a": {
+    "direct": [
+      "order:GET:/api/v1/orderservice/order/orderPay/{orderId}",
+      "order:POST:/api/v1/orderservice/order/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order.py::test_ord_13_e": {
+    "direct": [
+      "order:GET:/api/v1/orderservice/order/orderPay/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_01_a": {
+    "direct": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_02_a": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order-other:PUT:/api/v1/orderOtherService/orderOther"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_02_c": {
+    "direct": [
+      "order-other:PUT:/api/v1/orderOtherService/orderOther"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_14_a": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order-other:PUT:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_14_c": {
+    "direct": [
+      "order-other:PUT:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_03_a": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_03_b": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_03_c": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_15_a": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_15_b": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_15_c": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_04_a": {
+    "direct": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/{travelDate}/{trainNumber}",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_04_d": {
+    "direct": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/{travelDate}/{trainNumber}"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_05_a": {
+    "direct": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/{orderId}",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_05_c": {
+    "direct": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_06_a": {
+    "direct": [
+      "order-other:DELETE:/api/v1/orderOtherService/orderOther/{orderId}",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_06_c": {
+    "direct": [
+      "order-other:DELETE:/api/v1/orderOtherService/orderOther/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_07_a": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/tickets"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_07_b": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/tickets"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_07_d": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/tickets"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_08_a": {
+    "direct": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/status/{orderId}/{status}",
+      "order-other:GET:/api/v1/orderOtherService/orderOther/{orderId}",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_08_e": {
+    "direct": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/status/{orderId}/{status}"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_09_a": {
+    "direct": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/security/{checkDate}/{accountId}",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_09_e": {
+    "direct": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/security/{checkDate}/{accountId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_10_a": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/refresh"
+    ],
+    "indirect": [
+      "station:POST:/api/v1/stationservice/stations/namelist"
+    ]
+  },
+  "tests/test_order_other.py::test_oro_10_b": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/refresh"
+    ],
+    "indirect": [
+      "station:POST:/api/v1/stationservice/stations/namelist"
+    ]
+  },
+  "tests/test_order_other.py::test_oro_10_d": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/refresh"
+    ],
+    "indirect": [
+      "station:POST:/api/v1/stationservice/stations/namelist"
+    ]
+  },
+  "tests/test_order_other.py::test_oro_10_f": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/refresh"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_11_a": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/query"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_11_b": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/query"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_11_d": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/query"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_11_f": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/query"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_12_a": {
+    "direct": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/price/{orderId}",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_12_c": {
+    "direct": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/price/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_13_a": {
+    "direct": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/orderPay/{orderId}",
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin"
+    ],
+    "indirect": []
+  },
+  "tests/test_order_other.py::test_oro_13_e": {
+    "direct": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/orderPay/{orderId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_payment.py::test_pay_01_a": {
+    "direct": [
+      "payment:GET:/api/v1/paymentservice/payment",
+      "payment:POST:/api/v1/paymentservice/payment"
+    ],
+    "indirect": []
+  },
+  "tests/test_payment.py::test_pay_02_a": {
+    "direct": [
+      "payment:POST:/api/v1/paymentservice/payment"
+    ],
+    "indirect": []
+  },
+  "tests/test_payment.py::test_pay_02_b": {
+    "direct": [
+      "payment:POST:/api/v1/paymentservice/payment"
+    ],
+    "indirect": []
+  },
+  "tests/test_payment.py::test_pay_02_f": {
+    "direct": [
+      "payment:POST:/api/v1/paymentservice/payment"
+    ],
+    "indirect": []
+  },
+  "tests/test_payment.py::test_pay_03_a": {
+    "direct": [
+      "payment:POST:/api/v1/paymentservice/payment/money"
+    ],
+    "indirect": []
+  },
+  "tests/test_payment.py::test_pay_03_b": {
+    "direct": [
+      "payment:POST:/api/v1/paymentservice/payment/money"
+    ],
+    "indirect": []
+  },
+  "tests/test_preserve.py::test_prs_01_a": {
+    "direct": [
+      "contacts:POST:/api/v1/contactservice/contacts",
+      "preserve:POST:/api/v1/preserveservice/preserve",
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": [
+      "assurance:GET:/api/v1/assuranceservice/assurances/{typeIndex}/{orderId}",
+      "basic:GET:/api/v1/basicservice/basic/{stationName}",
+      "basic:POST:/api/v1/basicservice/basic/travel",
+      "config:GET:/api/v1/configservice/configs/{configName}",
+      "contacts:GET:/api/v1/contactservice/contacts/{id}",
+      "notification:POST:/api/v1/notifyservice/notification/preserve_success",
+      "order-other:GET:/api/v1/orderOtherService/orderOther/security/{checkDate}/{accountId}",
+      "order:GET:/api/v1/orderservice/order/security/{checkDate}/{accountId}",
+      "order:GET:/api/v1/orderservice/order/{travelDate}/{trainNumber}",
+      "order:POST:/api/v1/orderservice/order",
+      "order:POST:/api/v1/orderservice/order/tickets",
+      "price:GET:/api/v1/priceservice/prices/{routeId}/{trainType}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "seat:POST:/api/v1/seatservice/seats",
+      "seat:POST:/api/v1/seatservice/seats/left_tickets",
+      "security:GET:/api/v1/securityservice/securityConfigs/{accountId}",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "ticketinfo:GET:/api/v1/ticketinfoservice/ticketinfo/{name}",
+      "ticketinfo:POST:/api/v1/ticketinfoservice/ticketinfo",
+      "train:GET:/api/v1/trainservice/trains/{id}",
+      "travel:GET:/api/v1/travelservice/routes/{tripId}",
+      "travel:GET:/api/v1/travelservice/train_types/{tripId}",
+      "travel:POST:/api/v1/travelservice/trip_detail",
+      "user:GET:/api/v1/userservice/users/id/{userId}"
+    ]
+  },
+  "tests/test_preserve.py::test_prs_01_c": {
+    "direct": [
+      "contacts:POST:/api/v1/contactservice/contacts",
+      "preserve:POST:/api/v1/preserveservice/preserve",
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": [
+      "basic:GET:/api/v1/basicservice/basic/{stationName}",
+      "basic:POST:/api/v1/basicservice/basic/travel",
+      "config:GET:/api/v1/configservice/configs/{configName}",
+      "contacts:GET:/api/v1/contactservice/contacts/{id}",
+      "notification:POST:/api/v1/notifyservice/notification/preserve_success",
+      "order-other:GET:/api/v1/orderOtherService/orderOther/security/{checkDate}/{accountId}",
+      "order:GET:/api/v1/orderservice/order/security/{checkDate}/{accountId}",
+      "order:GET:/api/v1/orderservice/order/{travelDate}/{trainNumber}",
+      "order:POST:/api/v1/orderservice/order",
+      "order:POST:/api/v1/orderservice/order/tickets",
+      "price:GET:/api/v1/priceservice/prices/{routeId}/{trainType}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "seat:POST:/api/v1/seatservice/seats",
+      "seat:POST:/api/v1/seatservice/seats/left_tickets",
+      "security:GET:/api/v1/securityservice/securityConfigs/{accountId}",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "ticketinfo:GET:/api/v1/ticketinfoservice/ticketinfo/{name}",
+      "ticketinfo:POST:/api/v1/ticketinfoservice/ticketinfo",
+      "train:GET:/api/v1/trainservice/trains/{id}",
+      "travel:GET:/api/v1/travelservice/routes/{tripId}",
+      "travel:GET:/api/v1/travelservice/train_types/{tripId}",
+      "travel:POST:/api/v1/travelservice/trip_detail",
+      "user:GET:/api/v1/userservice/users/id/{userId}"
+    ]
+  },
+  "tests/test_preserve.py::test_prs_01_d": {
+    "direct": [
+      "contacts:POST:/api/v1/contactservice/contacts",
+      "order:POST:/api/v1/orderservice/order/admin",
+      "preserve:POST:/api/v1/preserveservice/preserve",
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/security/{checkDate}/{accountId}",
+      "order:GET:/api/v1/orderservice/order/security/{checkDate}/{accountId}",
+      "security:GET:/api/v1/securityservice/securityConfigs/{accountId}"
+    ]
+  },
+  "tests/test_preserve.py::test_prs_01_e": {
+    "direct": [
+      "preserve:POST:/api/v1/preserveservice/preserve",
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": [
+      "contacts:GET:/api/v1/contactservice/contacts/{id}",
+      "order-other:GET:/api/v1/orderOtherService/orderOther/security/{checkDate}/{accountId}",
+      "order:GET:/api/v1/orderservice/order/security/{checkDate}/{accountId}",
+      "security:GET:/api/v1/securityservice/securityConfigs/{accountId}"
+    ]
+  },
+  "tests/test_preserve.py::test_prs_01_f": {
+    "direct": [
+      "preserve:POST:/api/v1/preserveservice/preserve",
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_01_a": {
+    "direct": [
+      "price:GET:/api/v1/priceservice/prices"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_02_a": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "price:PUT:/api/v1/priceservice/prices"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_02_b": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "price:PUT:/api/v1/priceservice/prices"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_02_c": {
+    "direct": [
+      "price:PUT:/api/v1/priceservice/prices"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_02_d": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "price:PUT:/api/v1/priceservice/prices"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_03_a": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_03_b": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_03_c": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_03_d": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_03_e": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_04_a": {
+    "direct": [
+      "price:DELETE:/api/v1/priceservice/prices",
+      "price:POST:/api/v1/priceservice/prices"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_04_b": {
+    "direct": [
+      "price:DELETE:/api/v1/priceservice/prices",
+      "price:POST:/api/v1/priceservice/prices"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_04_c": {
+    "direct": [
+      "price:DELETE:/api/v1/priceservice/prices"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_05_a": {
+    "direct": [
+      "price:GET:/api/v1/priceservice/prices/{routeId}/{trainType}"
+    ],
+    "indirect": []
+  },
+  "tests/test_price.py::test_prc_05_c": {
+    "direct": [
+      "price:GET:/api/v1/priceservice/prices/{routeId}/{trainType}"
+    ],
+    "indirect": []
+  },
+  "tests/test_route.py::test_rte_01_a": {
+    "direct": [
+      "route:GET:/api/v1/routeservice/routes"
+    ],
+    "indirect": []
+  },
+  "tests/test_route.py::test_rte_02_a": {
+    "direct": [
+      "route:POST:/api/v1/routeservice/routes"
+    ],
+    "indirect": []
+  },
+  "tests/test_route.py::test_rte_02_b": {
+    "direct": [
+      "route:POST:/api/v1/routeservice/routes"
+    ],
+    "indirect": []
+  },
+  "tests/test_route.py::test_rte_02_c": {
+    "direct": [
+      "route:POST:/api/v1/routeservice/routes"
+    ],
+    "indirect": []
+  },
+  "tests/test_route.py::test_rte_02_e": {
+    "direct": [
+      "route:POST:/api/v1/routeservice/routes"
+    ],
+    "indirect": []
+  },
+  "tests/test_route.py::test_rte_02_f": {
+    "direct": [
+      "route:POST:/api/v1/routeservice/routes"
+    ],
+    "indirect": []
+  },
+  "tests/test_route.py::test_rte_03_a": {
+    "direct": [
+      "route:GET:/api/v1/routeservice/routes/{startId}/{terminalId}",
+      "route:POST:/api/v1/routeservice/routes"
+    ],
+    "indirect": []
+  },
+  "tests/test_route.py::test_rte_03_d": {
+    "direct": [
+      "route:GET:/api/v1/routeservice/routes/{startId}/{terminalId}",
+      "route:POST:/api/v1/routeservice/routes"
+    ],
+    "indirect": []
+  },
+  "tests/test_route.py::test_rte_04_a": {
+    "direct": [
+      "route:GET:/api/v1/routeservice/routes/{routeId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_route.py::test_rte_04_c": {
+    "direct": [
+      "route:GET:/api/v1/routeservice/routes/{routeId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_route.py::test_rte_05_a": {
+    "direct": [
+      "route:DELETE:/api/v1/routeservice/routes/{routeId}",
+      "route:POST:/api/v1/routeservice/routes"
+    ],
+    "indirect": []
+  },
+  "tests/test_route.py::test_rte_05_c": {
+    "direct": [
+      "route:DELETE:/api/v1/routeservice/routes/{routeId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_seat.py::test_sea_01_a": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "seat:POST:/api/v1/seatservice/seats",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": [
+      "order:POST:/api/v1/orderservice/order/tickets",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "train:GET:/api/v1/trainservice/trains/{id}",
+      "travel:GET:/api/v1/travelservice/routes/{tripId}",
+      "travel:GET:/api/v1/travelservice/train_types/{tripId}"
+    ]
+  },
+  "tests/test_seat.py::test_sea_01_c": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "seat:POST:/api/v1/seatservice/seats",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": [
+      "order:POST:/api/v1/orderservice/order/tickets",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "train:GET:/api/v1/trainservice/trains/{id}",
+      "travel:GET:/api/v1/travelservice/routes/{tripId}",
+      "travel:GET:/api/v1/travelservice/train_types/{tripId}"
+    ]
+  },
+  "tests/test_seat.py::test_sea_02_a": {
+    "direct": [
+      "order:POST:/api/v1/orderservice/order/admin",
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "seat:POST:/api/v1/seatservice/seats/left_tickets",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": [
+      "config:GET:/api/v1/configservice/configs/{configName}",
+      "order:POST:/api/v1/orderservice/order/tickets",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "train:GET:/api/v1/trainservice/trains/{id}",
+      "travel:GET:/api/v1/travelservice/routes/{tripId}",
+      "travel:GET:/api/v1/travelservice/train_types/{tripId}"
+    ]
+  },
+  "tests/test_seat.py::test_sea_02_c": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "seat:POST:/api/v1/seatservice/seats/left_tickets",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": [
+      "config:GET:/api/v1/configservice/configs/{configName}",
+      "order:POST:/api/v1/orderservice/order/tickets",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "train:GET:/api/v1/trainservice/trains/{id}",
+      "travel:GET:/api/v1/travelservice/routes/{tripId}",
+      "travel:GET:/api/v1/travelservice/train_types/{tripId}"
+    ]
+  },
+  "tests/test_security.py::test_sec_01_a": {
+    "direct": [
+      "security:GET:/api/v1/securityservice/securityConfigs"
+    ],
+    "indirect": []
+  },
+  "tests/test_security.py::test_sec_02_a": {
+    "direct": [
+      "security:POST:/api/v1/securityservice/securityConfigs",
+      "security:PUT:/api/v1/securityservice/securityConfigs"
+    ],
+    "indirect": []
+  },
+  "tests/test_security.py::test_sec_02_b": {
+    "direct": [
+      "security:POST:/api/v1/securityservice/securityConfigs",
+      "security:PUT:/api/v1/securityservice/securityConfigs"
+    ],
+    "indirect": []
+  },
+  "tests/test_security.py::test_sec_02_c": {
+    "direct": [
+      "security:PUT:/api/v1/securityservice/securityConfigs"
+    ],
+    "indirect": []
+  },
+  "tests/test_security.py::test_sec_03_a": {
+    "direct": [
+      "security:POST:/api/v1/securityservice/securityConfigs"
+    ],
+    "indirect": []
+  },
+  "tests/test_security.py::test_sec_03_b": {
+    "direct": [
+      "security:POST:/api/v1/securityservice/securityConfigs"
+    ],
+    "indirect": []
+  },
+  "tests/test_security.py::test_sec_03_c": {
+    "direct": [
+      "security:POST:/api/v1/securityservice/securityConfigs"
+    ],
+    "indirect": []
+  },
+  "tests/test_security.py::test_sec_04_a": {
+    "direct": [
+      "security:DELETE:/api/v1/securityservice/securityConfigs/{id}",
+      "security:POST:/api/v1/securityservice/securityConfigs"
+    ],
+    "indirect": []
+  },
+  "tests/test_security.py::test_sec_04_c": {
+    "direct": [
+      "security:DELETE:/api/v1/securityservice/securityConfigs/{id}"
+    ],
+    "indirect": []
+  },
+  "tests/test_security.py::test_sec_05_a": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order:POST:/api/v1/orderservice/order/admin",
+      "security:GET:/api/v1/securityservice/securityConfigs/{accountId}"
+    ],
+    "indirect": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/security/{checkDate}/{accountId}",
+      "order:GET:/api/v1/orderservice/order/security/{checkDate}/{accountId}"
+    ]
+  },
+  "tests/test_security.py::test_sec_05_c1": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order:POST:/api/v1/orderservice/order/admin",
+      "security:GET:/api/v1/securityservice/securityConfigs/{accountId}"
+    ],
+    "indirect": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/security/{checkDate}/{accountId}",
+      "order:GET:/api/v1/orderservice/order/security/{checkDate}/{accountId}"
+    ]
+  },
+  "tests/test_security.py::test_sec_05_c2": {
+    "direct": [
+      "order-other:POST:/api/v1/orderOtherService/orderOther/admin",
+      "order:POST:/api/v1/orderservice/order/admin",
+      "security:GET:/api/v1/securityservice/securityConfigs/{accountId}"
+    ],
+    "indirect": [
+      "order-other:GET:/api/v1/orderOtherService/orderOther/security/{checkDate}/{accountId}",
+      "order:GET:/api/v1/orderservice/order/security/{checkDate}/{accountId}"
+    ]
+  },
+  "tests/test_station.py::test_sta_01_a": {
+    "direct": [
+      "station:GET:/api/v1/stationservice/stations"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_02_a": {
+    "direct": [
+      "station:POST:/api/v1/stationservice/stations",
+      "station:PUT:/api/v1/stationservice/stations"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_02_b": {
+    "direct": [
+      "station:POST:/api/v1/stationservice/stations",
+      "station:PUT:/api/v1/stationservice/stations"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_02_c": {
+    "direct": [
+      "station:PUT:/api/v1/stationservice/stations"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_03_a": {
+    "direct": [
+      "station:POST:/api/v1/stationservice/stations"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_03_b": {
+    "direct": [
+      "station:POST:/api/v1/stationservice/stations"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_03_c": {
+    "direct": [
+      "station:POST:/api/v1/stationservice/stations"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_04_a": {
+    "direct": [
+      "station:DELETE:/api/v1/stationservice/stations",
+      "station:POST:/api/v1/stationservice/stations"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_04_b": {
+    "direct": [
+      "station:DELETE:/api/v1/stationservice/stations",
+      "station:POST:/api/v1/stationservice/stations"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_04_c": {
+    "direct": [
+      "station:DELETE:/api/v1/stationservice/stations"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_05_a": {
+    "direct": [
+      "station:POST:/api/v1/stationservice/stations/namelist"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_05_d": {
+    "direct": [
+      "station:POST:/api/v1/stationservice/stations/namelist"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_06_a": {
+    "direct": [
+      "station:GET:/api/v1/stationservice/stations/name/{stationIdForName}"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_06_c": {
+    "direct": [
+      "station:GET:/api/v1/stationservice/stations/name/{stationIdForName}"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_07_a": {
+    "direct": [
+      "station:POST:/api/v1/stationservice/stations/idlist"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_07_d": {
+    "direct": [
+      "station:POST:/api/v1/stationservice/stations/idlist"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_08_a": {
+    "direct": [
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_station.py::test_sta_08_c": {
+    "direct": [
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_ticketinfo.py::test_tki_01_a": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "ticketinfo:POST:/api/v1/ticketinfoservice/ticketinfo",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": [
+      "basic:POST:/api/v1/basicservice/basic/travel",
+      "price:GET:/api/v1/priceservice/prices/{routeId}/{trainType}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "train:GET:/api/v1/trainservice/trains/{id}"
+    ]
+  },
+  "tests/test_ticketinfo.py::test_tki_01_b": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "ticketinfo:POST:/api/v1/ticketinfoservice/ticketinfo",
+      "train:POST:/api/v1/trainservice/trains"
+    ],
+    "indirect": [
+      "basic:POST:/api/v1/basicservice/basic/travel",
+      "price:GET:/api/v1/priceservice/prices/{routeId}/{trainType}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "train:GET:/api/v1/trainservice/trains/{id}"
+    ]
+  },
+  "tests/test_ticketinfo.py::test_tki_01_e": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "ticketinfo:POST:/api/v1/ticketinfoservice/ticketinfo",
+      "train:POST:/api/v1/trainservice/trains"
+    ],
+    "indirect": [
+      "basic:POST:/api/v1/basicservice/basic/travel",
+      "price:GET:/api/v1/priceservice/prices/{routeId}/{trainType}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "train:GET:/api/v1/trainservice/trains/{id}"
+    ]
+  },
+  "tests/test_ticketinfo.py::test_tki_01_f": {
+    "direct": [
+      "ticketinfo:POST:/api/v1/ticketinfoservice/ticketinfo"
+    ],
+    "indirect": []
+  },
+  "tests/test_ticketinfo.py::test_tki_02_a": {
+    "direct": [
+      "ticketinfo:GET:/api/v1/ticketinfoservice/ticketinfo/{name}"
+    ],
+    "indirect": [
+      "basic:GET:/api/v1/basicservice/basic/{stationName}",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}"
+    ]
+  },
+  "tests/test_ticketinfo.py::test_tki_02_c": {
+    "direct": [
+      "ticketinfo:GET:/api/v1/ticketinfoservice/ticketinfo/{name}"
+    ],
+    "indirect": [
+      "basic:GET:/api/v1/basicservice/basic/{stationName}",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}"
+    ]
+  },
+  "tests/test_train.py::test_trn_01_a": {
+    "direct": [
+      "train:GET:/api/v1/trainservice/trains"
+    ],
+    "indirect": []
+  },
+  "tests/test_train.py::test_trn_02_a": {
+    "direct": [
+      "train:POST:/api/v1/trainservice/trains",
+      "train:PUT:/api/v1/trainservice/trains"
+    ],
+    "indirect": []
+  },
+  "tests/test_train.py::test_trn_02_b": {
+    "direct": [
+      "train:GET:/api/v1/trainservice/trains/{id}",
+      "train:POST:/api/v1/trainservice/trains",
+      "train:PUT:/api/v1/trainservice/trains"
+    ],
+    "indirect": []
+  },
+  "tests/test_train.py::test_trn_02_c": {
+    "direct": [
+      "train:PUT:/api/v1/trainservice/trains"
+    ],
+    "indirect": []
+  },
+  "tests/test_train.py::test_trn_03_a": {
+    "direct": [
+      "train:POST:/api/v1/trainservice/trains"
+    ],
+    "indirect": []
+  },
+  "tests/test_train.py::test_trn_03_b": {
+    "direct": [
+      "train:POST:/api/v1/trainservice/trains"
+    ],
+    "indirect": []
+  },
+  "tests/test_train.py::test_trn_03_c": {
+    "direct": [
+      "train:POST:/api/v1/trainservice/trains"
+    ],
+    "indirect": []
+  },
+  "tests/test_train.py::test_trn_03_d": {
+    "direct": [
+      "train:POST:/api/v1/trainservice/trains"
+    ],
+    "indirect": []
+  },
+  "tests/test_train.py::test_trn_04_a": {
+    "direct": [
+      "train:GET:/api/v1/trainservice/trains/{id}"
+    ],
+    "indirect": []
+  },
+  "tests/test_train.py::test_trn_04_c": {
+    "direct": [
+      "train:GET:/api/v1/trainservice/trains/{id}"
+    ],
+    "indirect": []
+  },
+  "tests/test_train.py::test_trn_05_a": {
+    "direct": [
+      "train:DELETE:/api/v1/trainservice/trains/{id}",
+      "train:POST:/api/v1/trainservice/trains"
+    ],
+    "indirect": []
+  },
+  "tests/test_train.py::test_trn_05_c": {
+    "direct": [
+      "train:DELETE:/api/v1/trainservice/trains/{id}"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_01_a": {
+    "direct": [
+      "travel:GET:/api/v1/travelservice/trips"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_02_a": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips",
+      "travel:PUT:/api/v1/travelservice/trips"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_02_c": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:PUT:/api/v1/travelservice/trips"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_02_d": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips",
+      "travel:PUT:/api/v1/travelservice/trips"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_03_a": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_03_c": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_03_d": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_04_a": {
+    "direct": [
+      "travel:GET:/api/v1/travelservice/trips/{tripId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_04_c": {
+    "direct": [
+      "travel:GET:/api/v1/travelservice/trips/{tripId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_05_a": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:DELETE:/api/v1/travelservice/trips/{tripId}",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_05_c": {
+    "direct": [
+      "travel:DELETE:/api/v1/travelservice/trips/{tripId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_06_a": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips",
+      "travel:POST:/api/v1/travelservice/trips/routes"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_06_d": {
+    "direct": [
+      "travel:POST:/api/v1/travelservice/trips/routes"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_07_a": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips",
+      "travel:POST:/api/v1/travelservice/trips/left"
+    ],
+    "indirect": [
+      "basic:GET:/api/v1/basicservice/basic/{stationName}",
+      "basic:POST:/api/v1/basicservice/basic/travel",
+      "config:GET:/api/v1/configservice/configs/{configName}",
+      "order:GET:/api/v1/orderservice/order/{travelDate}/{trainNumber}",
+      "order:POST:/api/v1/orderservice/order/tickets",
+      "price:GET:/api/v1/priceservice/prices/{routeId}/{trainType}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "seat:POST:/api/v1/seatservice/seats/left_tickets",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "ticketinfo:GET:/api/v1/ticketinfoservice/ticketinfo/{name}",
+      "ticketinfo:POST:/api/v1/ticketinfoservice/ticketinfo",
+      "train:GET:/api/v1/trainservice/trains/{id}",
+      "travel:GET:/api/v1/travelservice/routes/{tripId}",
+      "travel:GET:/api/v1/travelservice/train_types/{tripId}"
+    ]
+  },
+  "tests/test_travel.py::test_trv_07_b": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips",
+      "travel:POST:/api/v1/travelservice/trips/left"
+    ],
+    "indirect": [
+      "basic:GET:/api/v1/basicservice/basic/{stationName}",
+      "basic:POST:/api/v1/basicservice/basic/travel",
+      "config:GET:/api/v1/configservice/configs/{configName}",
+      "order:GET:/api/v1/orderservice/order/{travelDate}/{trainNumber}",
+      "order:POST:/api/v1/orderservice/order/tickets",
+      "price:GET:/api/v1/priceservice/prices/{routeId}/{trainType}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "seat:POST:/api/v1/seatservice/seats/left_tickets",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "ticketinfo:GET:/api/v1/ticketinfoservice/ticketinfo/{name}",
+      "ticketinfo:POST:/api/v1/ticketinfoservice/ticketinfo",
+      "train:GET:/api/v1/trainservice/trains/{id}",
+      "travel:GET:/api/v1/travelservice/routes/{tripId}",
+      "travel:GET:/api/v1/travelservice/train_types/{tripId}"
+    ]
+  },
+  "tests/test_travel.py::test_trv_07_d": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips",
+      "travel:POST:/api/v1/travelservice/trips/left"
+    ],
+    "indirect": [
+      "basic:GET:/api/v1/basicservice/basic/{stationName}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "ticketinfo:GET:/api/v1/ticketinfoservice/ticketinfo/{name}"
+    ]
+  },
+  "tests/test_travel.py::test_trv_07_e": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trips",
+      "travel:POST:/api/v1/travelservice/trips/left"
+    ],
+    "indirect": [
+      "basic:GET:/api/v1/basicservice/basic/{stationName}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "ticketinfo:GET:/api/v1/ticketinfoservice/ticketinfo/{name}"
+    ]
+  },
+  "tests/test_travel.py::test_trv_07_f": {
+    "direct": [
+      "travel:POST:/api/v1/travelservice/trips/left"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_08_a": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trip_detail",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": [
+      "basic:GET:/api/v1/basicservice/basic/{stationName}",
+      "basic:POST:/api/v1/basicservice/basic/travel",
+      "config:GET:/api/v1/configservice/configs/{configName}",
+      "order:GET:/api/v1/orderservice/order/{travelDate}/{trainNumber}",
+      "order:POST:/api/v1/orderservice/order/tickets",
+      "price:GET:/api/v1/priceservice/prices/{routeId}/{trainType}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "seat:POST:/api/v1/seatservice/seats/left_tickets",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "ticketinfo:GET:/api/v1/ticketinfoservice/ticketinfo/{name}",
+      "ticketinfo:POST:/api/v1/ticketinfoservice/ticketinfo",
+      "train:GET:/api/v1/trainservice/trains/{id}",
+      "travel:GET:/api/v1/travelservice/routes/{tripId}",
+      "travel:GET:/api/v1/travelservice/train_types/{tripId}"
+    ]
+  },
+  "tests/test_travel.py::test_trv_08_d": {
+    "direct": [
+      "price:POST:/api/v1/priceservice/prices",
+      "route:POST:/api/v1/routeservice/routes",
+      "station:POST:/api/v1/stationservice/stations",
+      "train:POST:/api/v1/trainservice/trains",
+      "travel:POST:/api/v1/travelservice/trip_detail",
+      "travel:POST:/api/v1/travelservice/trips"
+    ],
+    "indirect": [
+      "basic:GET:/api/v1/basicservice/basic/{stationName}",
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "station:GET:/api/v1/stationservice/stations/id/{stationNameForId}",
+      "ticketinfo:GET:/api/v1/ticketinfoservice/ticketinfo/{name}"
+    ]
+  },
+  "tests/test_travel.py::test_trv_08_e": {
+    "direct": [
+      "travel:POST:/api/v1/travelservice/trip_detail"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_08_f": {
+    "direct": [
+      "travel:POST:/api/v1/travelservice/trip_detail"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_09_a": {
+    "direct": [
+      "travel:GET:/api/v1/travelservice/train_types/{tripId}"
+    ],
+    "indirect": [
+      "train:GET:/api/v1/trainservice/trains/{id}"
+    ]
+  },
+  "tests/test_travel.py::test_trv_09_c": {
+    "direct": [
+      "travel:GET:/api/v1/travelservice/train_types/{tripId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_10_a": {
+    "direct": [
+      "travel:GET:/api/v1/travelservice/routes/{tripId}"
+    ],
+    "indirect": [
+      "route:GET:/api/v1/routeservice/routes/{routeId}"
+    ]
+  },
+  "tests/test_travel.py::test_trv_10_c": {
+    "direct": [
+      "travel:GET:/api/v1/travelservice/routes/{tripId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_10_d": {
+    "direct": [
+      "travel:GET:/api/v1/travelservice/routes/{tripId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_travel.py::test_trv_11_a": {
+    "direct": [
+      "travel:GET:/api/v1/travelservice/admin_trip"
+    ],
+    "indirect": [
+      "route:GET:/api/v1/routeservice/routes/{routeId}",
+      "train:GET:/api/v1/trainservice/trains/{id}"
+    ]
+  },
+  "tests/test_user.py::test_usr_01_a": {
+    "direct": [
+      "user:GET:/api/v1/userservice/users"
+    ],
+    "indirect": []
+  },
+  "tests/test_user.py::test_usr_02_a": {
+    "direct": [
+      "user:PUT:/api/v1/userservice/users"
+    ],
+    "indirect": []
+  },
+  "tests/test_user.py::test_usr_02_b": {
+    "direct": [
+      "user:PUT:/api/v1/userservice/users"
+    ],
+    "indirect": []
+  },
+  "tests/test_user.py::test_usr_02_c": {
+    "direct": [
+      "user:PUT:/api/v1/userservice/users"
+    ],
+    "indirect": []
+  },
+  "tests/test_user.py::test_usr_03_a": {
+    "direct": [
+      "user:GET:/api/v1/userservice/users/{userName}"
+    ],
+    "indirect": []
+  },
+  "tests/test_user.py::test_usr_03_c": {
+    "direct": [
+      "user:GET:/api/v1/userservice/users/{userName}"
+    ],
+    "indirect": []
+  },
+  "tests/test_user.py::test_usr_04_a": {
+    "direct": [
+      "user:GET:/api/v1/userservice/users/id/{userId}"
+    ],
+    "indirect": []
+  },
+  "tests/test_user.py::test_usr_04_c": {
+    "direct": [
+      "user:GET:/api/v1/userservice/users/id/{userId}"
+    ],
+    "indirect": []
+  }
+}

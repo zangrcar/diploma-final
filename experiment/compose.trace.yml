@@ -1,0 +1,131 @@
+x-access-log: &access-log
+  SERVER_TOMCAT_ACCESSLOG_ENABLED: "true"
+  SERVER_TOMCAT_ACCESSLOG_DIRECTORY: /http-logs
+  SERVER_TOMCAT_ACCESSLOG_ROTATE: "false"
+  SERVER_TOMCAT_ACCESSLOG_BUFFERED: "false"
+  SERVER_TOMCAT_ACCESSLOG_PATTERN: "%a %m %U %s"
+
+x-log-volumes: &log-volumes
+  - ./traces:/http-logs
+
+services:
+
+  ts-user-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: user
+    volumes: *log-volumes
+
+  ts-route-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: route
+    volumes: *log-volumes
+
+  ts-contacts-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: contacts
+    volumes: *log-volumes
+
+  ts-order-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: order
+    volumes: *log-volumes
+
+  ts-order-other-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: order-other
+    volumes: *log-volumes
+
+  ts-config-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: config
+    volumes: *log-volumes
+
+  ts-station-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: station
+    volumes: *log-volumes
+
+  ts-train-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: train
+    volumes: *log-volumes
+
+  ts-travel-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: travel
+    volumes: *log-volumes
+
+  ts-preserve-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: preserve
+    volumes: *log-volumes
+
+  ts-basic-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: basic
+    volumes: *log-volumes
+
+  ts-ticketinfo-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: ticketinfo
+    volumes: *log-volumes
+
+  ts-price-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: price
+    volumes: *log-volumes
+
+  ts-notification-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: notification
+    volumes: *log-volumes
+
+  ts-security-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: security
+    volumes: *log-volumes
+
+  ts-inside-payment-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: inside-payment
+    volumes: *log-volumes
+
+  ts-payment-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: payment
+    volumes: *log-volumes
+
+  ts-cancel-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: cancel
+    volumes: *log-volumes
+
+  ts-assurance-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: assurance
+    volumes: *log-volumes
+
+  ts-seat-service:
+    environment:
+      <<: *access-log
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: seat
+    volumes: *log-volumes
