@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+docker run --rm \
+  --network tt-diploma_my-network \
+  -v "$PWD:/experiment:ro" \
+  -w /experiment/testing \
+  tt-diploma-testing \
+  python -m pytest -p no:cacheprovider "$@"
