@@ -1,0 +1,80 @@
+services:
+  ts-user-service:
+    ports:
+      - "127.0.0.1:12342:12342"
+
+  ts-route-service:
+    ports:
+      - "127.0.0.1:11178:11178"
+
+  ts-contacts-service:
+    ports:
+      - "127.0.0.1:12347:12347"
+
+  ts-order-service:
+    ports:
+      - "127.0.0.1:12031:12031"
+
+  ts-order-other-service:
+    ports:
+      - "127.0.0.1:12032:12032"
+
+  ts-config-service:
+    ports:
+      - "127.0.0.1:15679:15679"
+
+  ts-station-service:
+    ports:
+      - "127.0.0.1:12345:12345"
+
+  ts-train-service:
+    ports:
+      - "127.0.0.1:14567:14567"
+
+  ts-travel-service:
+    ports:
+      - "127.0.0.1:12346:12346"
+
+  ts-preserve-service:
+    ports:
+      - "127.0.0.1:14568:14568"
+
+  ts-basic-service:
+    ports:
+      - "127.0.0.1:15680:15680"
+
+  ts-ticketinfo-service:
+    ports:
+      - "127.0.0.1:15681:15681"
+
+  ts-price-service:
+    ports:
+      - "127.0.0.1:16579:16579"
+
+  ts-notification-service:
+    ports:
+      - "127.0.0.1:17853:17853"
+
+  ts-security-service:
+    ports:
+      - "127.0.0.1:11188:11188"
+
+  ts-inside-payment-service:
+    ports:
+      - "127.0.0.1:18673:18673"
+
+  ts-payment-service:
+    ports:
+      - "127.0.0.1:19001:19001"
+
+  ts-cancel-service:
+    ports:
+      - "127.0.0.1:18885:18885"
+
+  ts-assurance-service:
+    ports:
+      - "127.0.0.1:18888:18888"
+
+  ts-seat-service:
+    ports:
+      - "127.0.0.1:18898:18898"

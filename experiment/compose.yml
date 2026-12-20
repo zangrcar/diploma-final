@@ -150,6 +150,7 @@ services:
     image: train-ticket-experiment/ts-basic-service
     networks:
         - my-network
+    environment: *java-env
 
   ts-ticketinfo-service:
     build: ./train-ticket/ts-ticketinfo-service
@@ -283,8 +284,3 @@ networks:
   my-network:
     # driver: overlay
     driver: bridge
-
-
-
-
-
