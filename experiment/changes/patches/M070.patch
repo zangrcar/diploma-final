@@ -1,0 +1,86 @@
+diff --git a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/controller/ContactsController.java b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/controller/ContactsController.java
+index efbff27..d992cce 100644
+--- a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/controller/ContactsController.java
++++ b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/controller/ContactsController.java
+@@ -43,10 +43,10 @@ public class ContactsController {
+     @PostMapping(path = "/contacts")
+     @ResponseStatus(HttpStatus.CREATED)
+     @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+-    public ResponseEntity<Response<Contacts>> createNewContacts(@javax.validation.Valid @RequestBody ContactsRequest request,
++    public ResponseEntity<Response<ContactsCreateResponse>> createNewContacts(@javax.validation.Valid @RequestBody ContactsRequest request,
+                                                       @RequestHeader HttpHeaders headers) {
+         ContactsController.LOGGER.info("[ContactsService][VerifyLogin] Success");
+-        return new ResponseEntity<>(contactsService.create(request.toContacts(), headers), HttpStatus.CREATED);
++        return new ResponseEntity<>(toContactsCreateResponse(contactsService.create(request.toContacts(), headers)), HttpStatus.CREATED);
+     }
+ 
+     @CrossOrigin(origins = "*")
+@@ -93,6 +93,8 @@ public class ContactsController {
+         return ok(contactsService.findContactsById(UUID.fromString(id), headers));
+     }
+ 
+-
+-
++    private static Response<ContactsCreateResponse> toContactsCreateResponse(Response<Contacts> result) {
++        Contacts data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : ContactsCreateResponse.from(data));
++    }
+ }
+diff --git a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/ContactsCreateResponse.java b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/ContactsCreateResponse.java
+new file mode 100644
+index 0000000..8783c9f
+--- /dev/null
++++ b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/ContactsCreateResponse.java
+@@ -0,0 +1,52 @@
++package contacts.entity;
++
++import lombok.Data;
++
++import java.util.UUID;
++
++/**
++ * Response-only body of POST /contacts: {@link Contacts} plus the readable document type.
++ */
++@Data
++@io.swagger.v3.oas.annotations.media.Schema(description = "Passenger contact information")
++public class ContactsCreateResponse {
++
++    private UUID id;
++
++    private UUID accountId;
++
++    private String name;
++
++    private int documentType;
++
++    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the contact was created or modified without a document number")
++    private String documentNumber;
++
++    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the contact was created or modified without a phone number")
++    private String phoneNumber;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Readable name of documentType; omitted for unknown codes")
++    private String documentTypeName;
++
++    public static ContactsCreateResponse from(Contacts contacts) {
++        ContactsCreateResponse response = new ContactsCreateResponse();
++        response.setId(contacts.getId());
++        response.setAccountId(contacts.getAccountId());
++        response.setName(contacts.getName());
++        response.setDocumentType(contacts.getDocumentType());
++        response.setDocumentNumber(contacts.getDocumentNumber());
++        response.setPhoneNumber(contacts.getPhoneNumber());
++        response.setDocumentTypeName(documentTypeName(contacts.getDocumentType()));
++        return response;
++    }
++
++    private static String documentTypeName(int code) {
++        for (DocumentType documentType : DocumentType.values()) {
++            if (documentType.getCode() == code) {
++                return documentType.getName();
++            }
++        }
++        return null;
++    }
++}

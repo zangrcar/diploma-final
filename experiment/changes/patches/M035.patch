@@ -1,0 +1,60 @@
+diff --git a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/controller/ContactsController.java b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/controller/ContactsController.java
+index efbff27..9c76684 100644
+--- a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/controller/ContactsController.java
++++ b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/controller/ContactsController.java
+@@ -68,6 +68,13 @@ public class ContactsController {
+     }
+ 
+ 
++    @CrossOrigin(origins = "*")
++    @DeleteMapping(path = "/contacts/account/{accountId}/contact/{contactsId}")
++    public ResponseEntity<Response<UUID>> deleteAccountContacts(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String accountId,
++                                      @PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String contactsId, @RequestHeader HttpHeaders headers) {
++        return ok(contactsService.deleteByAccount(UUID.fromString(accountId), UUID.fromString(contactsId), headers));
++    }
++
+     @CrossOrigin(origins = "*")
+     @PutMapping(path = "/contacts")
+     @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+diff --git a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/service/ContactsService.java b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/service/ContactsService.java
+index 6d2778d..92852a9 100644
+--- a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/service/ContactsService.java
++++ b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/service/ContactsService.java
+@@ -39,6 +39,16 @@ public interface ContactsService {
+      */
+     Response<UUID> delete(UUID contactsId, HttpHeaders headers);
+ 
++    /**
++     * delete a contact only when it belongs to the given account
++     *
++     * @param accountId account id
++     * @param contactsId contacts id
++     * @param headers headers
++     * @return Reaponse
++     */
++    Response<UUID> deleteByAccount(UUID accountId, UUID contactsId, HttpHeaders headers);
++
+     /**
+      * modify
+      *
+diff --git a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/service/ContactsServiceImpl.java b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/service/ContactsServiceImpl.java
+index 2e311b7..4145e15 100644
+--- a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/service/ContactsServiceImpl.java
++++ b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/service/ContactsServiceImpl.java
+@@ -94,6 +94,16 @@ public class ContactsServiceImpl implements ContactsService {
+         }
+     }
+ 
++    @Override
++    public Response<UUID> deleteByAccount(UUID accountId, UUID contactsId, HttpHeaders headers) {
++        Contacts contacts = contactsRepository.findById(contactsId);
++        if (contacts == null || !accountId.equals(contacts.getAccountId())) {
++            ContactsServiceImpl.LOGGER.info("[Contacts-Add&Delete-Service][DeleteContacts] Fail.Contacts not found for account.");
++            return new Response<>(0, "Contacts not found for this account", null);
++        }
++        return delete(contactsId, headers);
++    }
++
+     @Override
+     public Response<Contacts> modify(Contacts contacts, HttpHeaders headers) {
+         Response<Contacts> oldContactResponse = findContactsById(contacts.getId(), headers);

@@ -1,0 +1,19 @@
+diff --git a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/controller/AssuranceController.java b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/controller/AssuranceController.java
+index 7da63e6..c97505a 100644
+--- a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/controller/AssuranceController.java
++++ b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/controller/AssuranceController.java
+@@ -74,10 +74,10 @@ public class AssuranceController {
+ 
+ 
+     @CrossOrigin(origins = "*")
+-    @GetMapping(path = "/assurances/{typeIndex}/{orderId}")
+-    public ResponseEntity<Response<Assurance>> createNewAssurance(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "AssuranceType index; 1 is the only defined type, other values get a controlled failure response", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "integer", format = "int32", minimum = "1", maximum = "1")) int typeIndex, @PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
+-        //Assurance
+-        return ok(assuranceService.create(typeIndex, orderId, headers));
++    @GetMapping(path = "/assurances/{orderId}")
++    public ResponseEntity<Response<Assurance>> createNewAssurance(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
++        //Assurance, 1 is the only defined AssuranceType index
++        return ok(assuranceService.create(1, orderId, headers));
+     }
+ 
+     @CrossOrigin(origins = "*")

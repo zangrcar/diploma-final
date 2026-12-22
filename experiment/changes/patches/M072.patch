@@ -1,0 +1,124 @@
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/controller/OrderController.java b/experiment/train-ticket/ts-order-service/src/main/java/order/controller/OrderController.java
+index 30c93a1..eba8d7a 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/controller/OrderController.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/controller/OrderController.java
+@@ -148,10 +148,10 @@ public class OrderController {
+ 
+     @CrossOrigin(origins = "*")
+     @DeleteMapping(path = "/order/{orderId}")
+-    public ResponseEntity<Response<Order>> deleteOrder(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<DeletedOrderResponse>> deleteOrder(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
+         OrderController.LOGGER.info("[Order Other Service][Delete Order] Order Id: {}", orderId);
+         // Order
+-        return ok(orderService.deleteOrder(orderId, headers));
++        return ok(toDeletedOrderResponse(orderService.deleteOrder(orderId, headers)));
+     }
+ 
+     /***************For super admin(Single Service Test*******************/
+@@ -168,4 +168,9 @@ public class OrderController {
+     private ResponseEntity<Response<java.util.List<Order>>> queryOrdersForRefreshFallback(@RequestBody OrderInfo qi, @RequestHeader HttpHeaders headers) {
+         return ResponseEntity.ok(new Response<java.util.List<Order>>());
+     }
++
++    private static Response<DeletedOrderResponse> toDeletedOrderResponse(Response<Order> result) {
++        Order data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : DeletedOrderResponse.from(data));
++    }
+ }
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/DeletedOrderResponse.java b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/DeletedOrderResponse.java
+new file mode 100644
+index 0000000..58702b6
+--- /dev/null
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/DeletedOrderResponse.java
+@@ -0,0 +1,91 @@
++package order.entity;
++
++import lombok.Data;
++
++import java.util.Date;
++import java.util.UUID;
++
++/**
++ * Response-only body of DELETE /order/{orderId}: the deleted {@link Order} plus the readable status.
++ */
++@Data
++public class DeletedOrderResponse {
++
++    private UUID id;
++
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Defaults to the current time when absent. Serialized as epoch milliseconds; ISO-8601 strings are also accepted on input.")
++    private Date boughtDate;
++
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Defaults to 123456789 ms when absent. Serialized as epoch milliseconds; ISO-8601 strings are also accepted on input.")
++    private Date travelDate;
++
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Serialized as epoch milliseconds; on input ISO-8601 date/time strings (e.g. 2030-01-15 or 2030-01-15T08:00:00.000+0000) are also accepted.")
++    private Date travelTime;
++
++    private UUID accountId;
++
++    private String contactsName;
++
++    private int documentType;
++
++    private String contactsDocumentNumber;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "G1235")
++    private String trainNumber;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "5")
++    private int coachNumber;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "2")
++    private int seatClass;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "1")
++    private String seatNumber;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "shanghai")
++    private String from;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "taiyuan")
++    private String to;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "1")
++    private int status;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "0.0")
++    private String price;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Readable name of the status the order had when it was deleted; omitted for unknown codes")
++    private String statusName;
++
++    public static DeletedOrderResponse from(Order order) {
++        DeletedOrderResponse response = new DeletedOrderResponse();
++        response.setId(order.getId());
++        response.setBoughtDate(order.getBoughtDate());
++        response.setTravelDate(order.getTravelDate());
++        response.setTravelTime(order.getTravelTime());
++        response.setAccountId(order.getAccountId());
++        response.setContactsName(order.getContactsName());
++        response.setDocumentType(order.getDocumentType());
++        response.setContactsDocumentNumber(order.getContactsDocumentNumber());
++        response.setTrainNumber(order.getTrainNumber());
++        response.setCoachNumber(order.getCoachNumber());
++        response.setSeatClass(order.getSeatClass());
++        response.setSeatNumber(order.getSeatNumber());
++        response.setFrom(order.getFrom());
++        response.setTo(order.getTo());
++        response.setStatus(order.getStatus());
++        response.setPrice(order.getPrice());
++        response.setStatusName(statusName(order.getStatus()));
++        return response;
++    }
++
++    private static String statusName(int code) {
++        for (OrderStatus orderStatus : OrderStatus.values()) {
++            if (orderStatus.getCode() == code) {
++                return orderStatus.getName();
++            }
++        }
++        return null;
++    }
++}

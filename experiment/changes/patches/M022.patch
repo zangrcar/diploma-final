@@ -1,0 +1,44 @@
+diff --git a/experiment/train-ticket/ts-notification-service/src/main/java/notification/controller/NotificationController.java b/experiment/train-ticket/ts-notification-service/src/main/java/notification/controller/NotificationController.java
+index a43fd0a..233cf90 100644
+--- a/experiment/train-ticket/ts-notification-service/src/main/java/notification/controller/NotificationController.java
++++ b/experiment/train-ticket/ts-notification-service/src/main/java/notification/controller/NotificationController.java
+@@ -1,5 +1,6 @@
+ package notification.controller;
+ 
++import notification.entity.NotificationResult;
+ import notification.entity.NotifyInfo;
+ import notification.service.NotificationService;
+ import org.springframework.beans.factory.annotation.Autowired;
+@@ -38,7 +39,8 @@ public class NotificationController {
+     }
+ 
+     @PostMapping(value = "/notification/order_cancel_success")
+-    public boolean order_cancel_success(@RequestBody NotifyInfo info, @RequestHeader HttpHeaders headers) {
+-        return service.orderCancelSuccess(info, headers);
++    public NotificationResult order_cancel_success(@RequestBody NotifyInfo info, @RequestHeader HttpHeaders headers) {
++        boolean success = service.orderCancelSuccess(info, headers);
++        return new NotificationResult(success, success ? "Email sent" : "Email sending failed");
+     }
+ }
+diff --git a/experiment/train-ticket/ts-notification-service/src/main/java/notification/entity/NotificationResult.java b/experiment/train-ticket/ts-notification-service/src/main/java/notification/entity/NotificationResult.java
+new file mode 100644
+index 0000000..fe23494
+--- /dev/null
++++ b/experiment/train-ticket/ts-notification-service/src/main/java/notification/entity/NotificationResult.java
+@@ -0,0 +1,16 @@
++package notification.entity;
++
++import lombok.AllArgsConstructor;
++import lombok.Getter;
++
++/**
++ * Structured outcome of POST /notification/order_cancel_success.
++ */
++@Getter
++@AllArgsConstructor
++public class NotificationResult {
++
++    private final boolean success;
++
++    private final String message;
++}

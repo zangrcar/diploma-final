@@ -1,0 +1,12 @@
+diff --git a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/ContactsRequest.java b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/ContactsRequest.java
+index 2323b68..01c609f 100644
+--- a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/ContactsRequest.java
++++ b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/ContactsRequest.java
+@@ -30,6 +30,7 @@ public class ContactsRequest {
+ 
+     private String documentNumber;
+ 
++    @javax.validation.constraints.Size(max = 16)
+     private String phoneNumber;
+ 
+     public ContactsRequest() {

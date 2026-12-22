@@ -1,0 +1,120 @@
+diff --git a/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/controller/TicketInfoController.java b/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/controller/TicketInfoController.java
+index 0a14efd..d1629e6 100644
+--- a/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/controller/TicketInfoController.java
++++ b/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/controller/TicketInfoController.java
+@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
+ import ticketinfo.entity.Travel;
+ import ticketinfo.entity.TravelResult;
++import ticketinfo.entity.TravelResultResponse;
+ import ticketinfo.service.TicketInfoService;
+ 
+ import static org.springframework.http.ResponseEntity.ok;
+@@ -37,9 +38,9 @@ public class TicketInfoController {
+     @PostMapping(value = "/ticketinfo")
+     @HystrixCommand(fallbackMethod = "queryForTravelFallback")
+     @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+-    public ResponseEntity<Response<TravelResult>> queryForTravel(@javax.validation.Valid @RequestBody Travel info, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<TravelResultResponse>> queryForTravel(@javax.validation.Valid @RequestBody Travel info, @RequestHeader HttpHeaders headers) {
+         // TravelResult
+-        return ok(service.queryForTravel(info, headers));
++        return ok(toTravelResultResponse(service.queryForTravel(info, headers)));
+     }
+ 
+     @GetMapping(value = "/ticketinfo/{name}")
+@@ -49,11 +50,16 @@ public class TicketInfoController {
+         return ok(service.queryForStationId(name, headers));
+     }
+ 
+-    private ResponseEntity<Response<TravelResult>> queryForTravelFallback(@RequestBody Travel info, @RequestHeader HttpHeaders headers) {
+-        return ResponseEntity.ok(new Response<TravelResult>());
++    private ResponseEntity<Response<TravelResultResponse>> queryForTravelFallback(@RequestBody Travel info, @RequestHeader HttpHeaders headers) {
++        return ResponseEntity.ok(new Response<TravelResultResponse>());
+     }
+ 
+     private ResponseEntity<Response<String>> queryForStationIdFallback(@PathVariable String name, @RequestHeader HttpHeaders headers) {
+         return ResponseEntity.ok(new Response<String>());
+     }
++
++    private static Response<TravelResultResponse> toTravelResultResponse(Response<TravelResult> result) {
++        TravelResult data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : TravelResultResponse.from(data));
++    }
+ }
+diff --git a/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/entity/PriceItem.java b/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/entity/PriceItem.java
+new file mode 100644
+index 0000000..93ecc78
+--- /dev/null
++++ b/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/entity/PriceItem.java
+@@ -0,0 +1,18 @@
++package ticketinfo.entity;
++
++import lombok.AllArgsConstructor;
++import lombok.Data;
++import lombok.NoArgsConstructor;
++
++/**
++ * Price of one travel class in {@link TravelResultResponse}.
++ */
++@Data
++@NoArgsConstructor
++@AllArgsConstructor
++public class PriceItem {
++
++    private String travelClass;
++
++    private String price;
++}
+diff --git a/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/entity/TravelResultResponse.java b/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/entity/TravelResultResponse.java
+new file mode 100644
+index 0000000..91a3deb
+--- /dev/null
++++ b/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/entity/TravelResultResponse.java
+@@ -0,0 +1,47 @@
++package ticketinfo.entity;
++
++import lombok.Data;
++
++import java.util.List;
++import java.util.Map;
++import java.util.TreeMap;
++import java.util.ArrayList;
++
++/**
++ * Response-only body of POST /ticketinfo. The price map of {@link TravelResult} is exposed as a list ordered by travel class.
++ */
++@Data
++public class TravelResultResponse {
++
++    private boolean status;
++
++    private double percent;
++
++    private TrainType trainType;
++
++    private List<PriceItem> prices;
++
++    @io.swagger.v3.oas.annotations.media.Schema(nullable = true)
++    private String message;
++
++    public static TravelResultResponse from(TravelResult travelResult) {
++        TravelResultResponse response = new TravelResultResponse();
++        response.setStatus(travelResult.isStatus());
++        response.setPercent(travelResult.getPercent());
++        response.setTrainType(travelResult.getTrainType());
++        response.setPrices(toPriceItems(travelResult.getPrices()));
++        response.setMessage(travelResult.getMessage());
++        return response;
++    }
++
++    private static List<PriceItem> toPriceItems(Map<String, String> prices) {
++        if (prices == null) {
++            return null;
++        }
++        List<PriceItem> items = new ArrayList<>();
++        for (Map.Entry<String, String> entry : new TreeMap<>(prices).entrySet()) {
++            items.add(new PriceItem(entry.getKey(), entry.getValue()));
++        }
++        return items;
++    }
++}

@@ -1,0 +1,90 @@
+diff --git a/experiment/train-ticket/ts-config-service/src/main/java/config/controller/ConfigController.java b/experiment/train-ticket/ts-config-service/src/main/java/config/controller/ConfigController.java
+index c2f3705..3f85a80 100644
+--- a/experiment/train-ticket/ts-config-service/src/main/java/config/controller/ConfigController.java
++++ b/experiment/train-ticket/ts-config-service/src/main/java/config/controller/ConfigController.java
+@@ -2,6 +2,7 @@ package config.controller;
+ 
+ import config.entity.Config;
+ import config.entity.ConfigRequest;
++import config.entity.ConfigValueRequest;
+ import config.service.ConfigService;
+ import edu.fudan.common.util.Response;
+ import org.springframework.beans.factory.annotation.Autowired;
+@@ -53,6 +54,12 @@ public class ConfigController {
+         return ok(configService.update(request.toConfig(), headers));
+     }
+ 
++    @CrossOrigin(origins = "*")
++    @PatchMapping(value = "/configs/{configName}/value")
++    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
++    public ResponseEntity<Response<Config>> updateConfigValue(@PathVariable String configName, @javax.validation.Valid @RequestBody ConfigValueRequest request, @RequestHeader HttpHeaders headers) {
++        return ok(configService.updateValue(configName, request.getValue(), headers));
++    }
+ 
+     @CrossOrigin(origins = "*")
+     @DeleteMapping(value = "/configs/{configName}")
+diff --git a/experiment/train-ticket/ts-config-service/src/main/java/config/entity/ConfigValueRequest.java b/experiment/train-ticket/ts-config-service/src/main/java/config/entity/ConfigValueRequest.java
+new file mode 100644
+index 0000000..5f91dcb
+--- /dev/null
++++ b/experiment/train-ticket/ts-config-service/src/main/java/config/entity/ConfigValueRequest.java
+@@ -0,0 +1,15 @@
++package config.entity;
++
++import lombok.Data;
++
++import javax.validation.constraints.NotNull;
++
++/**
++ * Request-only body of PATCH /configs/{configName}/value.
++ */
++@Data
++public class ConfigValueRequest {
++
++    @NotNull
++    private String value;
++}
+diff --git a/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigService.java b/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigService.java
+index 23e8ecf..fd0600c 100644
+--- a/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigService.java
++++ b/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigService.java
+@@ -30,6 +30,16 @@ public interface ConfigService {
+      */
+     Response<Config> update(Config info, HttpHeaders headers);
+ 
++    /**
++     * update only the value of an existing config
++     *
++     * @param name name
++     * @param value new value
++     * @param headers headers
++     * @return Response
++     */
++    Response<Config> updateValue(String name, String value, HttpHeaders headers);
++
+     /**
+      * Config retrieve
+      *
+diff --git a/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigServiceImpl.java b/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigServiceImpl.java
+index 909eeef..0553c31 100644
+--- a/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigServiceImpl.java
++++ b/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigServiceImpl.java
+@@ -46,6 +46,18 @@ public class ConfigServiceImpl implements ConfigService {
+         }
+     }
+ 
++    @Override
++    public Response<Config> updateValue(String name, String value, HttpHeaders headers) {
++        Config config = repository.findByName(name);
++        if (config == null) {
++            String result = config0 + name + " doesn't exist.";
++            return new Response<>(0, result, null);
++        } else {
++            config.setValue(value);
++            repository.save(config);
++            return new Response<>(1, "Update success", config);
++        }
++    }
+ 
+     @Override
+     public Response<Config> query(String name, HttpHeaders headers) {

@@ -1,0 +1,60 @@
+diff --git a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/controller/InsidePaymentController.java b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/controller/InsidePaymentController.java
+index 0eab88e..21e83b0 100644
+--- a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/controller/InsidePaymentController.java
++++ b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/controller/InsidePaymentController.java
+@@ -41,9 +41,9 @@ public class InsidePaymentController {
+     @PostMapping(value = "/inside_payment")
+     @HystrixCommand(fallbackMethod = "payFallback")
+     @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+-    public ResponseEntity<Response<Void>> pay(@javax.validation.Valid @RequestBody PaymentInfo info, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<Void>> pay(@javax.validation.Valid @RequestBody PayRequest info, @RequestHeader HttpHeaders headers) {
+         InsidePaymentController.LOGGER.info("[Inside Payment Service][Pay] Pay for: {}", info.getOrderId());
+-        return ok(service.pay(info, headers));
++        return ok(service.pay(info.toPaymentInfo(), headers));
+     }
+ 
+     @PostMapping(value = "/inside_payment/account")
+@@ -84,7 +84,7 @@ public class InsidePaymentController {
+         return ok(service.queryAddMoney(headers));
+     }
+ 
+-    private ResponseEntity<Response<Void>> payFallback(@RequestBody PaymentInfo info, @RequestHeader HttpHeaders headers) {
++    private ResponseEntity<Response<Void>> payFallback(@RequestBody PayRequest info, @RequestHeader HttpHeaders headers) {
+         return ResponseEntity.ok(new Response<Void>());
+     }
+ 
+diff --git a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PayRequest.java b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PayRequest.java
+new file mode 100644
+index 0000000..ff754c3
+--- /dev/null
++++ b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PayRequest.java
+@@ -0,0 +1,29 @@
++package inside_payment.entity;
++
++import lombok.Data;
++
++/**
++ * Request-only body of POST /inside_payment. Same properties and validation as {@link PaymentInfo} without price,
++ * because the amount is always taken from the order.
++ */
++@Data
++@io.swagger.v3.oas.annotations.media.Schema(description = "Internal payment request")
++public class PayRequest {
++
++    private String userId;
++
++    @javax.validation.constraints.NotNull
++    @io.swagger.v3.oas.annotations.media.Schema(format = "uuid", description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.")
++    private String orderId;
++
++    @javax.validation.constraints.NotNull
++    private String tripId;
++
++    public PaymentInfo toPaymentInfo() {
++        PaymentInfo info = new PaymentInfo();
++        info.setUserId(userId);
++        info.setOrderId(orderId);
++        info.setTripId(tripId);
++        return info;
++    }
++}

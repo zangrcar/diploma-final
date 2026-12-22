@@ -1,0 +1,14 @@
+diff --git a/experiment/train-ticket/ts-config-service/src/main/java/config/entity/Config.java b/experiment/train-ticket/ts-config-service/src/main/java/config/entity/Config.java
+index e404e1a..9ec0dcf 100644
+--- a/experiment/train-ticket/ts-config-service/src/main/java/config/entity/Config.java
++++ b/experiment/train-ticket/ts-config-service/src/main/java/config/entity/Config.java
+@@ -19,7 +19,8 @@ public class Config {
+     private String name;
+ 
+     @Valid
+-    @NotNull
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_EMPTY)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Omitted when the configuration value is not set or empty")
+     private String value;
+ 
+     @Valid

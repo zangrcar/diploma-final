@@ -1,0 +1,53 @@
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
+index d0e2a30..e772fee 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
+@@ -152,6 +152,13 @@ public class TravelController {
+         return ok(travelService.queryAll(headers));
+     }
+ 
++    @CrossOrigin(origins = "*")
++    @GetMapping(value = "/trips/train-type/{trainTypeId}")
++    public ResponseEntity<Response<List<Trip>>> queryByTrainType(@PathVariable String trainTypeId, @RequestHeader HttpHeaders headers) {
++        // List<Trip>
++        return ok(travelService.queryByTrainType(trainTypeId, headers));
++    }
++
+     @CrossOrigin(origins = "*")
+     @GetMapping(value = "/admin_trip")
+     @HystrixCommand(fallbackMethod = "adminQueryAllFallback")
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelService.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelService.java
+index 8d5d0d1..94b7f03 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelService.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelService.java
+@@ -31,6 +31,8 @@ public interface TravelService {
+ 
+     Response<List<Trip>> queryAll(HttpHeaders headers);
+ 
++    Response<List<Trip>> queryByTrainType(String trainTypeId, HttpHeaders headers);
++
+     Response<ArrayList<ArrayList<Trip>>>  getTripByRoute(ArrayList<String> routeIds, HttpHeaders headers);
+ 
+     Response<List<AdminTrip>> adminQueryAll(HttpHeaders headers);
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
+index 61c5610..4eb62f3 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
+@@ -283,6 +283,17 @@ public class TravelServiceImpl implements TravelService {
+         return new Response<>(0, noContent, null);
+     }
+ 
++    @Override
++    public Response<List<Trip>> queryByTrainType(String trainTypeId, HttpHeaders headers) {
++        List<Trip> tripList = new ArrayList<>();
++        for (Trip trip : repository.findAll()) {
++            if (trainTypeId.equals(trip.getTrainTypeId())) {
++                tripList.add(trip);
++            }
++        }
++        return new Response<>(1, success, tripList);
++    }
++
+     private static boolean afterToday(Date date) {
+         Calendar calDateA = Calendar.getInstance();
+         Date today = new Date();

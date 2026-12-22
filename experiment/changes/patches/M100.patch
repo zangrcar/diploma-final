@@ -1,0 +1,38 @@
+diff --git a/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainTypeRequest.java b/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainTypeRequest.java
+index 014b4fb..262a8c6 100644
+--- a/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainTypeRequest.java
++++ b/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainTypeRequest.java
+@@ -2,8 +2,12 @@ package train.entity;
+ 
+ import lombok.Data;
+ 
++import java.math.BigDecimal;
++import java.math.RoundingMode;
++
+ /**
+- * Request-only body of POST /trains (U1). Same JSON properties, Java types and defaults as {@link TrainType};
++ * Request-only body of POST /trains (U1). Same JSON properties and defaults as {@link TrainType}, but
++ * averageSpeed also accepts decimals;
+  * PUT /trains and all responses keep using TrainType without validation.
+  */
+ @Data
+@@ -19,13 +23,17 @@ public class TrainTypeRequest {
+ 
+     private int confortClass;
+ 
+-    private int averageSpeed;
++    @javax.validation.constraints.DecimalMin("-2147483648")
++    @javax.validation.constraints.DecimalMax("2147483647")
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Average speed; decimals are rounded half up to the nearest integer before storing")
++    private BigDecimal averageSpeed = BigDecimal.ZERO;
+ 
+     public TrainTypeRequest() {
+         //Default Constructor
+     }
+ 
+     public TrainType toTrainType() {
+-        return new TrainType(id, economyClass, confortClass, averageSpeed);
++        int roundedSpeed = averageSpeed == null ? 0 : averageSpeed.setScale(0, RoundingMode.HALF_UP).intValueExact();
++        return new TrainType(id, economyClass, confortClass, roundedSpeed);
+     }
+ }

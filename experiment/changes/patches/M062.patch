@@ -1,0 +1,70 @@
+diff --git a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java
+index 431d506..b0f85a1 100644
+--- a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java
++++ b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java
+@@ -2,6 +2,7 @@ package com.trainticket.controller;
+ 
+ import com.trainticket.entity.Money;
+ import com.trainticket.entity.Payment;
++import com.trainticket.entity.PaymentResponse;
+ import com.trainticket.service.PaymentService;
+ import org.springframework.beans.factory.annotation.Autowired;
+ import org.springframework.http.HttpEntity;
+@@ -11,6 +12,7 @@ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
+ 
+ import java.util.List;
++import java.util.stream.Collectors;
+ 
+ import static org.springframework.http.ResponseEntity.ok;
+ 
+@@ -41,7 +43,13 @@ public class PaymentController {
+     }
+ 
+     @GetMapping(path = "/payment")
+-    public ResponseEntity<Response<List<Payment>>> query(@RequestHeader HttpHeaders headers) {
+-        return ok(service.query(headers));
++    public ResponseEntity<Response<List<PaymentResponse>>> query(@RequestHeader HttpHeaders headers) {
++        return ok(toPaymentResponseList(service.query(headers)));
++    }
++
++    private static Response<List<PaymentResponse>> toPaymentResponseList(Response<List<Payment>> result) {
++        List<PaymentResponse> data = result.getData() == null ? null
++                : result.getData().stream().map(PaymentResponse::from).collect(Collectors.toList());
++        return new Response<>(result.getStatus(), result.getMsg(), data);
+     }
+ }
+diff --git a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/entity/PaymentResponse.java b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/entity/PaymentResponse.java
+new file mode 100644
+index 0000000..48ea2d4
+--- /dev/null
++++ b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/entity/PaymentResponse.java
+@@ -0,0 +1,28 @@
++package com.trainticket.entity;
++
++import lombok.Data;
++
++/**
++ * Response-only view of {@link Payment}; documents the format of generated payment ids.
++ */
++@Data
++public class PaymentResponse {
++
++    @io.swagger.v3.oas.annotations.media.Schema(pattern = "^[0-9a-fA-F]{32}$")
++    private String id;
++
++    private String orderId;
++
++    private String userId;
++
++    private String price;
++
++    public static PaymentResponse from(Payment payment) {
++        PaymentResponse response = new PaymentResponse();
++        response.setId(payment.getId());
++        response.setOrderId(payment.getOrderId());
++        response.setUserId(payment.getUserId());
++        response.setPrice(payment.getPrice());
++        return response;
++    }
++}

@@ -1,0 +1,13 @@
+diff --git a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/PlainAssurance.java b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/PlainAssurance.java
+index ac3377b..662bb9f 100644
+--- a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/PlainAssurance.java
++++ b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/PlainAssurance.java
+@@ -18,6 +18,8 @@ public class PlainAssurance implements Serializable {
+ 
+     private UUID orderId;
+ 
++    @io.swagger.v3.oas.annotations.media.Schema(requiredMode = io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED)
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.ALWAYS)
+     private  int typeIndex;
+ 
+     private String typeName;

@@ -1,0 +1,103 @@
+diff --git a/experiment/train-ticket/ts-config-service/src/main/java/config/controller/ConfigController.java b/experiment/train-ticket/ts-config-service/src/main/java/config/controller/ConfigController.java
+index c2f3705..8ea27fa 100644
+--- a/experiment/train-ticket/ts-config-service/src/main/java/config/controller/ConfigController.java
++++ b/experiment/train-ticket/ts-config-service/src/main/java/config/controller/ConfigController.java
+@@ -1,6 +1,7 @@
+ package config.controller;
+ 
+ import config.entity.Config;
++import config.entity.ConfigCreateRequest;
+ import config.entity.ConfigRequest;
+ import config.service.ConfigService;
+ import edu.fudan.common.util.Response;
+@@ -42,8 +43,8 @@ public class ConfigController {
+     @PostMapping(value = "/configs")
+     @ResponseStatus(HttpStatus.CREATED)
+     @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+-    public ResponseEntity<Response<Config>> createConfig(@javax.validation.Valid @RequestBody ConfigRequest request, @RequestHeader HttpHeaders headers) {
+-        return new ResponseEntity<>(configService.create(request.toConfig(), headers), HttpStatus.CREATED);
++    public ResponseEntity<Response<Config>> createConfig(@javax.validation.Valid @RequestBody ConfigCreateRequest request, @RequestHeader HttpHeaders headers) {
++        return new ResponseEntity<>(configService.createOrUpdate(request.toConfig(), request.isOverwriteExisting(), headers), HttpStatus.CREATED);
+     }
+ 
+     @CrossOrigin(origins = "*")
+diff --git a/experiment/train-ticket/ts-config-service/src/main/java/config/entity/ConfigCreateRequest.java b/experiment/train-ticket/ts-config-service/src/main/java/config/entity/ConfigCreateRequest.java
+new file mode 100644
+index 0000000..4fd7312
+--- /dev/null
++++ b/experiment/train-ticket/ts-config-service/src/main/java/config/entity/ConfigCreateRequest.java
+@@ -0,0 +1,34 @@
++package config.entity;
++
++import lombok.Data;
++
++/**
++ * Request-only body of POST /configs. Same properties, validation and defaults as {@link ConfigRequest}, plus the
++ * optional overwriteExisting flag.
++ */
++@Data
++@io.swagger.v3.oas.annotations.media.Schema(description = "Configuration entry (create/update request)")
++public class ConfigCreateRequest {
++
++    @javax.validation.constraints.NotNull
++    @javax.validation.constraints.Size(min = 1)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Configuration key (MongoDB @Id)")
++    private String name;
++
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Defaults to the empty string when absent (an empty OpenAPI default is not rendered by swagger-core)")
++    private String value;
++
++    private String description;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "false", description = "When true, an existing configuration with the same name is updated instead of rejected")
++    private boolean overwriteExisting = false;
++
++    public ConfigCreateRequest() {
++        this.name = "";
++        this.value = "";
++    }
++
++    public Config toConfig() {
++        return new Config(name, value, description);
++    }
++}
+diff --git a/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigService.java b/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigService.java
+index 23e8ecf..3cf101b 100644
+--- a/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigService.java
++++ b/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigService.java
+@@ -21,6 +21,16 @@ public interface ConfigService {
+      */
+     Response<Config> create(Config info, HttpHeaders headers);
+ 
++    /**
++     * create by config information, optionally updating an existing config with the same name
++     *
++     * @param info info
++     * @param overwriteExisting update an existing config instead of rejecting the request
++     * @param headers headers
++     * @return Response
++     */
++    Response<Config> createOrUpdate(Config info, boolean overwriteExisting, HttpHeaders headers);
++
+     /**
+      * update by config information and headers
+      *
+diff --git a/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigServiceImpl.java b/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigServiceImpl.java
+index 909eeef..16e3cda 100644
+--- a/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigServiceImpl.java
++++ b/experiment/train-ticket/ts-config-service/src/main/java/config/service/ConfigServiceImpl.java
+@@ -34,6 +34,14 @@ public class ConfigServiceImpl implements ConfigService {
+         }
+     }
+ 
++    @Override
++    public Response<Config> createOrUpdate(Config info, boolean overwriteExisting, HttpHeaders headers) {
++        if (overwriteExisting && repository.findByName(info.getName()) != null) {
++            return update(info, headers);
++        }
++        return create(info, headers);
++    }
++
+     @Override
+     public Response<Config> update(Config info, HttpHeaders headers) {
+         if (repository.findByName(info.getName()) == null) {

@@ -1,0 +1,188 @@
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
+index d0e2a30..7d23865 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
+@@ -20,6 +20,7 @@ import travel.service.TravelService;
+ 
+ import java.util.ArrayList;
+ import java.util.List;
++import java.util.stream.Collectors;
+ 
+ import static org.springframework.http.ResponseEntity.ok;
+ 
+@@ -61,10 +62,10 @@ public class TravelController {
+     }
+ 
+     @PostMapping(value = "/trips/routes")
+-    public ResponseEntity<Response<ArrayList<ArrayList<Trip>>>> getTripsByRouteId(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Route ids; an empty list gets a controlled failure response") @RequestBody ArrayList<String> routeIds,
++    public ResponseEntity<Response<ArrayList<ArrayList<PublicTrip>>>> getTripsByRouteId(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Route ids; an empty list gets a controlled failure response") @RequestBody ArrayList<String> routeIds,
+                                         @RequestHeader HttpHeaders headers) {
+         // ArrayList<ArrayList<Trip>>
+-        return ok(travelService.getTripByRoute(routeIds, headers));
++        return ok(toPublicTripLists(travelService.getTripByRoute(routeIds, headers)));
+     }
+ 
+     @CrossOrigin(origins = "*")
+@@ -85,17 +86,17 @@ public class TravelController {
+      */
+     @CrossOrigin(origins = "*")
+     @GetMapping(value = "/trips/{tripId}")
+-    public ResponseEntity<Response<Trip>> retrieve(@PathVariable String tripId, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<PublicTrip>> retrieve(@PathVariable String tripId, @RequestHeader HttpHeaders headers) {
+         // Trip
+-        return ok(travelService.retrieve(tripId, headers));
++        return ok(toPublicTrip(travelService.retrieve(tripId, headers)));
+     }
+ 
+     @CrossOrigin(origins = "*")
+     @PutMapping(value = "/trips")
+     @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+-    public ResponseEntity<Response<Trip>> updateTrip(@javax.validation.Valid @RequestBody TravelInfo info, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<PublicTrip>> updateTrip(@javax.validation.Valid @RequestBody TravelInfo info, @RequestHeader HttpHeaders headers) {
+         // Trip
+-        return ok(travelService.update(info, headers));
++        return ok(toPublicTrip(travelService.update(info, headers)));
+     }
+ 
+     @CrossOrigin(origins = "*")
+@@ -147,9 +148,9 @@ public class TravelController {
+ 
+     @CrossOrigin(origins = "*")
+     @GetMapping(value = "/trips")
+-    public ResponseEntity<Response<List<Trip>>> queryAll(@RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<List<PublicTrip>>> queryAll(@RequestHeader HttpHeaders headers) {
+         // List<Trip>
+-        return ok(travelService.queryAll(headers));
++        return ok(toPublicTripList(travelService.queryAll(headers)));
+     }
+ 
+     @CrossOrigin(origins = "*")
+@@ -181,4 +182,26 @@ public class TravelController {
+     private ResponseEntity<Object> queryInfoFallback(@RequestBody TripInfo info, @RequestHeader HttpHeaders headers) {
+         return ok(new Response<>());
+     }
++
++    private static Response<PublicTrip> toPublicTrip(Response<Trip> result) {
++        Trip data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : PublicTrip.from(data));
++    }
++
++    private static Response<List<PublicTrip>> toPublicTripList(Response<List<Trip>> result) {
++        List<PublicTrip> data = result.getData() == null ? null
++                : result.getData().stream().map(PublicTrip::from).collect(Collectors.toList());
++        return new Response<>(result.getStatus(), result.getMsg(), data);
++    }
++
++    private static Response<ArrayList<ArrayList<PublicTrip>>> toPublicTripLists(Response<ArrayList<ArrayList<Trip>>> result) {
++        ArrayList<ArrayList<PublicTrip>> data = null;
++        if (result.getData() != null) {
++            data = new ArrayList<>();
++            for (List<Trip> trips : result.getData()) {
++                data.add(trips.stream().map(PublicTrip::from).collect(Collectors.toCollection(ArrayList::new)));
++            }
++        }
++        return new Response<>(result.getStatus(), result.getMsg(), data);
++    }
+ }
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/AdminTrip.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/AdminTrip.java
+index 0371019..96355d8 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/AdminTrip.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/AdminTrip.java
+@@ -7,7 +7,7 @@ import lombok.Data;
+  */
+ @Data
+ public class AdminTrip {
+-    private Trip trip;
++    private PublicTrip trip;
+     @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the train type referenced by the trip does not exist")
+     private TrainType trainType;
+     private Route route;
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/PublicTrip.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/PublicTrip.java
+new file mode 100644
+index 0000000..210eddd
+--- /dev/null
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/PublicTrip.java
+@@ -0,0 +1,42 @@
++package travel.entity;
++
++import lombok.Data;
++
++import javax.validation.constraints.NotNull;
++import java.util.Date;
++
++/**
++ * Response-only view of {@link Trip} without endTime; detailed times are part of {@link TripResponse}.
++ */
++@Data
++public class PublicTrip {
++
++    private TripId tripId;
++
++    @NotNull
++    private String trainTypeId;
++
++    private String routeId;
++
++    private Date startingTime;
++
++    @NotNull
++    private String startingStationId;
++
++    private String stationsId;
++
++    @NotNull
++    private String terminalStationId;
++
++    public static PublicTrip from(Trip trip) {
++        PublicTrip response = new PublicTrip();
++        response.setTripId(trip.getTripId());
++        response.setTrainTypeId(trip.getTrainTypeId());
++        response.setRouteId(trip.getRouteId());
++        response.setStartingTime(trip.getStartingTime());
++        response.setStartingStationId(trip.getStartingStationId());
++        response.setStationsId(trip.getStationsId());
++        response.setTerminalStationId(trip.getTerminalStationId());
++        return response;
++    }
++}
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripAllDetail.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripAllDetail.java
+index ee5ffcd..cac7849 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripAllDetail.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripAllDetail.java
+@@ -11,12 +11,12 @@ public class TripAllDetail {
+     private TripResponse tripResponse;
+ 
+     @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the trip does not exist or has no seat information")
+-    private Trip trip;
++    private PublicTrip trip;
+ 
+     public TripAllDetail() {
+     }
+ 
+-    public TripAllDetail(TripResponse tripResponse, Trip trip) {
++    public TripAllDetail(TripResponse tripResponse, PublicTrip trip) {
+         this.tripResponse = tripResponse;
+         this.trip = trip;
+     }
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
+index 61c5610..c214dc4 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
+@@ -187,7 +187,7 @@ public class TravelServiceImpl implements TravelService {
+                 gtdr.setTrip(null);
+             } else {
+                 gtdr.setTripResponse(tripResponse);
+-                gtdr.setTrip(repository.findByTripId(new TripId(gtdi.getTripId())));
++                gtdr.setTrip(PublicTrip.from(repository.findByTripId(new TripId(gtdi.getTripId()))));
+             }
+         }
+         return new Response<>(1, success, gtdr);
+@@ -382,7 +382,7 @@ public class TravelServiceImpl implements TravelService {
+         ArrayList<AdminTrip> adminTrips = new ArrayList<>();
+         for (Trip trip : trips) {
+             AdminTrip adminTrip = new AdminTrip();
+-            adminTrip.setTrip(trip);
++            adminTrip.setTrip(PublicTrip.from(trip));
+             adminTrip.setRoute(getRouteByRouteId(trip.getRouteId(), headers));
+             adminTrip.setTrainType(getTrainType(trip.getTrainTypeId(), headers));
+             adminTrips.add(adminTrip);

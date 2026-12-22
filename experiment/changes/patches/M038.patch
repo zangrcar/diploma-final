@@ -1,0 +1,79 @@
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/controller/OrderController.java b/experiment/train-ticket/ts-order-service/src/main/java/order/controller/OrderController.java
+index 30c93a1..95b884a 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/controller/OrderController.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/controller/OrderController.java
+@@ -129,6 +129,13 @@ public class OrderController {
+     }
+ 
+ 
++    @CrossOrigin(origins = "*")
++    @GetMapping(path = "/order/account/{accountId}/summary")
++    public ResponseEntity<Response<OrderSummary>> summarizeOrders(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String accountId, @RequestHeader HttpHeaders headers) {
++        OrderController.LOGGER.info("[Order Service][Order Summary] Account Id: {}", accountId);
++        return ok(orderService.summarizeOrders(accountId, headers));
++    }
++
+     @CrossOrigin(origins = "*")
+     @PutMapping(path = "/order")
+     public ResponseEntity<Response<Order>> saveOrderInfo(@RequestBody Order orderInfo,
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/OrderSummary.java b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/OrderSummary.java
+new file mode 100644
+index 0000000..b6c1eb6
+--- /dev/null
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/OrderSummary.java
+@@ -0,0 +1,21 @@
++package order.entity;
++
++import lombok.AllArgsConstructor;
++import lombok.Data;
++import lombok.NoArgsConstructor;
++
++import java.util.Map;
++
++/**
++ * Number of orders of an account, in total and by order status code.
++ */
++@Data
++@NoArgsConstructor
++@AllArgsConstructor
++public class OrderSummary {
++
++    private int total;
++
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Number of orders by numeric order status; statuses without orders are omitted")
++    private Map<String, Integer> byStatus;
++}
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderService.java b/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderService.java
+index 7479d42..9dd0598 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderService.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderService.java
+@@ -26,6 +26,8 @@ public interface OrderService {
+ 
+     Response<List<Order>> queryOrdersForRefresh(OrderInfo qi, String accountId, HttpHeaders headers);
+ 
++    Response<OrderSummary> summarizeOrders(String accountId, HttpHeaders headers);
++
+     Response alterOrder(OrderAlterInfo oai, HttpHeaders headers);
+ 
+     Response<SoldTicket> queryAlreadySoldOrders(Date travelDate, String trainNumber, HttpHeaders headers);
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java b/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
+index aa67131..762c6a1 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
+@@ -181,6 +181,16 @@ public class OrderServiceImpl implements OrderService {
+         return new Response<>(1, "Query Orders For Refresh Success", orders);
+     }
+ 
++    @Override
++    public Response<OrderSummary> summarizeOrders(String accountId, HttpHeaders headers) {
++        List<Order> orders = orderRepository.findByAccountId(UUID.fromString(accountId));
++        Map<String, Integer> byStatus = new TreeMap<>();
++        for (Order order : orders) {
++            byStatus.merge(String.valueOf(order.getStatus()), 1, Integer::sum);
++        }
++        return new Response<>(1, success, new OrderSummary(orders.size(), byStatus));
++    }
++
+     public List<String> queryForStationId(List<String> ids, HttpHeaders headers) {
+ 
+         HttpEntity requestEntity = new HttpEntity(ids, headers);

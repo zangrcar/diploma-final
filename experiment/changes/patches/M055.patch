@@ -1,0 +1,38 @@
+diff --git a/experiment/train-ticket/ts-preserve-service/src/main/java/preserve/entity/OrderTicketsInfo.java b/experiment/train-ticket/ts-preserve-service/src/main/java/preserve/entity/OrderTicketsInfo.java
+index bbc4341..1c9d8e4 100644
+--- a/experiment/train-ticket/ts-preserve-service/src/main/java/preserve/entity/OrderTicketsInfo.java
++++ b/experiment/train-ticket/ts-preserve-service/src/main/java/preserve/entity/OrderTicketsInfo.java
+@@ -38,8 +38,8 @@ public class OrderTicketsInfo {
+     private String to;
+ 
+     @javax.validation.constraints.Min(0)
+-    @javax.validation.constraints.Max(1)
+-    @io.swagger.v3.oas.annotations.media.Schema(allowableValues = {"0", "1"}, defaultValue = "0", description = "0 = no assurance, 1 = traffic accident assurance (the only AssuranceType)")
++    @javax.validation.constraints.Max(2)
++    @io.swagger.v3.oas.annotations.media.Schema(allowableValues = {"0", "1", "2"}, defaultValue = "0", description = "0 = no assurance, 1 = traffic accident assurance (the only AssuranceType), 2 = automatic: traffic accident assurance for first class seats, none otherwise")
+     private int assurance;
+ 
+ 
+diff --git a/experiment/train-ticket/ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java b/experiment/train-ticket/ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java
+index 43185ab..6842a0d 100644
+--- a/experiment/train-ticket/ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java
++++ b/experiment/train-ticket/ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java
+@@ -152,11 +152,16 @@ public class PreserveServiceImpl implements PreserveService {
+ 
+         Response<String> returnResponse = new Response<>(1, "Success.", cor.getMsg());
+         //5.Check insurance options
+-        if (oti.getAssurance() == 0) {
++        int assuranceType = oti.getAssurance();
++        if (assuranceType == 2) {
++            //Automatic choice: accident assurance for first class only
++            assuranceType = order.getSeatClass() == SeatClass.FIRSTCLASS.getCode() ? 1 : 0;
++        }
++        if (assuranceType == 0) {
+             PreserveServiceImpl.LOGGER.info("[Preserve Service][Step 5] Do not need to buy assurance");
+         } else {
+             Response addAssuranceResult = addAssuranceForOrder(
+-                    oti.getAssurance(), cor.getData().getId().toString(), headers);
++                    assuranceType, cor.getData().getId().toString(), headers);
+             if (addAssuranceResult.getStatus() == 1) {
+                 PreserveServiceImpl.LOGGER.info("[Preserve Service][Step 5] Buy Assurance Success");
+             } else {

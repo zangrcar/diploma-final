@@ -1,0 +1,15 @@
+diff --git a/experiment/train-ticket/ts-preserve-service/src/main/java/preserve/entity/OrderTicketsInfo.java b/experiment/train-ticket/ts-preserve-service/src/main/java/preserve/entity/OrderTicketsInfo.java
+index bbc4341..64b9888 100644
+--- a/experiment/train-ticket/ts-preserve-service/src/main/java/preserve/entity/OrderTicketsInfo.java
++++ b/experiment/train-ticket/ts-preserve-service/src/main/java/preserve/entity/OrderTicketsInfo.java
+@@ -38,8 +38,8 @@ public class OrderTicketsInfo {
+     private String to;
+ 
+     @javax.validation.constraints.Min(0)
+-    @javax.validation.constraints.Max(1)
+-    @io.swagger.v3.oas.annotations.media.Schema(allowableValues = {"0", "1"}, defaultValue = "0", description = "0 = no assurance, 1 = traffic accident assurance (the only AssuranceType)")
++    @javax.validation.constraints.Max(0)
++    @io.swagger.v3.oas.annotations.media.Schema(allowableValues = {"0"}, defaultValue = "0", description = "0 = no assurance")
+     private int assurance;
+ 
+ 

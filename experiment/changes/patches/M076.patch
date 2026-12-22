@@ -1,0 +1,77 @@
+diff --git a/experiment/train-ticket/ts-route-service/src/main/java/route/controller/RouteController.java b/experiment/train-ticket/ts-route-service/src/main/java/route/controller/RouteController.java
+index db8c284..3a556db 100644
+--- a/experiment/train-ticket/ts-route-service/src/main/java/route/controller/RouteController.java
++++ b/experiment/train-ticket/ts-route-service/src/main/java/route/controller/RouteController.java
+@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
+ import route.entity.Route;
+ import route.entity.RouteInfo;
++import route.entity.SavedRouteResponse;
+ import route.service.RouteService;
+ 
+ import java.util.List;
+@@ -33,9 +34,9 @@ public class RouteController {
+ 
+     @PostMapping(path = "/routes")
+     @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+-    public ResponseEntity<Response<Route>> createAndModifyRoute(@javax.validation.Valid @RequestBody RouteInfo createAndModifyRouteInfo, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<SavedRouteResponse>> createAndModifyRoute(@javax.validation.Valid @RequestBody RouteInfo createAndModifyRouteInfo, @RequestHeader HttpHeaders headers) {
+         RouteController.LOGGER.info("Create Route id: {}", createAndModifyRouteInfo.getId());
+-        return ok(routeService.createAndModify(createAndModifyRouteInfo, headers));
++        return ok(toSavedRouteResponse(routeService.createAndModify(createAndModifyRouteInfo, headers)));
+     }
+ 
+     @DeleteMapping(path = "/routes/{routeId}")
+@@ -63,4 +64,8 @@ public class RouteController {
+         return ok(routeService.getRouteByStartAndTerminal(startId, terminalId, headers));
+     }
+ 
++    private static Response<SavedRouteResponse> toSavedRouteResponse(Response<Route> result) {
++        Route data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : SavedRouteResponse.from(data));
++    }
+ }
+\ No newline at end of file
+diff --git a/experiment/train-ticket/ts-route-service/src/main/java/route/entity/SavedRouteResponse.java b/experiment/train-ticket/ts-route-service/src/main/java/route/entity/SavedRouteResponse.java
+new file mode 100644
+index 0000000..a9f020c
+--- /dev/null
++++ b/experiment/train-ticket/ts-route-service/src/main/java/route/entity/SavedRouteResponse.java
+@@ -0,0 +1,37 @@
++package route.entity;
++
++import lombok.Data;
++
++import java.util.List;
++
++/**
++ * Response-only body of POST /routes: {@link Route} plus its number of stations.
++ */
++@Data
++public class SavedRouteResponse {
++
++    private String id;
++
++    private List<String> stations;
++
++    private List<Integer> distances;
++
++    private String startStationId;
++
++    private String terminalStationId;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Number of stations on the route; omitted when the station list is absent")
++    private Integer stationCount;
++
++    public static SavedRouteResponse from(Route route) {
++        SavedRouteResponse response = new SavedRouteResponse();
++        response.setId(route.getId());
++        response.setStations(route.getStations());
++        response.setDistances(route.getDistances());
++        response.setStartStationId(route.getStartStationId());
++        response.setTerminalStationId(route.getTerminalStationId());
++        response.setStationCount(route.getStations() == null ? null : route.getStations().size());
++        return response;
++    }
++}

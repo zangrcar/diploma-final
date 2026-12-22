@@ -1,0 +1,95 @@
+diff --git a/experiment/train-ticket/ts-user-service/src/main/java/user/controller/UserController.java b/experiment/train-ticket/ts-user-service/src/main/java/user/controller/UserController.java
+index 0309197..44a48b1 100644
+--- a/experiment/train-ticket/ts-user-service/src/main/java/user/controller/UserController.java
++++ b/experiment/train-ticket/ts-user-service/src/main/java/user/controller/UserController.java
+@@ -14,6 +14,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
+ import io.swagger.v3.oas.annotations.responses.ApiResponse;
+ import io.swagger.v3.oas.annotations.responses.ApiResponses;
+ import org.springframework.web.bind.annotation.*;
++import user.dto.UserDetailsResponse;
+ import user.dto.UserDto;
+ import user.dto.UserRegistrationResponse;
+ import user.entity.User;
+@@ -52,8 +53,8 @@ public class UserController {
+         return ok(userService.findByUserName(userName, headers));
+     }
+     @GetMapping("/id/{userId}")
+-    public ResponseEntity<Response<User>> getUserByUserId(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String userId, @RequestHeader HttpHeaders headers) {
+-        return ok(userService.findByUserId(userId, headers));
++    public ResponseEntity<Response<UserDetailsResponse>> getUserByUserId(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String userId, @RequestHeader HttpHeaders headers) {
++        return ok(toUserDetailsResponse(userService.findByUserId(userId, headers)));
+     }
+ 
+     @PostMapping("/register")
+@@ -87,4 +88,9 @@ public class UserController {
+                                                    @RequestHeader HttpHeaders headers) {
+         return ResponseEntity.ok(new Response<Void>());
+     }
++
++    private static Response<UserDetailsResponse> toUserDetailsResponse(Response<User> result) {
++        User data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : UserDetailsResponse.from(data));
++    }
+ }
+diff --git a/experiment/train-ticket/ts-user-service/src/main/java/user/dto/UserDetailsResponse.java b/experiment/train-ticket/ts-user-service/src/main/java/user/dto/UserDetailsResponse.java
+new file mode 100644
+index 0000000..796c414
+--- /dev/null
++++ b/experiment/train-ticket/ts-user-service/src/main/java/user/dto/UserDetailsResponse.java
+@@ -0,0 +1,56 @@
++package user.dto;
++
++import lombok.Data;
++import user.entity.User;
++
++import java.util.UUID;
++import java.util.regex.Matcher;
++import java.util.regex.Pattern;
++
++/**
++ * Response-only body of GET /users/id/{userId}: {@link User} plus the domain of its e-mail address.
++ */
++@Data
++public class UserDetailsResponse {
++
++    private static final Pattern EMAIL = Pattern.compile("[^\\s@]+@([^\\s@.]+(?:\\.[^\\s@.]+)+)");
++
++    private UUID userId;
++
++    private String userName;
++
++    private String password;
++
++    private int gender;
++
++    private int documentType;
++
++    private String documentNum;
++
++    private String email;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Domain part of email; omitted when email is not a valid address")
++    private String emailDomain;
++
++    public static UserDetailsResponse from(User user) {
++        UserDetailsResponse response = new UserDetailsResponse();
++        response.setUserId(user.getUserId());
++        response.setUserName(user.getUserName());
++        response.setPassword(user.getPassword());
++        response.setGender(user.getGender());
++        response.setDocumentType(user.getDocumentType());
++        response.setDocumentNum(user.getDocumentNum());
++        response.setEmail(user.getEmail());
++        response.setEmailDomain(emailDomain(user.getEmail()));
++        return response;
++    }
++
++    private static String emailDomain(String email) {
++        if (email == null) {
++            return null;
++        }
++        Matcher matcher = EMAIL.matcher(email);
++        return matcher.matches() ? matcher.group(1) : null;
++    }
++}

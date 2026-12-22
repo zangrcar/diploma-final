@@ -1,0 +1,33 @@
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/SoldTicket.java b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/SoldTicket.java
+index 20e845c..74ba3d8 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/SoldTicket.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/SoldTicket.java
+@@ -2,16 +2,12 @@ package order.entity;
+ 
+ import lombok.Data;
+ 
+-import java.util.Date;
+-
+ /**
+  * @author fdse
+  */
+ @Data
+ public class SoldTicket {
+ 
+-    private Date travelDate;
+-
+     private String trainNumber;
+ 
+     private int noSeat;
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java b/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
+index aa67131..c18db2c 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
+@@ -241,7 +241,6 @@ public class OrderServiceImpl implements OrderService {
+     public Response<SoldTicket> queryAlreadySoldOrders(Date travelDate, String trainNumber, HttpHeaders headers) {
+         ArrayList<Order> orders = orderRepository.findByTravelDateAndTrainNumber(travelDate, trainNumber);
+         SoldTicket cstr = new SoldTicket();
+-        cstr.setTravelDate(travelDate);
+         cstr.setTrainNumber(trainNumber);
+         OrderServiceImpl.LOGGER.info("[Order Service][Calculate Sold Ticket] Get Orders Number: {}", orders.size());
+         for (Order order : orders) {

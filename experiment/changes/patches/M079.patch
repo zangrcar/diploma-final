@@ -1,0 +1,35 @@
+diff --git a/experiment/train-ticket/ts-seat-service/src/main/java/seat/entity/Ticket.java b/experiment/train-ticket/ts-seat-service/src/main/java/seat/entity/Ticket.java
+index 8e6deba..1d717f1 100644
+--- a/experiment/train-ticket/ts-seat-service/src/main/java/seat/entity/Ticket.java
++++ b/experiment/train-ticket/ts-seat-service/src/main/java/seat/entity/Ticket.java
+@@ -14,6 +14,10 @@ public class Ticket {
+ 
+     private String destStation;
+ 
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "true when a previously assigned seat was reused, false for a newly assigned seat")
++    private Boolean reusedSeat;
++
+     public Ticket(){
+         //Default Constructor
+     }
+diff --git a/experiment/train-ticket/ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java b/experiment/train-ticket/ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java
+index bba4d73..d4eaee5 100644
+--- a/experiment/train-ticket/ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java
++++ b/experiment/train-ticket/ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java
+@@ -143,6 +143,7 @@ public class SeatServiceImpl implements SeatService {
+                 //Tickets can be allocated if the sold ticket's end station before the start station of the request
+                 if (stationList.indexOf(soldTicketDestStation) < stationList.indexOf(startStation)) {
+                     ticket.setSeatNo(soldTicket.getSeatNo());
++                    ticket.setReusedSeat(true);
+                     SeatServiceImpl.LOGGER.info("[SeatService distributeSeat] Use the previous distributed seat number! {}", soldTicket.getSeatNo());
+                     return new Response<>(1, "Use the previous distributed seat number!", ticket);
+                 }
+@@ -152,6 +153,7 @@ public class SeatServiceImpl implements SeatService {
+             }
+         }
+         ticket.setSeatNo(seat);
++        ticket.setReusedSeat(false);
+         SeatServiceImpl.LOGGER.info("[SeatService distributeSeat] Use a new seat number! {}", seat);
+         return new Response<>(1, "Use a new seat number!", ticket);
+     }

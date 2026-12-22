@@ -1,0 +1,92 @@
+diff --git a/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/controller/TicketInfoController.java b/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/controller/TicketInfoController.java
+index 0a14efd..d1629e6 100644
+--- a/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/controller/TicketInfoController.java
++++ b/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/controller/TicketInfoController.java
+@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
+ import ticketinfo.entity.Travel;
+ import ticketinfo.entity.TravelResult;
++import ticketinfo.entity.TravelResultResponse;
+ import ticketinfo.service.TicketInfoService;
+ 
+ import static org.springframework.http.ResponseEntity.ok;
+@@ -37,9 +38,9 @@ public class TicketInfoController {
+     @PostMapping(value = "/ticketinfo")
+     @HystrixCommand(fallbackMethod = "queryForTravelFallback")
+     @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+-    public ResponseEntity<Response<TravelResult>> queryForTravel(@javax.validation.Valid @RequestBody Travel info, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<TravelResultResponse>> queryForTravel(@javax.validation.Valid @RequestBody Travel info, @RequestHeader HttpHeaders headers) {
+         // TravelResult
+-        return ok(service.queryForTravel(info, headers));
++        return ok(toTravelResultResponse(service.queryForTravel(info, headers)));
+     }
+ 
+     @GetMapping(value = "/ticketinfo/{name}")
+@@ -49,11 +50,16 @@ public class TicketInfoController {
+         return ok(service.queryForStationId(name, headers));
+     }
+ 
+-    private ResponseEntity<Response<TravelResult>> queryForTravelFallback(@RequestBody Travel info, @RequestHeader HttpHeaders headers) {
+-        return ResponseEntity.ok(new Response<TravelResult>());
++    private ResponseEntity<Response<TravelResultResponse>> queryForTravelFallback(@RequestBody Travel info, @RequestHeader HttpHeaders headers) {
++        return ResponseEntity.ok(new Response<TravelResultResponse>());
+     }
+ 
+     private ResponseEntity<Response<String>> queryForStationIdFallback(@PathVariable String name, @RequestHeader HttpHeaders headers) {
+         return ResponseEntity.ok(new Response<String>());
+     }
++
++    private static Response<TravelResultResponse> toTravelResultResponse(Response<TravelResult> result) {
++        TravelResult data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : TravelResultResponse.from(data));
++    }
+ }
+diff --git a/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/entity/TravelResultResponse.java b/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/entity/TravelResultResponse.java
+new file mode 100644
+index 0000000..e71debc
+--- /dev/null
++++ b/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/entity/TravelResultResponse.java
+@@ -0,0 +1,43 @@
++package ticketinfo.entity;
++
++import lombok.Data;
++
++import java.util.List;
++import java.util.Map;
++import java.util.ArrayList;
++import java.util.TreeSet;
++
++/**
++ * Response-only body of POST /ticketinfo: {@link TravelResult} plus the fare classes that were quoted.
++ */
++@Data
++public class TravelResultResponse {
++
++    private boolean status;
++
++    private double percent;
++
++    private TrainType trainType;
++
++    private Map<String, String> prices;
++
++    @io.swagger.v3.oas.annotations.media.Schema(nullable = true)
++    private String message;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Sorted fare classes with a quoted price, not seat availability; omitted for unsuccessful results")
++    private List<String> quotedFareClasses;
++
++    public static TravelResultResponse from(TravelResult travelResult) {
++        TravelResultResponse response = new TravelResultResponse();
++        response.setStatus(travelResult.isStatus());
++        response.setPercent(travelResult.getPercent());
++        response.setTrainType(travelResult.getTrainType());
++        response.setPrices(travelResult.getPrices());
++        response.setMessage(travelResult.getMessage());
++        if (travelResult.isStatus() && travelResult.getPrices() != null) {
++            response.setQuotedFareClasses(new ArrayList<>(new TreeSet<>(travelResult.getPrices().keySet())));
++        }
++        return response;
++    }
++}

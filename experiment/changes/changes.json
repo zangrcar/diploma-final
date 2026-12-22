@@ -1,0 +1,602 @@
+[
+  {
+    "id": "M001",
+    "type": "BC",
+    "category": "BC-01",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M002",
+    "type": "BC",
+    "category": "BC-01",
+    "modified_services": ["ts-seat-service"]
+  },
+  {
+    "id": "M003",
+    "type": "BC",
+    "category": "BC-01",
+    "modified_services": ["ts-basic-service"]
+  },
+  {
+    "id": "M004",
+    "type": "BC",
+    "category": "BC-01",
+    "modified_services": ["ts-ticketinfo-service"]
+  },
+  {
+    "id": "M005",
+    "type": "BC",
+    "category": "BC-01",
+    "modified_services": ["ts-route-service"]
+  },
+  {
+    "id": "M006",
+    "type": "BC",
+    "category": "BC-07",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M007",
+    "type": "BC",
+    "category": "BC-02",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M008",
+    "type": "BC",
+    "category": "BC-02",
+    "modified_services": ["ts-inside-payment-service"]
+  },
+  {
+    "id": "M009",
+    "type": "BC",
+    "category": "BC-03",
+    "modified_services": ["ts-station-service"]
+  },
+  {
+    "id": "M010",
+    "type": "BC",
+    "category": "BC-03",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M011",
+    "type": "BC",
+    "category": "BC-03",
+    "modified_services": ["ts-assurance-service"]
+  },
+  {
+    "id": "M012",
+    "type": "BC",
+    "category": "BC-03",
+    "modified_services": ["ts-order-service"]
+  },
+  {
+    "id": "M013",
+    "type": "BC",
+    "category": "BC-04",
+    "modified_services": ["ts-inside-payment-service"]
+  },
+  {
+    "id": "M014",
+    "type": "BC",
+    "category": "BC-04",
+    "modified_services": ["ts-assurance-service"]
+  },
+  {
+    "id": "M015",
+    "type": "BC",
+    "category": "BC-04",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M016",
+    "type": "BC",
+    "category": "BC-05",
+    "modified_services": ["ts-contacts-service"]
+  },
+  {
+    "id": "M017",
+    "type": "BC",
+    "category": "BC-05",
+    "modified_services": ["ts-preserve-service"]
+  },
+  {
+    "id": "M018",
+    "type": "BC",
+    "category": "BC-05",
+    "modified_services": ["ts-ticketinfo-service"]
+  },
+  {
+    "id": "M019",
+    "type": "BC",
+    "category": "BC-06",
+    "modified_services": ["ts-assurance-service"]
+  },
+  {
+    "id": "M020",
+    "type": "BC",
+    "category": "BC-06",
+    "modified_services": ["ts-cancel-service"]
+  },
+  {
+    "id": "M021",
+    "type": "BC",
+    "category": "BC-09",
+    "modified_services": ["ts-config-service"]
+  },
+  {
+    "id": "M022",
+    "type": "BC",
+    "category": "BC-11",
+    "modified_services": ["ts-notification-service"]
+  },
+  {
+    "id": "M023",
+    "type": "BC",
+    "category": "BC-12",
+    "modified_services": ["ts-inside-payment-service"]
+  },
+  {
+    "id": "M024",
+    "type": "BC",
+    "category": "BC-14",
+    "modified_services": ["ts-train-service"]
+  },
+  {
+    "id": "M025",
+    "type": "BC",
+    "category": "BC-15",
+    "modified_services": ["ts-config-service"]
+  },
+  {
+    "id": "M026",
+    "type": "BC",
+    "category": "BC-16",
+    "modified_services": ["ts-contacts-service"]
+  },
+  {
+    "id": "M027",
+    "type": "BC",
+    "category": "BC-17",
+    "modified_services": ["ts-user-service"]
+  },
+  {
+    "id": "M028",
+    "type": "BC",
+    "category": "BC-18",
+    "modified_services": ["ts-price-service"]
+  },
+  {
+    "id": "M029",
+    "type": "BC",
+    "category": "BC-19",
+    "modified_services": ["ts-security-service"]
+  },
+  {
+    "id": "M030",
+    "type": "BC",
+    "category": "BC-20",
+    "modified_services": ["ts-train-service"]
+  },
+  {
+    "id": "M031",
+    "type": "NBC",
+    "category": "NBC-01",
+    "modified_services": ["ts-station-service"]
+  },
+  {
+    "id": "M032",
+    "type": "NBC",
+    "category": "NBC-01",
+    "modified_services": ["ts-route-service"]
+  },
+  {
+    "id": "M033",
+    "type": "NBC",
+    "category": "NBC-01",
+    "modified_services": ["ts-train-service"]
+  },
+  {
+    "id": "M034",
+    "type": "NBC",
+    "category": "NBC-01",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M035",
+    "type": "NBC",
+    "category": "NBC-01",
+    "modified_services": ["ts-contacts-service"]
+  },
+  {
+    "id": "M036",
+    "type": "NBC",
+    "category": "NBC-01",
+    "modified_services": ["ts-payment-service"]
+  },
+  {
+    "id": "M037",
+    "type": "NBC",
+    "category": "NBC-01",
+    "modified_services": ["ts-config-service"]
+  },
+  {
+    "id": "M038",
+    "type": "NBC",
+    "category": "NBC-01",
+    "modified_services": ["ts-order-service"]
+  },
+  {
+    "id": "M039",
+    "type": "NBC",
+    "category": "NBC-02",
+    "modified_services": ["ts-user-service"]
+  },
+  {
+    "id": "M040",
+    "type": "NBC",
+    "category": "NBC-02",
+    "modified_services": ["ts-contacts-service"]
+  },
+  {
+    "id": "M041",
+    "type": "NBC",
+    "category": "NBC-02",
+    "modified_services": ["ts-route-service"]
+  },
+  {
+    "id": "M042",
+    "type": "NBC",
+    "category": "NBC-02",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M043",
+    "type": "NBC",
+    "category": "NBC-02",
+    "modified_services": ["ts-order-service"]
+  },
+  {
+    "id": "M044",
+    "type": "NBC",
+    "category": "NBC-02",
+    "modified_services": ["ts-ticketinfo-service"]
+  },
+  {
+    "id": "M045",
+    "type": "NBC",
+    "category": "NBC-02",
+    "modified_services": ["ts-assurance-service"]
+  },
+  {
+    "id": "M046",
+    "type": "NBC",
+    "category": "NBC-03",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M047",
+    "type": "NBC",
+    "category": "NBC-03",
+    "modified_services": ["ts-order-service"]
+  },
+  {
+    "id": "M048",
+    "type": "NBC",
+    "category": "NBC-03",
+    "modified_services": ["ts-config-service"]
+  },
+  {
+    "id": "M049",
+    "type": "NBC",
+    "category": "NBC-03",
+    "modified_services": ["ts-notification-service"]
+  },
+  {
+    "id": "M050",
+    "type": "NBC",
+    "category": "NBC-04",
+    "modified_services": ["ts-route-service"]
+  },
+  {
+    "id": "M051",
+    "type": "NBC",
+    "category": "NBC-04",
+    "modified_services": ["ts-order-service"]
+  },
+  {
+    "id": "M052",
+    "type": "NBC",
+    "category": "NBC-04",
+    "modified_services": ["ts-assurance-service"]
+  },
+  {
+    "id": "M053",
+    "type": "NBC",
+    "category": "NBC-04",
+    "modified_services": ["ts-basic-service"]
+  },
+  {
+    "id": "M054",
+    "type": "NBC",
+    "category": "NBC-05",
+    "modified_services": ["ts-contacts-service"]
+  },
+  {
+    "id": "M055",
+    "type": "NBC",
+    "category": "NBC-05",
+    "modified_services": ["ts-preserve-service"]
+  },
+  {
+    "id": "M056",
+    "type": "NBC",
+    "category": "NBC-05",
+    "modified_services": ["ts-basic-service"]
+  },
+  {
+    "id": "M057",
+    "type": "NBC",
+    "category": "NBC-06",
+    "modified_services": ["ts-payment-service"]
+  },
+  {
+    "id": "M058",
+    "type": "NBC",
+    "category": "NBC-06",
+    "modified_services": ["ts-station-service"]
+  },
+  {
+    "id": "M059",
+    "type": "NBC",
+    "category": "NBC-07",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M060",
+    "type": "NBC",
+    "category": "NBC-08",
+    "modified_services": ["ts-train-service"]
+  },
+  {
+    "id": "M061",
+    "type": "NBC",
+    "category": "NBC-08",
+    "modified_services": ["ts-payment-service"]
+  },
+  {
+    "id": "M062",
+    "type": "NBC",
+    "category": "NBC-10",
+    "modified_services": ["ts-payment-service"]
+  },
+  {
+    "id": "M063",
+    "type": "NBC",
+    "category": "NBC-13",
+    "modified_services": ["ts-config-service"]
+  },
+  {
+    "id": "M064",
+    "type": "NBC",
+    "category": "NBC-14",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M065",
+    "type": "NBC",
+    "category": "NBC-15",
+    "modified_services": ["ts-route-service"]
+  },
+  {
+    "id": "M066",
+    "type": "NBC",
+    "category": "NBC-16",
+    "modified_services": ["ts-train-service"]
+  },
+  {
+    "id": "M067",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-assurance-service"]
+  },
+  {
+    "id": "M068",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-basic-service"]
+  },
+  {
+    "id": "M069",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-config-service"]
+  },
+  {
+    "id": "M070",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-contacts-service"]
+  },
+  {
+    "id": "M071",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-inside-payment-service"]
+  },
+  {
+    "id": "M072",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-order-service"]
+  },
+  {
+    "id": "M073",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-order-other-service"]
+  },
+  {
+    "id": "M074",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-payment-service"]
+  },
+  {
+    "id": "M075",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-price-service"]
+  },
+  {
+    "id": "M076",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-route-service"]
+  },
+  {
+    "id": "M077",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-station-service"]
+  },
+  {
+    "id": "M078",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-train-service"]
+  },
+  {
+    "id": "M079",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-seat-service"]
+  },
+  {
+    "id": "M080",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-security-service"]
+  },
+  {
+    "id": "M081",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-ticketinfo-service"]
+  },
+  {
+    "id": "M082",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M083",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-user-service"]
+  },
+  {
+    "id": "M084",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-order-service"]
+  },
+  {
+    "id": "M085",
+    "type": "UC",
+    "category": "UC-01",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M086",
+    "type": "UC",
+    "category": "UC-02",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M087",
+    "type": "UC",
+    "category": "UC-02",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M088",
+    "type": "UC",
+    "category": "UC-02",
+    "modified_services": ["ts-inside-payment-service"]
+  },
+  {
+    "id": "M089",
+    "type": "UC",
+    "category": "UC-02",
+    "modified_services": ["ts-inside-payment-service"]
+  },
+  {
+    "id": "M090",
+    "type": "UC",
+    "category": "UC-03",
+    "modified_services": ["ts-route-service"]
+  },
+  {
+    "id": "M091",
+    "type": "UC",
+    "category": "UC-03",
+    "modified_services": ["ts-order-service"]
+  },
+  {
+    "id": "M092",
+    "type": "UC",
+    "category": "UC-03",
+    "modified_services": ["ts-inside-payment-service"]
+  },
+  {
+    "id": "M093",
+    "type": "UC",
+    "category": "UC-03",
+    "modified_services": ["ts-basic-service"]
+  },
+  {
+    "id": "M094",
+    "type": "UC",
+    "category": "UC-03",
+    "modified_services": ["ts-config-service"]
+  },
+  {
+    "id": "M095",
+    "type": "UC",
+    "category": "UC-04",
+    "modified_services": ["ts-assurance-service"]
+  },
+  {
+    "id": "M096",
+    "type": "UC",
+    "category": "UC-04",
+    "modified_services": ["ts-inside-payment-service"]
+  },
+  {
+    "id": "M097",
+    "type": "UC",
+    "category": "UC-04",
+    "modified_services": ["ts-order-service"]
+  },
+  {
+    "id": "M098",
+    "type": "UC",
+    "category": "UC-04",
+    "modified_services": ["ts-seat-service"]
+  },
+  {
+    "id": "M099",
+    "type": "UC",
+    "category": "UC-04",
+    "modified_services": ["ts-travel-service"]
+  },
+  {
+    "id": "M100",
+    "type": "UC",
+    "category": "UC-05",
+    "modified_services": ["ts-train-service"]
+  }
+]

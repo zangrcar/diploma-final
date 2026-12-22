@@ -1,0 +1,34 @@
+diff --git a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/AssuranceTypeBean.java b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/AssuranceTypeBean.java
+index 075d6ba..ebd13d8 100644
+--- a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/AssuranceTypeBean.java
++++ b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/AssuranceTypeBean.java
+@@ -29,4 +29,17 @@ public class AssuranceTypeBean implements Serializable{
+      */
+     private double price;
+ 
++    /**
++     * canonical machine-readable code of this type of assurance
++     */
++    @io.swagger.v3.oas.annotations.media.Schema(requiredMode = io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED)
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.ALWAYS)
++    private String code;
++
++    public AssuranceTypeBean(int index, String name, double price) {
++        this.index = index;
++        this.name = name;
++        this.price = price;
++    }
++
+ }
+diff --git a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/service/AssuranceServiceImpl.java b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/service/AssuranceServiceImpl.java
+index eecc74e..6c3d75c 100644
+--- a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/service/AssuranceServiceImpl.java
++++ b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/service/AssuranceServiceImpl.java
+@@ -138,6 +138,7 @@ public class AssuranceServiceImpl implements AssuranceService {
+             atb.setIndex(at.getIndex());
+             atb.setName(at.getName());
+             atb.setPrice(at.getPrice());
++            atb.setCode(at.name());
+             atlist.add(atb);
+         }
+         if (!atlist.isEmpty()) {

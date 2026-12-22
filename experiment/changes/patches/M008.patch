@@ -1,0 +1,111 @@
+diff --git a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/controller/InsidePaymentController.java b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/controller/InsidePaymentController.java
+index 0eab88e..cb6ff56 100644
+--- a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/controller/InsidePaymentController.java
++++ b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/controller/InsidePaymentController.java
+@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
+ 
+ import java.util.List;
++import java.util.stream.Collectors;
+ 
+ import static org.springframework.http.ResponseEntity.ok;
+ 
+@@ -58,8 +59,8 @@ public class InsidePaymentController {
+     }
+ 
+     @GetMapping(value = "/inside_payment/payment")
+-    public ResponseEntity<Response<List<Payment>>> queryPayment(@RequestHeader HttpHeaders headers) {
+-        return ok(service.queryPayment(headers));
++    public ResponseEntity<Response<List<PaymentResponse>>> queryPayment(@RequestHeader HttpHeaders headers) {
++        return ok(toPaymentResponseList(service.queryPayment(headers)));
+     }
+ 
+     @GetMapping(value = "/inside_payment/account")
+@@ -91,4 +92,10 @@ public class InsidePaymentController {
+     private ResponseEntity<Response<Void>> payDifferenceFallback(@RequestBody PaymentDifferenceInfo info, @RequestHeader HttpHeaders headers) {
+         return ResponseEntity.ok(new Response<Void>());
+     }
++
++    private static Response<List<PaymentResponse>> toPaymentResponseList(Response<List<Payment>> result) {
++        List<PaymentResponse> data = result.getData() == null ? null
++                : result.getData().stream().map(PaymentResponse::from).collect(Collectors.toList());
++        return new Response<>(result.getStatus(), result.getMsg(), data);
++    }
+ }
+diff --git a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentResponse.java b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentResponse.java
+new file mode 100644
+index 0000000..debac6d
+--- /dev/null
++++ b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentResponse.java
+@@ -0,0 +1,37 @@
++package inside_payment.entity;
++
++import lombok.Data;
++
++import javax.validation.constraints.NotNull;
++
++/**
++ * Response-only view of {@link Payment} with the public payment type.
++ */
++@Data
++public class PaymentResponse {
++
++    @NotNull
++    private String id;
++
++    @NotNull
++    private String orderId;
++
++    @NotNull
++    private String userId;
++
++    @NotNull
++    private String price;
++
++    @NotNull
++    private PublicPaymentType type;
++
++    public static PaymentResponse from(Payment payment) {
++        PaymentResponse response = new PaymentResponse();
++        response.setId(payment.getId());
++        response.setOrderId(payment.getOrderId());
++        response.setUserId(payment.getUserId());
++        response.setPrice(payment.getPrice());
++        response.setType(PublicPaymentType.from(payment.getType()));
++        return response;
++    }
++}
+diff --git a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PublicPaymentType.java b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PublicPaymentType.java
+new file mode 100644
+index 0000000..a7d7fc1
+--- /dev/null
++++ b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PublicPaymentType.java
+@@ -0,0 +1,28 @@
++package inside_payment.entity;
++
++/**
++ * Payment types exposed by GET /inside_payment/payment. Both internal difference types (D and E of
++ * {@link PaymentType}) are published as D.
++ */
++public enum PublicPaymentType {
++
++    /**
++     * payment
++     */
++    P,
++    /**
++     * difference
++     */
++    D,
++    /**
++     * outside payment
++     */
++    O;
++
++    public static PublicPaymentType from(PaymentType type) {
++        if (type == null) {
++            return null;
++        }
++        return type == PaymentType.E ? D : valueOf(type.name());
++    }
++}

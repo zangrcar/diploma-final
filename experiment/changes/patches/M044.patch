@@ -1,0 +1,14 @@
+diff --git a/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/entity/TravelResult.java b/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/entity/TravelResult.java
+index f6a6774..8bf0396 100644
+--- a/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/entity/TravelResult.java
++++ b/experiment/train-ticket/ts-ticketinfo-service/src/main/java/ticketinfo/entity/TravelResult.java
+@@ -14,9 +14,6 @@ public class TravelResult {
+ 
+     private Map<String,String> prices;
+ 
+-    @io.swagger.v3.oas.annotations.media.Schema(nullable = true)
+-    private String message;
+-
+     public TravelResult(){
+         //Default Constructor
+     }

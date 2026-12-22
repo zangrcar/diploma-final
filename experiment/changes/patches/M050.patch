@@ -1,0 +1,13 @@
+diff --git a/experiment/train-ticket/ts-route-service/src/main/java/route/entity/Route.java b/experiment/train-ticket/ts-route-service/src/main/java/route/entity/Route.java
+index c2b9c0a..187e389 100644
+--- a/experiment/train-ticket/ts-route-service/src/main/java/route/entity/Route.java
++++ b/experiment/train-ticket/ts-route-service/src/main/java/route/entity/Route.java
+@@ -17,6 +17,8 @@ import java.util.List;
+ public class Route {
+ 
+     @Id
++    @io.swagger.v3.oas.annotations.media.Schema(requiredMode = io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED)
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.ALWAYS)
+     private String id;
+ 
+     private List<String> stations;

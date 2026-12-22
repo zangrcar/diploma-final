@@ -1,0 +1,12 @@
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
+index d0e2a30..181d007 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
+@@ -60,7 +60,6 @@ public class TravelController {
+         return ok(travelService.getRouteByTripId(tripId, headers));
+     }
+ 
+-    @PostMapping(value = "/trips/routes")
+     public ResponseEntity<Response<ArrayList<ArrayList<Trip>>>> getTripsByRouteId(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Route ids; an empty list gets a controlled failure response") @RequestBody ArrayList<String> routeIds,
+                                         @RequestHeader HttpHeaders headers) {
+         // ArrayList<ArrayList<Trip>>

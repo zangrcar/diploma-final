@@ -1,0 +1,27 @@
+diff --git a/experiment/train-ticket/ts-seat-service/src/main/java/seat/entity/Ticket.java b/experiment/train-ticket/ts-seat-service/src/main/java/seat/entity/Ticket.java
+index 8e6deba..2854f81 100644
+--- a/experiment/train-ticket/ts-seat-service/src/main/java/seat/entity/Ticket.java
++++ b/experiment/train-ticket/ts-seat-service/src/main/java/seat/entity/Ticket.java
+@@ -14,6 +14,9 @@ public class Ticket {
+ 
+     private String destStation;
+ 
++    @io.swagger.v3.oas.annotations.media.Schema(requiredMode = io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED, description = "Seat class used for the allocation: 2 = first class, 3 = second class")
++    private int allocatedSeatClass;
++
+     public Ticket(){
+         //Default Constructor
+     }
+diff --git a/experiment/train-ticket/ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java b/experiment/train-ticket/ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java
+index bba4d73..1878ddc 100644
+--- a/experiment/train-ticket/ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java
++++ b/experiment/train-ticket/ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java
+@@ -129,6 +129,8 @@ public class SeatServiceImpl implements SeatService {
+         Ticket ticket = new Ticket();
+         ticket.setStartStation(startStation);
+         ticket.setDestStation(seatRequest.getDestStation());
++        ticket.setAllocatedSeatClass(seatRequest.getSeatType() == SeatClass.FIRSTCLASS.getCode()
++                ? SeatClass.FIRSTCLASS.getCode() : SeatClass.SECONDCLASS.getCode());
+ 
+         //Assign new tickets
+         Random rand = new Random();

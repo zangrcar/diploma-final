@@ -1,0 +1,27 @@
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/LeftTicketInfo.java b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/LeftTicketInfo.java
+index 44a6dcc..93b36e8 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/LeftTicketInfo.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/LeftTicketInfo.java
+@@ -15,6 +15,10 @@ public class LeftTicketInfo {
+     @NotNull
+     private Set<Ticket> soldTickets;
+ 
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Number of entries in soldTickets; not necessarily the total number of sold seats")
++    private Integer listedTicketCount;
++
+     public LeftTicketInfo(){
+         //Default Constructor
+     }
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java b/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
+index aa67131..d60a68a 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
+@@ -47,6 +47,7 @@ public class OrderServiceImpl implements OrderService {
+             }
+             LeftTicketInfo leftTicketInfo = new LeftTicketInfo();
+             leftTicketInfo.setSoldTickets(ticketSet);
++            leftTicketInfo.setListedTicketCount(ticketSet.size());
+             OrderServiceImpl.LOGGER.info("Left ticket info is: {}", leftTicketInfo.toString());
+             return new Response<>(1, success, leftTicketInfo);
+         } else {

@@ -1,0 +1,31 @@
+diff --git a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentType.java b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentType.java
+index 6d1afe9..b949816 100644
+--- a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentType.java
++++ b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentType.java
+@@ -22,7 +22,11 @@ public enum  PaymentType implements Serializable {
+     /**
+      * difference and outside payment
+      */
+-    E("Difference & Outside Payment",4);
++    E("Difference & Outside Payment",4),
++    /**
++     * positive difference paid from the internal balance
++     */
++    I("Internal Difference",5);
+ 
+     private String name;
+     private int index;
+diff --git a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java
+index c7698b2..38f5395 100644
+--- a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java
++++ b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java
+@@ -291,7 +291,8 @@ public class InsidePaymentServiceImpl implements InsidePaymentService {
+                 return new Response<>(0, "Pay Difference Failed", null);
+             }
+         } else {
+-            payment.setType(PaymentType.E);
++            boolean additionalCharge = new BigDecimal(info.getPrice()).signum() > 0;
++            payment.setType(additionalCharge ? PaymentType.I : PaymentType.E);
+             paymentRepository.save(payment);
+         }
+         return new Response<>(1, "Pay Difference Success", null);

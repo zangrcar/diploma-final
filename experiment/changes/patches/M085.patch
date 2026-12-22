@@ -1,0 +1,86 @@
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
+index d0e2a30..bf52f53 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
+@@ -85,9 +85,9 @@ public class TravelController {
+      */
+     @CrossOrigin(origins = "*")
+     @GetMapping(value = "/trips/{tripId}")
+-    public ResponseEntity<Response<Trip>> retrieve(@PathVariable String tripId, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<TripWithNumber>> retrieve(@PathVariable String tripId, @RequestHeader HttpHeaders headers) {
+         // Trip
+-        return ok(travelService.retrieve(tripId, headers));
++        return ok(toTripWithNumber(travelService.retrieve(tripId, headers)));
+     }
+ 
+     @CrossOrigin(origins = "*")
+@@ -181,4 +181,9 @@ public class TravelController {
+     private ResponseEntity<Object> queryInfoFallback(@RequestBody TripInfo info, @RequestHeader HttpHeaders headers) {
+         return ok(new Response<>());
+     }
++
++    private static Response<TripWithNumber> toTripWithNumber(Response<Trip> result) {
++        Trip data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : TripWithNumber.from(data));
++    }
+ }
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripWithNumber.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripWithNumber.java
+new file mode 100644
+index 0000000..d3f5b41
+--- /dev/null
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripWithNumber.java
+@@ -0,0 +1,54 @@
++package travel.entity;
++
++import lombok.Data;
++
++import javax.validation.constraints.NotNull;
++import java.util.Date;
++
++/**
++ * Response-only body of GET /trips/{tripId}: {@link Trip} plus the full train identifier.
++ */
++@Data
++public class TripWithNumber {
++
++    private TripId tripId;
++
++    @NotNull
++    private String trainTypeId;
++
++    private String routeId;
++
++    private Date startingTime;
++
++    @NotNull
++    private String startingStationId;
++
++    private String stationsId;
++
++    @NotNull
++    private String terminalStationId;
++
++    @NotNull
++    private Date endTime;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Full train identifier, e.g. G1234; omitted when type or number is missing")
++    private String tripNumber;
++
++    public static TripWithNumber from(Trip trip) {
++        TripWithNumber response = new TripWithNumber();
++        response.setTripId(trip.getTripId());
++        response.setTrainTypeId(trip.getTrainTypeId());
++        response.setRouteId(trip.getRouteId());
++        response.setStartingTime(trip.getStartingTime());
++        response.setStartingStationId(trip.getStartingStationId());
++        response.setStationsId(trip.getStationsId());
++        response.setTerminalStationId(trip.getTerminalStationId());
++        response.setEndTime(trip.getEndTime());
++        TripId id = trip.getTripId();
++        if (id != null && id.getType() != null && id.getNumber() != null) {
++            response.setTripNumber(id.toString());
++        }
++        return response;
++    }
++}

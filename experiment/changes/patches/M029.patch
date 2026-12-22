@@ -1,0 +1,79 @@
+diff --git a/experiment/train-ticket/ts-security-service/src/main/java/security/controller/SecurityController.java b/experiment/train-ticket/ts-security-service/src/main/java/security/controller/SecurityController.java
+index 5c0ba1b..3531f6a 100644
+--- a/experiment/train-ticket/ts-security-service/src/main/java/security/controller/SecurityController.java
++++ b/experiment/train-ticket/ts-security-service/src/main/java/security/controller/SecurityController.java
+@@ -43,16 +43,18 @@ public class SecurityController {
+ 
+     @CrossOrigin(origins = "*")
+     @PostMapping(path = "/securityConfigs")
+-    public ResponseEntity<Response<SecurityConfig>> create(@RequestBody SecurityConfig info, @RequestHeader HttpHeaders headers) {
++    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
++    public ResponseEntity<Response<SecurityConfig>> create(@RequestBody SecurityConfigRequest info, @RequestHeader HttpHeaders headers) {
+         SecurityController.LOGGER.info("[Security Service][Create] Name: {}", info.getName());
+-        return ok(securityService.addNewSecurityConfig(info, headers));
++        return ok(securityService.addNewSecurityConfig(info.toSecurityConfig(), headers));
+     }
+ 
+     @CrossOrigin(origins = "*")
+     @PutMapping(path = "/securityConfigs")
+-    public ResponseEntity<Response<SecurityConfig>> update(@RequestBody SecurityConfig info, @RequestHeader HttpHeaders headers) {
++    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
++    public ResponseEntity<Response<SecurityConfig>> update(@RequestBody SecurityConfigRequest info, @RequestHeader HttpHeaders headers) {
+         SecurityController.LOGGER.info("[Security Service][Update] Name: {}", info.getName());
+-        return ok(securityService.modifySecurityConfig(info, headers));
++        return ok(securityService.modifySecurityConfig(info.toSecurityConfig(), headers));
+     }
+ 
+     @CrossOrigin(origins = "*")
+diff --git a/experiment/train-ticket/ts-security-service/src/main/java/security/entity/SecurityConfigRequest.java b/experiment/train-ticket/ts-security-service/src/main/java/security/entity/SecurityConfigRequest.java
+new file mode 100644
+index 0000000..05c568e
+--- /dev/null
++++ b/experiment/train-ticket/ts-security-service/src/main/java/security/entity/SecurityConfigRequest.java
+@@ -0,0 +1,46 @@
++package security.entity;
++
++import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
++import com.fasterxml.jackson.annotation.JsonSetter;
++import lombok.Data;
++
++import java.util.UUID;
++
++/**
++ * Request-only body of POST /securityConfigs and PUT /securityConfigs. Same JSON properties, Java types and defaults
++ * as {@link SecurityConfig}, except that an explicit null description is rejected; it may still be absent.
++ */
++@Data
++@JsonIgnoreProperties(ignoreUnknown = true)
++public class SecurityConfigRequest {
++
++    private UUID id;
++
++    private String name;
++
++    private String value;
++
++    @io.swagger.v3.oas.annotations.media.Schema(description = "May be absent, but an explicit null is rejected")
++    private String description;
++
++    public SecurityConfigRequest() {
++        //Default Constructor
++    }
++
++    @JsonSetter("description")
++    public void setDescription(String description) {
++        if (description == null) {
++            throw new IllegalArgumentException("description must not be null");
++        }
++        this.description = description;
++    }
++
++    public SecurityConfig toSecurityConfig() {
++        SecurityConfig config = new SecurityConfig();
++        config.setId(id);
++        config.setName(name);
++        config.setValue(value);
++        config.setDescription(description);
++        return config;
++    }
++}

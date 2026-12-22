@@ -1,0 +1,69 @@
+diff --git a/experiment/train-ticket/ts-train-service/src/main/java/train/controller/TrainController.java b/experiment/train-ticket/ts-train-service/src/main/java/train/controller/TrainController.java
+index a20c6b5..459b136 100644
+--- a/experiment/train-ticket/ts-train-service/src/main/java/train/controller/TrainController.java
++++ b/experiment/train-ticket/ts-train-service/src/main/java/train/controller/TrainController.java
+@@ -6,6 +6,7 @@ import org.springframework.http.HttpEntity;
+ import org.springframework.http.HttpHeaders;
+ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
++import train.entity.CreateTrainTypeResponse;
+ import train.entity.TrainType;
+ import train.entity.TrainTypeRequest;
+ import train.service.TrainService;
+@@ -31,13 +32,13 @@ public class TrainController {
+     @CrossOrigin(origins = "*")
+     @PostMapping(value = "/trains")
+     @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+-    public ResponseEntity<Response<TrainType>> create(@javax.validation.Valid @RequestBody TrainTypeRequest request, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<CreateTrainTypeResponse>> create(@javax.validation.Valid @RequestBody TrainTypeRequest request, @RequestHeader HttpHeaders headers) {
+         TrainType trainType = request.toTrainType();
+         boolean isCreateSuccess = trainService.create(trainType, headers);
+         if (isCreateSuccess) {
+-            return ok(new Response<TrainType>(1, "create success", null));
++            return ok(new Response<CreateTrainTypeResponse>(1, "create success", null));
+         } else {
+-            return ok(new Response<>(0, "train type already exist", trainType));
++            return ok(new Response<>(0, "train type already exist", CreateTrainTypeResponse.from(trainType)));
+         }
+     }
+ 
+diff --git a/experiment/train-ticket/ts-train-service/src/main/java/train/entity/CreateTrainTypeResponse.java b/experiment/train-ticket/ts-train-service/src/main/java/train/entity/CreateTrainTypeResponse.java
+new file mode 100644
+index 0000000..02ad8c1
+--- /dev/null
++++ b/experiment/train-ticket/ts-train-service/src/main/java/train/entity/CreateTrainTypeResponse.java
+@@ -0,0 +1,34 @@
++package train.entity;
++
++import lombok.Data;
++
++/**
++ * Response-only body of POST /trains: {@link TrainType} plus the total capacity.
++ */
++@Data
++public class CreateTrainTypeResponse {
++
++    private String id;
++
++    private int economyClass;
++
++    private int confortClass;
++
++    private int averageSpeed;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "economyClass plus confortClass; omitted when either count is negative")
++    private Long totalCapacity;
++
++    public static CreateTrainTypeResponse from(TrainType trainType) {
++        CreateTrainTypeResponse response = new CreateTrainTypeResponse();
++        response.setId(trainType.getId());
++        response.setEconomyClass(trainType.getEconomyClass());
++        response.setConfortClass(trainType.getConfortClass());
++        response.setAverageSpeed(trainType.getAverageSpeed());
++        if (trainType.getEconomyClass() >= 0 && trainType.getConfortClass() >= 0) {
++            response.setTotalCapacity((long) trainType.getEconomyClass() + trainType.getConfortClass());
++        }
++        return response;
++    }
++}

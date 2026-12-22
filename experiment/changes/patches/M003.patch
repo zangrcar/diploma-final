@@ -1,0 +1,78 @@
+diff --git a/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/controller/BasicController.java b/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/controller/BasicController.java
+index 00ef37a..98075f9 100644
+--- a/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/controller/BasicController.java
++++ b/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/controller/BasicController.java
+@@ -6,6 +6,7 @@ import com.netflix.hystrix.contrib.javanica.annotation.HystrixProperty;
+ import edu.fudan.common.util.Response;
+ import fdse.microservice.entity.Travel;
+ import fdse.microservice.entity.TravelResult;
++import fdse.microservice.entity.TravelResultResponse;
+ import fdse.microservice.service.BasicService;
+ import org.springframework.beans.factory.annotation.Autowired;
+ import org.springframework.http.HttpEntity;
+@@ -37,9 +38,9 @@ public class BasicController {
+     @PostMapping(value = "/basic/travel")
+     @HystrixCommand(fallbackMethod = "queryForTravelFallback")
+     @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+-    public ResponseEntity<Response<TravelResult>> queryForTravel(@javax.validation.Valid @RequestBody Travel info, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<TravelResultResponse>> queryForTravel(@javax.validation.Valid @RequestBody Travel info, @RequestHeader HttpHeaders headers) {
+         // TravelResult
+-        return ok(service.queryForTravel(info, headers));
++        return ok(toTravelResultResponse(service.queryForTravel(info, headers)));
+     }
+ 
+     @GetMapping(value = "/basic/{stationName}")
+@@ -49,11 +50,16 @@ public class BasicController {
+         return ok(service.queryForStationId(stationName, headers));
+     }
+ 
+-    private ResponseEntity<Response<TravelResult>> queryForTravelFallback(@RequestBody Travel info, @RequestHeader HttpHeaders headers) {
+-        return ResponseEntity.ok(new Response<TravelResult>());
++    private ResponseEntity<Response<TravelResultResponse>> queryForTravelFallback(@RequestBody Travel info, @RequestHeader HttpHeaders headers) {
++        return ResponseEntity.ok(new Response<TravelResultResponse>());
+     }
+ 
+     private ResponseEntity<Response<String>> queryForStationIdFallback(@PathVariable String stationName, @RequestHeader HttpHeaders headers) {
+         return ResponseEntity.ok(new Response<String>());
+     }
++
++    private static Response<TravelResultResponse> toTravelResultResponse(Response<TravelResult> result) {
++        TravelResult data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : TravelResultResponse.from(data));
++    }
+ }
+diff --git a/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/TravelResultResponse.java b/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/TravelResultResponse.java
+new file mode 100644
+index 0000000..1316d9f
+--- /dev/null
++++ b/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/TravelResultResponse.java
+@@ -0,0 +1,29 @@
++package fdse.microservice.entity;
++
++import lombok.Data;
++
++import java.util.Map;
++
++/**
++ * Response-only body of POST /basic/travel. The boolean outcome of {@link TravelResult} is exposed as SUCCESS or FAILURE.
++ */
++@Data
++public class TravelResultResponse {
++
++    private String status;
++
++    private double percent;
++
++    private TrainType trainType;
++
++    private Map<String, String> prices;
++
++    public static TravelResultResponse from(TravelResult travelResult) {
++        TravelResultResponse response = new TravelResultResponse();
++        response.setStatus(travelResult.isStatus() ? "SUCCESS" : "FAILURE");
++        response.setPercent(travelResult.getPercent());
++        response.setTrainType(travelResult.getTrainType());
++        response.setPrices(travelResult.getPrices());
++        return response;
++    }
++}

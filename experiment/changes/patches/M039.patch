@@ -1,0 +1,13 @@
+diff --git a/experiment/train-ticket/ts-user-service/src/main/java/user/entity/User.java b/experiment/train-ticket/ts-user-service/src/main/java/user/entity/User.java
+index b377bc8..e4cc892 100644
+--- a/experiment/train-ticket/ts-user-service/src/main/java/user/entity/User.java
++++ b/experiment/train-ticket/ts-user-service/src/main/java/user/entity/User.java
+@@ -18,6 +18,8 @@ public class User {
+ 
+     private UUID userId;
+     private String userName;
++    @com.fasterxml.jackson.annotation.JsonIgnore
++    @io.swagger.v3.oas.annotations.media.Schema(hidden = true)
+     private String password;
+ 
+     private int gender;

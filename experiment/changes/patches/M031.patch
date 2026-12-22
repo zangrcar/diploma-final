@@ -1,0 +1,75 @@
+diff --git a/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/controller/StationController.java b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/controller/StationController.java
+index c55b0b7..c8bc7d5 100644
+--- a/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/controller/StationController.java
++++ b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/controller/StationController.java
+@@ -46,6 +46,12 @@ public class StationController {
+         return ok(stationService.update(station, headers));
+     }
+ 
++    @PutMapping(value = "/stations/{stationId}/stay-time")
++    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
++    public ResponseEntity<Response<Station>> updateStayTime(@PathVariable String stationId, @javax.validation.Valid @RequestBody StationStayTimeRequest request, @RequestHeader HttpHeaders headers) {
++        return ok(stationService.updateStayTime(stationId, request.getStayTime(), headers));
++    }
++
+     @DeleteMapping(value = "/stations")
+     public ResponseEntity<Response<Station>> delete(@RequestBody Station station, @RequestHeader HttpHeaders headers) {
+         return ok(stationService.delete(station, headers));
+diff --git a/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/entity/StationStayTimeRequest.java b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/entity/StationStayTimeRequest.java
+new file mode 100644
+index 0000000..4a31e1d
+--- /dev/null
++++ b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/entity/StationStayTimeRequest.java
+@@ -0,0 +1,17 @@
++package fdse.microservice.entity;
++
++import lombok.Data;
++
++import javax.validation.constraints.Min;
++import javax.validation.constraints.NotNull;
++
++/**
++ * Request-only body of PUT /stations/{stationId}/stay-time.
++ */
++@Data
++public class StationStayTimeRequest {
++
++    @NotNull
++    @Min(0)
++    private Integer stayTime;
++}
+diff --git a/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/service/StationService.java b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/service/StationService.java
+index f0759fb..7bee42e 100644
+--- a/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/service/StationService.java
++++ b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/service/StationService.java
+@@ -14,6 +14,8 @@ public interface StationService {
+ 
+     Response<Station> update(Station info, HttpHeaders headers);
+ 
++    Response<Station> updateStayTime(String stationId, int stayTime, HttpHeaders headers);
++
+     Response<Station> delete(Station info, HttpHeaders headers);
+ 
+     Response<List<Station>> query(HttpHeaders headers);
+diff --git a/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/service/StationServiceImpl.java b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/service/StationServiceImpl.java
+index 201b860..deb49ad 100644
+--- a/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/service/StationServiceImpl.java
++++ b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/service/StationServiceImpl.java
+@@ -52,6 +52,17 @@ public class StationServiceImpl implements StationService {
+         }
+     }
+ 
++    @Override
++    public Response<Station> updateStayTime(String stationId, int stayTime, HttpHeaders headers) {
++        Station station = repository.findById(stationId);
++        if (station == null) {
++            return new Response<>(0, "Station not exist", null);
++        }
++        station.setStayTime(stayTime);
++        repository.save(station);
++        return new Response<>(1, "Update success", station);
++    }
++
+     @Override
+     public Response<Station> delete(Station info, HttpHeaders headers) {
+ 

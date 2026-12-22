@@ -1,0 +1,82 @@
+diff --git a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/controller/InsidePaymentController.java b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/controller/InsidePaymentController.java
+index 0eab88e..cb6ff56 100644
+--- a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/controller/InsidePaymentController.java
++++ b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/controller/InsidePaymentController.java
+@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
+ 
+ import java.util.List;
++import java.util.stream.Collectors;
+ 
+ import static org.springframework.http.ResponseEntity.ok;
+ 
+@@ -58,8 +59,8 @@ public class InsidePaymentController {
+     }
+ 
+     @GetMapping(value = "/inside_payment/payment")
+-    public ResponseEntity<Response<List<Payment>>> queryPayment(@RequestHeader HttpHeaders headers) {
+-        return ok(service.queryPayment(headers));
++    public ResponseEntity<Response<List<PaymentResponse>>> queryPayment(@RequestHeader HttpHeaders headers) {
++        return ok(toPaymentResponseList(service.queryPayment(headers)));
+     }
+ 
+     @GetMapping(value = "/inside_payment/account")
+@@ -91,4 +92,10 @@ public class InsidePaymentController {
+     private ResponseEntity<Response<Void>> payDifferenceFallback(@RequestBody PaymentDifferenceInfo info, @RequestHeader HttpHeaders headers) {
+         return ResponseEntity.ok(new Response<Void>());
+     }
++
++    private static Response<List<PaymentResponse>> toPaymentResponseList(Response<List<Payment>> result) {
++        List<PaymentResponse> data = result.getData() == null ? null
++                : result.getData().stream().map(PaymentResponse::from).collect(Collectors.toList());
++        return new Response<>(result.getStatus(), result.getMsg(), data);
++    }
+ }
+diff --git a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentResponse.java b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentResponse.java
+new file mode 100644
+index 0000000..6f8dfe3
+--- /dev/null
++++ b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentResponse.java
+@@ -0,0 +1,42 @@
++package inside_payment.entity;
++
++import lombok.Data;
++
++import javax.validation.constraints.NotNull;
++
++/**
++ * Response-only view of {@link Payment} with the readable payment type.
++ */
++@Data
++public class PaymentResponse {
++
++    @NotNull
++    private String id;
++
++    @NotNull
++    private String orderId;
++
++    @NotNull
++    private String userId;
++
++    @NotNull
++    private String price;
++
++    @NotNull
++    private PaymentType type;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Readable name of type, e.g. Payment for P")
++    private String typeName;
++
++    public static PaymentResponse from(Payment payment) {
++        PaymentResponse response = new PaymentResponse();
++        response.setId(payment.getId());
++        response.setOrderId(payment.getOrderId());
++        response.setUserId(payment.getUserId());
++        response.setPrice(payment.getPrice());
++        response.setType(payment.getType());
++        response.setTypeName(payment.getType() == null ? null : payment.getType().getName());
++        return response;
++    }
++}

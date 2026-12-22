@@ -1,0 +1,81 @@
+diff --git a/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/controller/StationController.java b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/controller/StationController.java
+index c55b0b7..f4a2eb9 100644
+--- a/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/controller/StationController.java
++++ b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/controller/StationController.java
+@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
+ 
+ import java.util.List;
++import java.util.stream.Collectors;
+ 
+ import static org.springframework.http.ResponseEntity.ok;
+ 
+@@ -31,8 +32,8 @@ public class StationController {
+     }
+ 
+     @GetMapping(value = "/stations")
+-    public ResponseEntity<Response<List<Station>>> query(@RequestHeader HttpHeaders headers) {
+-        return ok(stationService.query(headers));
++    public ResponseEntity<Response<List<StationListItem>>> query(@RequestHeader HttpHeaders headers) {
++        return ok(toStationListItems(stationService.query(headers)));
+     }
+ 
+     @PostMapping(value = "/stations")
+@@ -85,4 +86,9 @@ public class StationController {
+         return ok(stationService.queryByIdBatch(stationIdList, headers));
+     }
+ 
++    private static Response<List<StationListItem>> toStationListItems(Response<List<Station>> result) {
++        List<StationListItem> data = result.getData() == null ? null
++                : result.getData().stream().map(StationListItem::from).collect(Collectors.toList());
++        return new Response<>(result.getStatus(), result.getMsg(), data);
++    }
+ }
+diff --git a/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/entity/StationListItem.java b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/entity/StationListItem.java
+new file mode 100644
+index 0000000..f8bd349
+--- /dev/null
++++ b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/entity/StationListItem.java
+@@ -0,0 +1,42 @@
++package fdse.microservice.entity;
++
++import lombok.Data;
++
++import java.util.Locale;
++import java.util.UUID;
++
++/**
++ * Response-only element of GET /stations: {@link Station} plus a normalized name for client-side search.
++ */
++@Data
++public class StationListItem {
++
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Generated random UUID string when absent")
++    private String id;
++
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Defaults to the empty string when absent")
++    private String name;
++
++    private int stayTime;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Trimmed lower-case name with collapsed whitespace; omitted when the name is blank")
++    private String nameSearchKey;
++
++    public static StationListItem from(Station station) {
++        StationListItem response = new StationListItem();
++        response.setId(station.getId());
++        response.setName(station.getName());
++        response.setStayTime(station.getStayTime());
++        response.setNameSearchKey(searchKey(station.getName()));
++        return response;
++    }
++
++    private static String searchKey(String name) {
++        if (name == null) {
++            return null;
++        }
++        String key = name.trim().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
++        return key.isEmpty() ? null : key;
++    }
++}

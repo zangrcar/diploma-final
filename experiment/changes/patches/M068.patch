@@ -1,0 +1,29 @@
+diff --git a/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/TravelResult.java b/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/TravelResult.java
+index e2163d1..03c8035 100644
+--- a/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/TravelResult.java
++++ b/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/TravelResult.java
+@@ -14,6 +14,10 @@ public class TravelResult {
+ 
+     private Map<String,String> prices;
+ 
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Distance between the two stations from the cumulative route distances; omitted when unknown")
++    private Integer routeDistance;
++
+     public TravelResult(){
+         //Default Constructor
+     }
+diff --git a/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java b/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java
+index 4aeeaca..8aa1e6f 100644
+--- a/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java
++++ b/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java
+@@ -83,6 +83,9 @@ public class BasicServiceImpl implements BasicService {
+             int distance = 0;
+             if (route != null){
+                 distance = route.getDistances().get(indexEnd) - route.getDistances().get(indexStart);
++                if (distance >= 0) {
++                    result.setRouteDistance(distance);
++                }
+             }
+ 
+             /**

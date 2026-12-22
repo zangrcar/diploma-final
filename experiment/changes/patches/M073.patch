@@ -1,0 +1,122 @@
+diff --git a/experiment/train-ticket/ts-order-other-service/src/main/java/other/controller/OrderOtherController.java b/experiment/train-ticket/ts-order-other-service/src/main/java/other/controller/OrderOtherController.java
+index 889b233..eced2a5 100644
+--- a/experiment/train-ticket/ts-order-other-service/src/main/java/other/controller/OrderOtherController.java
++++ b/experiment/train-ticket/ts-order-other-service/src/main/java/other/controller/OrderOtherController.java
+@@ -135,8 +135,8 @@ public class OrderOtherController {
+ 
+     @CrossOrigin(origins = "*")
+     @PutMapping(path = "/orderOther/admin")
+-    public ResponseEntity<Response<Order>> updateOrder(@RequestBody Order order, @RequestHeader HttpHeaders headers) {
+-        return ok(orderService.updateOrder(order, headers));
++    public ResponseEntity<Response<UpdatedOrderResponse>> updateOrder(@RequestBody Order order, @RequestHeader HttpHeaders headers) {
++        return ok(toUpdatedOrderResponse(orderService.updateOrder(order, headers)));
+     }
+ 
+     @CrossOrigin(origins = "*")
+@@ -159,4 +159,9 @@ public class OrderOtherController {
+     private ResponseEntity<Response<java.util.List<Order>>> queryOrdersForRefreshFallback(@RequestBody QueryInfo qi, @RequestHeader HttpHeaders headers) {
+         return ResponseEntity.ok(new Response<java.util.List<Order>>());
+     }
++
++    private static Response<UpdatedOrderResponse> toUpdatedOrderResponse(Response<Order> result) {
++        Order data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : UpdatedOrderResponse.from(data));
++    }
+ }
+diff --git a/experiment/train-ticket/ts-order-other-service/src/main/java/other/entity/UpdatedOrderResponse.java b/experiment/train-ticket/ts-order-other-service/src/main/java/other/entity/UpdatedOrderResponse.java
+new file mode 100644
+index 0000000..ecf7f7e
+--- /dev/null
++++ b/experiment/train-ticket/ts-order-other-service/src/main/java/other/entity/UpdatedOrderResponse.java
+@@ -0,0 +1,91 @@
++package other.entity;
++
++import lombok.Data;
++
++import java.util.Date;
++import java.util.UUID;
++
++/**
++ * Response-only body of PUT /orderOther/admin: the updated {@link Order} plus the readable seat class.
++ */
++@Data
++public class UpdatedOrderResponse {
++
++    private UUID id;
++
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Defaults to the current time when absent. Serialized as epoch milliseconds; ISO-8601 strings are also accepted on input.")
++    private Date boughtDate;
++
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Defaults to 123456789 ms when absent. Serialized as epoch milliseconds; ISO-8601 strings are also accepted on input.")
++    private Date travelDate;
++
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Serialized as epoch milliseconds; on input ISO-8601 date/time strings (e.g. 2030-01-15 or 2030-01-15T08:00:00.000+0000) are also accepted.")
++    private Date travelTime;
++
++    private UUID accountId;
++
++    private String contactsName;
++
++    private int documentType;
++
++    private String contactsDocumentNumber;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "G1235")
++    private String trainNumber;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "5")
++    private int coachNumber;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "2")
++    private int seatClass;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "1")
++    private String seatNumber;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "shanghai")
++    private String from;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "taiyuan")
++    private String to;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "1")
++    private int status;
++
++    @io.swagger.v3.oas.annotations.media.Schema(defaultValue = "0.0")
++    private String price;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Readable name of seatClass, e.g. FirstClassSeat; omitted for unknown codes")
++    private String seatClassName;
++
++    public static UpdatedOrderResponse from(Order order) {
++        UpdatedOrderResponse response = new UpdatedOrderResponse();
++        response.setId(order.getId());
++        response.setBoughtDate(order.getBoughtDate());
++        response.setTravelDate(order.getTravelDate());
++        response.setTravelTime(order.getTravelTime());
++        response.setAccountId(order.getAccountId());
++        response.setContactsName(order.getContactsName());
++        response.setDocumentType(order.getDocumentType());
++        response.setContactsDocumentNumber(order.getContactsDocumentNumber());
++        response.setTrainNumber(order.getTrainNumber());
++        response.setCoachNumber(order.getCoachNumber());
++        response.setSeatClass(order.getSeatClass());
++        response.setSeatNumber(order.getSeatNumber());
++        response.setFrom(order.getFrom());
++        response.setTo(order.getTo());
++        response.setStatus(order.getStatus());
++        response.setPrice(order.getPrice());
++        response.setSeatClassName(seatClassName(order.getSeatClass()));
++        return response;
++    }
++
++    private static String seatClassName(int code) {
++        for (SeatClass seatClass : SeatClass.values()) {
++            if (seatClass.getCode() == code) {
++                return seatClass.getName();
++            }
++        }
++        return null;
++    }
++}

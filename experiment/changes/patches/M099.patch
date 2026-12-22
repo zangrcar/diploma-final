@@ -1,0 +1,26 @@
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripResponse.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripResponse.java
+index 1551e35..207e57e 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripResponse.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripResponse.java
+@@ -30,6 +30,9 @@ public class TripResponse {
+ 
+     private String priceForConfortClass;
+ 
++    @io.swagger.v3.oas.annotations.media.Schema(requiredMode = io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED, description = "true when at least one seat is left in either class")
++    private boolean hasAvailableSeats;
++
+     public TripResponse(){
+         //Default Constructor
+     }
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
+index 61c5610..3dde673 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
+@@ -240,6 +240,7 @@ public class TravelServiceImpl implements TravelService {
+                 startingPlaceName, endPlaceName, SeatClass.SECONDCLASS.getCode(), headers);
+         response.setConfortClass(first);
+         response.setEconomyClass(second);
++        response.setHasAvailableSeats(second > 0 || first > 0);
+ 
+         response.setStartingStation(startingPlaceName);
+         response.setTerminalStation(endPlaceName);

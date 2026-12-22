@@ -1,0 +1,12 @@
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/controller/OrderController.java b/experiment/train-ticket/ts-order-service/src/main/java/order/controller/OrderController.java
+index 30c93a1..68431c4 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/controller/OrderController.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/controller/OrderController.java
+@@ -87,7 +87,6 @@ public class OrderController {
+     }
+ 
+     @CrossOrigin(origins = "*")
+-    @GetMapping(path = "/order/price/{orderId}")
+     public ResponseEntity<Response<String>> getOrderPrice(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
+         OrderController.LOGGER.info("[Order Other Service][Get Order Price] Order Id: {}", orderId);
+         // String

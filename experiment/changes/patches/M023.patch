@@ -1,0 +1,70 @@
+diff --git a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/JsonNumberDeserializer.java b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/JsonNumberDeserializer.java
+new file mode 100644
+index 0000000..dd3686e
+--- /dev/null
++++ b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/JsonNumberDeserializer.java
+@@ -0,0 +1,23 @@
++package inside_payment.entity;
++
++import com.fasterxml.jackson.core.JsonParser;
++import com.fasterxml.jackson.databind.DeserializationContext;
++import com.fasterxml.jackson.databind.JsonDeserializer;
++import com.fasterxml.jackson.databind.JsonMappingException;
++
++import java.io.IOException;
++import java.math.BigDecimal;
++
++/**
++ * Accepts only JSON number tokens; numeric strings, which Jackson coerces by default, are rejected.
++ */
++public class JsonNumberDeserializer extends JsonDeserializer<BigDecimal> {
++
++    @Override
++    public BigDecimal deserialize(JsonParser parser, DeserializationContext context) throws IOException {
++        if (!parser.getCurrentToken().isNumeric()) {
++            throw JsonMappingException.from(parser, "Expected a JSON number");
++        }
++        return parser.getDecimalValue();
++    }
++}
+diff --git a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentDifferenceInfo.java b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentDifferenceInfo.java
+index 1018467..74c1815 100644
+--- a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentDifferenceInfo.java
++++ b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/PaymentDifferenceInfo.java
+@@ -1,10 +1,13 @@
+ package inside_payment.entity;
+ 
++import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+ import lombok.Data;
+ 
++import java.math.BigDecimal;
++
+ /**
+- * Request-only body of POST /inside_payment/difference. Same JSON properties and Java types as {@link PaymentInfo};
+- * mapped to PaymentInfo so the service-layer interface stays unchanged.
++ * Request-only body of POST /inside_payment/difference. Same JSON properties as {@link PaymentInfo}, but with a
++ * numeric price; mapped to PaymentInfo so the service-layer interface stays unchanged.
+  */
+ @Data
+ @io.swagger.v3.oas.annotations.media.Schema(description = "Price-difference payment request")
+@@ -17,8 +20,9 @@ public class PaymentDifferenceInfo {
+     private String tripId;
+ 
+     @javax.validation.constraints.NotNull
+-    @io.swagger.v3.oas.annotations.media.Schema(description = "Amount parsed with java.math.BigDecimal(String), e.g. 12.5, -3 or 1E+2")
+-    private String price;
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Amount as a JSON number, e.g. 12.5, -3 or 1E+2; strings are rejected")
++    @JsonDeserialize(using = JsonNumberDeserializer.class)
++    private BigDecimal price;
+ 
+     public PaymentDifferenceInfo() {
+         //Default Constructor
+@@ -29,7 +33,7 @@ public class PaymentDifferenceInfo {
+         p.setUserId(userId);
+         p.setOrderId(orderId);
+         p.setTripId(tripId);
+-        p.setPrice(price);
++        p.setPrice(price.toPlainString());
+         return p;
+     }
+ }

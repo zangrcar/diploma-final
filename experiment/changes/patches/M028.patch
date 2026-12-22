@@ -1,0 +1,12 @@
+diff --git a/experiment/train-ticket/ts-price-service/src/main/java/price/entity/PriceConfigRequest.java b/experiment/train-ticket/ts-price-service/src/main/java/price/entity/PriceConfigRequest.java
+index b64b403..8755b25 100644
+--- a/experiment/train-ticket/ts-price-service/src/main/java/price/entity/PriceConfigRequest.java
++++ b/experiment/train-ticket/ts-price-service/src/main/java/price/entity/PriceConfigRequest.java
+@@ -16,6 +16,7 @@ public class PriceConfigRequest {
+ 
+     private String trainType;
+ 
++    @javax.validation.constraints.NotNull
+     private String routeId;
+ 
+     @javax.validation.constraints.DecimalMin("0.0")

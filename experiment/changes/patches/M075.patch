@@ -1,0 +1,83 @@
+diff --git a/experiment/train-ticket/ts-price-service/src/main/java/price/controller/PriceController.java b/experiment/train-ticket/ts-price-service/src/main/java/price/controller/PriceController.java
+index 32a0440..dd00d58 100644
+--- a/experiment/train-ticket/ts-price-service/src/main/java/price/controller/PriceController.java
++++ b/experiment/train-ticket/ts-price-service/src/main/java/price/controller/PriceController.java
+@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
+ import price.entity.PriceConfig;
+ import price.entity.PriceConfigRequest;
++import price.entity.PriceConfigUpdateResponse;
+ import price.service.PriceService;
+ import java.util.List;
+ 
+@@ -55,7 +56,12 @@ public class PriceController {
+ 
+     @PutMapping(value = "/prices")
+     @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+-    public ResponseEntity<Response<PriceConfig>> update(@javax.validation.Valid @RequestBody PriceConfigRequest request, @RequestHeader HttpHeaders headers) {
+-        return ok(service.updatePriceConfig(request.toPriceConfig(), headers));
++    public ResponseEntity<Response<PriceConfigUpdateResponse>> update(@javax.validation.Valid @RequestBody PriceConfigRequest request, @RequestHeader HttpHeaders headers) {
++        return ok(toPriceConfigUpdateResponse(service.updatePriceConfig(request.toPriceConfig(), headers)));
++    }
++
++    private static Response<PriceConfigUpdateResponse> toPriceConfigUpdateResponse(Response<PriceConfig> result) {
++        PriceConfig data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : PriceConfigUpdateResponse.from(data));
+     }
+ }
+diff --git a/experiment/train-ticket/ts-price-service/src/main/java/price/entity/PriceConfigUpdateResponse.java b/experiment/train-ticket/ts-price-service/src/main/java/price/entity/PriceConfigUpdateResponse.java
+new file mode 100644
+index 0000000..a6a1e25
+--- /dev/null
++++ b/experiment/train-ticket/ts-price-service/src/main/java/price/entity/PriceConfigUpdateResponse.java
+@@ -0,0 +1,50 @@
++package price.entity;
++
++import lombok.Data;
++
++import java.math.BigDecimal;
++import java.util.UUID;
++
++/**
++ * Response-only body of PUT /prices: {@link PriceConfig} plus the first class surcharge rate.
++ */
++@Data
++@io.swagger.v3.oas.annotations.media.Schema(description = "Price configuration for a route and train type")
++public class PriceConfigUpdateResponse {
++
++    @io.swagger.v3.oas.annotations.media.Schema(requiredMode = io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED, description = "Lookup key; DELETE /prices uses only this property")
++    private UUID id;
++
++    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when absent from the request; DELETE /prices echoes the request body, which only requires id")
++    private String trainType;
++
++    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when absent from the request; DELETE /prices echoes the request body, which only requires id")
++    private String routeId;
++
++    private double basicPriceRate;
++
++    private double firstClassPriceRate;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "firstClassPriceRate minus basicPriceRate; omitted when either rate is not finite")
++    private BigDecimal firstClassRateDelta;
++
++    public static PriceConfigUpdateResponse from(PriceConfig priceConfig) {
++        PriceConfigUpdateResponse response = new PriceConfigUpdateResponse();
++        response.setId(priceConfig.getId());
++        response.setTrainType(priceConfig.getTrainType());
++        response.setRouteId(priceConfig.getRouteId());
++        response.setBasicPriceRate(priceConfig.getBasicPriceRate());
++        response.setFirstClassPriceRate(priceConfig.getFirstClassPriceRate());
++        response.setFirstClassRateDelta(difference(priceConfig.getFirstClassPriceRate(), priceConfig.getBasicPriceRate()));
++        return response;
++    }
++
++    private static BigDecimal difference(double firstClassRate, double basicRate) {
++        if (Double.isNaN(firstClassRate) || Double.isInfinite(firstClassRate)
++                || Double.isNaN(basicRate) || Double.isInfinite(basicRate)) {
++            return null;
++        }
++        return BigDecimal.valueOf(firstClassRate).subtract(BigDecimal.valueOf(basicRate));
++    }
++}

@@ -1,0 +1,13 @@
+diff --git a/experiment/train-ticket/ts-route-service/src/main/java/route/entity/Route.java b/experiment/train-ticket/ts-route-service/src/main/java/route/entity/Route.java
+index c2b9c0a..0a148ed 100644
+--- a/experiment/train-ticket/ts-route-service/src/main/java/route/entity/Route.java
++++ b/experiment/train-ticket/ts-route-service/src/main/java/route/entity/Route.java
+@@ -25,6 +25,8 @@ public class Route {
+ 
+     private String startStationId;
+ 
++    @com.fasterxml.jackson.annotation.JsonIgnore
++    @io.swagger.v3.oas.annotations.media.Schema(hidden = true)
+     private String terminalStationId;
+ 
+     public Route() {

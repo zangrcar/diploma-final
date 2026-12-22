@@ -1,0 +1,115 @@
+diff --git a/experiment/train-ticket/ts-notification-service/src/main/java/notification/entity/NotifyInfo.java b/experiment/train-ticket/ts-notification-service/src/main/java/notification/entity/NotifyInfo.java
+index 3502ea9..092ce8b 100644
+--- a/experiment/train-ticket/ts-notification-service/src/main/java/notification/entity/NotifyInfo.java
++++ b/experiment/train-ticket/ts-notification-service/src/main/java/notification/entity/NotifyInfo.java
+@@ -22,5 +22,7 @@ public class NotifyInfo {
+     private String seatClass;
+     private String seatNumber;
+     private String price;
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Optional additional note shown in the e-mail")
++    private String note;
+ 
+ }
+diff --git a/experiment/train-ticket/ts-notification-service/src/main/java/notification/service/NotificationServiceImpl.java b/experiment/train-ticket/ts-notification-service/src/main/java/notification/service/NotificationServiceImpl.java
+index 6243482..60284f9 100644
+--- a/experiment/train-ticket/ts-notification-service/src/main/java/notification/service/NotificationServiceImpl.java
++++ b/experiment/train-ticket/ts-notification-service/src/main/java/notification/service/NotificationServiceImpl.java
+@@ -49,6 +49,7 @@ public class NotificationServiceImpl implements NotificationService{
+         model.put(seatClass,info.getSeatClass());
+         model.put(seatNumber,info.getSeatNumber());
+         model.put("price",info.getPrice());
++        addNote(model, info);
+         mail.setModel(model);
+ 
+         try {
+@@ -76,6 +77,7 @@ public class NotificationServiceImpl implements NotificationService{
+         model.put(seatClass,info.getSeatClass());
+         model.put(seatNumber,info.getSeatNumber());
+         model.put("orderNumber", info.getOrderNumber());
++        addNote(model, info);
+         mail.setModel(model);
+ 
+         try {
+@@ -103,6 +105,7 @@ public class NotificationServiceImpl implements NotificationService{
+         model.put(seatClass,info.getSeatClass());
+         model.put(seatNumber,info.getSeatNumber());
+         model.put("orderNumber", info.getOrderNumber());
++        addNote(model, info);
+         mail.setModel(model);
+ 
+         try {
+@@ -124,6 +127,7 @@ public class NotificationServiceImpl implements NotificationService{
+         Map<String, Object> model = new HashMap<>();
+         model.put(username, info.getUsername());
+         model.put("price",info.getPrice());
++        addNote(model, info);
+         mail.setModel(model);
+ 
+         try {
+@@ -134,4 +138,10 @@ public class NotificationServiceImpl implements NotificationService{
+             return false;
+         }
+     }
++
++    private static void addNote(Map<String, Object> model, NotifyInfo info) {
++        if (info.getNote() != null && !info.getNote().isEmpty()) {
++            model.put("note", info.getNote());
++        }
++    }
+ }
+diff --git a/experiment/train-ticket/ts-notification-service/src/main/resources/templates/order_cancel_success.ftl b/experiment/train-ticket/ts-notification-service/src/main/resources/templates/order_cancel_success.ftl
+index 8409d95..30b46c2 100644
+--- a/experiment/train-ticket/ts-notification-service/src/main/resources/templates/order_cancel_success.ftl
++++ b/experiment/train-ticket/ts-notification-service/src/main/resources/templates/order_cancel_success.ftl
+@@ -3,5 +3,8 @@
+ <body>
+ <p>Dear ${username} ,</p>
+ <p>     You have canceled the ticket. And the money ${price} has been returned to your account.</p>
++<#if note??>
++<p>${note?html}</p>
++</#if>
+ </body>
+ </html>
+\ No newline at end of file
+diff --git a/experiment/train-ticket/ts-notification-service/src/main/resources/templates/order_changed_success.ftl b/experiment/train-ticket/ts-notification-service/src/main/resources/templates/order_changed_success.ftl
+index 5da74f5..b0f60ae 100644
+--- a/experiment/train-ticket/ts-notification-service/src/main/resources/templates/order_changed_success.ftl
++++ b/experiment/train-ticket/ts-notification-service/src/main/resources/templates/order_changed_success.ftl
+@@ -4,5 +4,8 @@
+ <p>Dear ${username} ,</p>
+ <p>     You have changed the ticket. The new ticket is from ${startingPlace} to ${endPlace} at ${startingTime} on </p>
+ <p>${date}.The seat is ${seatClass} and the seat number is ${seatNumber}.The new order number is ${orderNumber}</p>
++<#if note??>
++<p>${note?html}</p>
++</#if>
+ </body>
+ </html>
+\ No newline at end of file
+diff --git a/experiment/train-ticket/ts-notification-service/src/main/resources/templates/order_create_success.ftl b/experiment/train-ticket/ts-notification-service/src/main/resources/templates/order_create_success.ftl
+index 0f109ed..a26e623 100644
+--- a/experiment/train-ticket/ts-notification-service/src/main/resources/templates/order_create_success.ftl
++++ b/experiment/train-ticket/ts-notification-service/src/main/resources/templates/order_create_success.ftl
+@@ -4,5 +4,8 @@
+ <p>Dear ${username} ,</p>
+ <p>     You have payed the ticket from ${startingPlace} to ${endPlace} at ${startingTime} on ${date},the seat is ${seatClass} </p>
+ <p> and the seat number is ${seatNumber}.The order number is ${orderNumber}</p>
++<#if note??>
++<p>${note?html}</p>
++</#if>
+ </body>
+ </html>
+\ No newline at end of file
+diff --git a/experiment/train-ticket/ts-notification-service/src/main/resources/templates/preserve_success.ftl b/experiment/train-ticket/ts-notification-service/src/main/resources/templates/preserve_success.ftl
+index efa07d6..a75bbea 100644
+--- a/experiment/train-ticket/ts-notification-service/src/main/resources/templates/preserve_success.ftl
++++ b/experiment/train-ticket/ts-notification-service/src/main/resources/templates/preserve_success.ftl
+@@ -4,5 +4,8 @@
+ <p>Dear ${username} ,</p>
+ <p>     You have reserved the ticket from ${startingPlace} to ${endPlace} at ${startingTime} on ${date},the seat is ${seatClass} </p>
+ <p>and the seat number is ${seatNumber}.The price is ${price} and you shall pay in 30 minutes.</p>
++<#if note??>
++<p>${note?html}</p>
++</#if>
+ </body>
+ </html>
+\ No newline at end of file

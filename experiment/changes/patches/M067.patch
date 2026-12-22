@@ -1,0 +1,34 @@
+diff --git a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/PlainAssurance.java b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/PlainAssurance.java
+index ac3377b..f9b8180 100644
+--- a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/PlainAssurance.java
++++ b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/PlainAssurance.java
+@@ -24,8 +24,16 @@ public class PlainAssurance implements Serializable {
+ 
+     private double typePrice;
+ 
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Canonical assurance type code, e.g. TRAFFIC_ACCIDENT; omitted when the type is unknown")
++    private String coverageCode;
++
+     public PlainAssurance(){
+         //Default Constructor
+     }
+ 
++    public PlainAssurance(UUID id, UUID orderId, int typeIndex, String typeName, double typePrice) {
++        this(id, orderId, typeIndex, typeName, typePrice, null);
++    }
++
+ }
+diff --git a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/service/AssuranceServiceImpl.java b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/service/AssuranceServiceImpl.java
+index eecc74e..26e2467 100644
+--- a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/service/AssuranceServiceImpl.java
++++ b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/service/AssuranceServiceImpl.java
+@@ -121,6 +121,8 @@ public class AssuranceServiceImpl implements AssuranceService {
+                 pa.setTypeIndex(a.getType().getIndex());
+                 pa.setTypeName(a.getType().getName());
+                 pa.setTypePrice(a.getType().getPrice());
++                AssuranceType type = AssuranceType.getTypeByIndex(pa.getTypeIndex());
++                pa.setCoverageCode(type == null ? null : type.name());
+                 result.add(pa);
+             }
+             return new Response<>(1, "Success", result);

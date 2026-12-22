@@ -1,0 +1,30 @@
+diff --git a/experiment/train-ticket/ts-train-service/src/main/java/train/controller/TrainController.java b/experiment/train-ticket/ts-train-service/src/main/java/train/controller/TrainController.java
+index a20c6b5..4088236 100644
+--- a/experiment/train-ticket/ts-train-service/src/main/java/train/controller/TrainController.java
++++ b/experiment/train-ticket/ts-train-service/src/main/java/train/controller/TrainController.java
+@@ -10,6 +10,7 @@ import train.entity.TrainType;
+ import train.entity.TrainTypeRequest;
+ import train.service.TrainService;
+ 
++import java.util.ArrayList;
+ import java.util.List;
+ 
+ import static org.springframework.http.ResponseEntity.ok;
+@@ -84,4 +85,17 @@ public class TrainController {
+             return ok(new Response<>(0, "no content", trainTypes));
+         }
+     }
++
++    @CrossOrigin(origins = "*")
++    @PostMapping(value = "/trains/search/by-ids")
++    public ResponseEntity<Response<List<TrainType>>> retrieveByIds(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Train type ids; unknown ids are omitted from the result, an empty list is valid") @RequestBody List<String> ids, @RequestHeader HttpHeaders headers) {
++        List<TrainType> trainTypes = new ArrayList<>();
++        for (String id : ids) {
++            TrainType trainType = trainService.retrieve(id, headers);
++            if (trainType != null) {
++                trainTypes.add(trainType);
++            }
++        }
++        return ok(new Response<>(1, "success", trainTypes));
++    }
+ }

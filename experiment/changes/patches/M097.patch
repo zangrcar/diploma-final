@@ -1,0 +1,28 @@
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/SoldTicket.java b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/SoldTicket.java
+index 20e845c..a22db5c 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/SoldTicket.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/SoldTicket.java
+@@ -32,6 +32,9 @@ public class SoldTicket {
+ 
+     private int highSoftBed;
+ 
++    @io.swagger.v3.oas.annotations.media.Schema(requiredMode = io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED, description = "Sum of all seat class counters, including noSeat")
++    private long totalCountedTickets;
++
+     public SoldTicket(){
+         noSeat = 0;
+         businessSeat = 0;
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java b/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
+index aa67131..3c1a322 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
+@@ -270,6 +270,9 @@ public class OrderServiceImpl implements OrderService {
+                 OrderServiceImpl.LOGGER.info("[Order Service][Calculate Sold Tickets] Seat class not exists. Order ID: {}", order.getId());
+             }
+         }
++        cstr.setTotalCountedTickets((long) cstr.getNoSeat() + cstr.getBusinessSeat() + cstr.getFirstClassSeat()
++                + cstr.getSecondClassSeat() + cstr.getHardSeat() + cstr.getSoftSeat() + cstr.getHardBed()
++                + cstr.getSoftBed() + cstr.getHighSoftBed());
+         return new Response<>(1, success, cstr);
+     }
+ 

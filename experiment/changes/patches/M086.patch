@@ -1,0 +1,31 @@
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripId.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripId.java
+index deae826..3d48e4b 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripId.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripId.java
+@@ -30,6 +30,9 @@ public class TripId implements Serializable {
+             case 'D':
+                 this.type = Type.D;
+                 break;
++            case 'C':
++                this.type = Type.C;
++                break;
+             default:
+                 break;
+         }
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/Type.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/Type.java
+index fd762b5..a2f0018 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/Type.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/Type.java
+@@ -14,7 +14,11 @@ public enum Type implements Serializable{
+     /**
+      * D
+      */
+-    D("D", 2);
++    D("D", 2),
++    /**
++     * C
++     */
++    C("C", 6);
+ 
+     private String name;
+     private int index;

@@ -1,0 +1,100 @@
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripAllDetail.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripAllDetail.java
+index ee5ffcd..508dd9e 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripAllDetail.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripAllDetail.java
+@@ -8,7 +8,7 @@ import lombok.Data;
+ @Data
+ public class TripAllDetail {
+     @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the trip does not exist or the travel date is before today")
+-    private TripResponse tripResponse;
++    private TripDetailResponse tripResponse;
+ 
+     @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the trip does not exist or has no seat information")
+     private Trip trip;
+@@ -16,7 +16,7 @@ public class TripAllDetail {
+     public TripAllDetail() {
+     }
+ 
+-    public TripAllDetail(TripResponse tripResponse, Trip trip) {
++    public TripAllDetail(TripDetailResponse tripResponse, Trip trip) {
+         this.tripResponse = tripResponse;
+         this.trip = trip;
+     }
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripDetailResponse.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripDetailResponse.java
+new file mode 100644
+index 0000000..10b34ae
+--- /dev/null
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripDetailResponse.java
+@@ -0,0 +1,59 @@
++package travel.entity;
++
++import lombok.Data;
++
++import java.util.Date;
++
++/**
++ * Response-only tripResponse of POST /trip_detail: {@link TripResponse} plus the travel time.
++ */
++@Data
++public class TripDetailResponse {
++
++    private TripId tripId;
++
++    private String trainTypeId;
++
++    private String startingStation;
++
++    private String terminalStation;
++
++    private Date startingTime;
++
++    private Date endTime;
++
++    private int economyClass;
++
++    private int confortClass;
++
++    private String priceForEconomyClass;
++
++    private String priceForConfortClass;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Minutes between startingTime and endTime; omitted when a time is missing or the interval is negative")
++    private Long durationMinutes;
++
++    public static TripDetailResponse from(TripResponse tripResponse) {
++        TripDetailResponse response = new TripDetailResponse();
++        response.setTripId(tripResponse.getTripId());
++        response.setTrainTypeId(tripResponse.getTrainTypeId());
++        response.setStartingStation(tripResponse.getStartingStation());
++        response.setTerminalStation(tripResponse.getTerminalStation());
++        response.setStartingTime(tripResponse.getStartingTime());
++        response.setEndTime(tripResponse.getEndTime());
++        response.setEconomyClass(tripResponse.getEconomyClass());
++        response.setConfortClass(tripResponse.getConfortClass());
++        response.setPriceForEconomyClass(tripResponse.getPriceForEconomyClass());
++        response.setPriceForConfortClass(tripResponse.getPriceForConfortClass());
++        response.setDurationMinutes(durationMinutes(tripResponse.getStartingTime(), tripResponse.getEndTime()));
++        return response;
++    }
++
++    private static Long durationMinutes(Date start, Date end) {
++        if (start == null || end == null || end.before(start)) {
++            return null;
++        }
++        return (end.getTime() - start.getTime()) / 60000;
++    }
++}
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
+index 61c5610..bc60b92 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
+@@ -186,7 +186,7 @@ public class TravelServiceImpl implements TravelService {
+                 gtdr.setTripResponse(null);
+                 gtdr.setTrip(null);
+             } else {
+-                gtdr.setTripResponse(tripResponse);
++                gtdr.setTripResponse(TripDetailResponse.from(tripResponse));
+                 gtdr.setTrip(repository.findByTripId(new TripId(gtdi.getTripId())));
+             }
+         }

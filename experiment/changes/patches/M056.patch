@@ -1,0 +1,30 @@
+diff --git a/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/TripId.java b/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/TripId.java
+index 109f263..86574e8 100644
+--- a/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/TripId.java
++++ b/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/TripId.java
+@@ -27,6 +27,8 @@ public class TripId implements Serializable{
+                 break;
+             case 'K': this.type = Type.K;
+                 break;
++            case 'C': this.type = Type.C;
++                break;
+             default:break;
+         }
+ 
+diff --git a/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/Type.java b/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/Type.java
+index c031947..96b45fe 100644
+--- a/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/Type.java
++++ b/experiment/train-ticket/ts-basic-service/src/main/java/fdse/microservice/entity/Type.java
+@@ -26,7 +26,11 @@ public enum Type implements Serializable{
+     /**
+      * 5
+      */
+-    K("K", 5);
++    K("K", 5),
++    /**
++     * 6
++     */
++    C("C", 6);
+ 
+     private String name;
+     private int index;

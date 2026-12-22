@@ -1,0 +1,27 @@
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripAllDetailInfo.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripAllDetailInfo.java
+index c5489d7..59044fc 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripAllDetailInfo.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripAllDetailInfo.java
+@@ -13,9 +13,8 @@ public class TripAllDetailInfo {
+     @javax.validation.constraints.NotNull
+     private String tripId;
+ 
+-    @javax.validation.constraints.NotNull
+-    @io.swagger.v3.oas.annotations.media.Schema(description = "Serialized as epoch milliseconds; on input ISO-8601 date/time strings (e.g. 2030-01-15 or 2030-01-15T08:00:00.000+0000) are also accepted.")
+-    private Date travelDate;
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Defaults to the current date when absent; an explicit null is rejected. Serialized as epoch milliseconds; on input ISO-8601 date/time strings (e.g. 2030-01-15 or 2030-01-15T08:00:00.000+0000) are also accepted.")
++    private Date travelDate = new Date();
+ 
+     @javax.validation.constraints.NotNull
+     private String from;
+@@ -27,4 +26,10 @@ public class TripAllDetailInfo {
+         //Default Constructor
+     }
+ 
++    public void setTravelDate(Date date) {
++        if (date == null) {
++            throw new IllegalArgumentException("travelDate must not be null");
++        }
++        this.travelDate = date;
++    }
+ }

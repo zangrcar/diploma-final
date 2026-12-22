@@ -1,0 +1,99 @@
+diff --git a/experiment/train-ticket/ts-cancel-service/src/main/java/cancel/controller/CancelController.java b/experiment/train-ticket/ts-cancel-service/src/main/java/cancel/controller/CancelController.java
+index 148e07d..7164d25 100644
+--- a/experiment/train-ticket/ts-cancel-service/src/main/java/cancel/controller/CancelController.java
++++ b/experiment/train-ticket/ts-cancel-service/src/main/java/cancel/controller/CancelController.java
+@@ -44,15 +44,15 @@ public class CancelController {
+     }
+ 
+     @CrossOrigin(origins = "*")
+-    @GetMapping(path = "/cancel/{orderId}/{loginId}")
++    @GetMapping(path = "/cancel/{orderId}")
+     @HystrixCommand(fallbackMethod = "cancelTicketFallback")
+-    public ResponseEntity<Response<Void>> cancelTicket(@PathVariable String orderId, @PathVariable String loginId,
++    public ResponseEntity<Response<Void>> cancelTicket(@PathVariable String orderId,
+                                    @RequestHeader HttpHeaders headers) {
+ 
+         CancelController.LOGGER.info("[Cancel Order Service][Cancel Ticket] info: {}", orderId);
+         try {
+             CancelController.LOGGER.info("[Cancel Order Service][Cancel Ticket] Verify Success");
+-            return ok(cancelService.cancelOrder(orderId, loginId, headers));
++            return ok(cancelService.cancelOrder(orderId, headers));
+         } catch (Exception e) {
+             LOGGER.error(e.getMessage());
+             return null;
+@@ -63,7 +63,7 @@ public class CancelController {
+         return ResponseEntity.ok(new Response<String>());
+     }
+ 
+-    private ResponseEntity<Response<Void>> cancelTicketFallback(@PathVariable String orderId, @PathVariable String loginId,
++    private ResponseEntity<Response<Void>> cancelTicketFallback(@PathVariable String orderId,
+                                    @RequestHeader HttpHeaders headers) {
+         return ResponseEntity.ok(new Response<Void>());
+     }
+diff --git a/experiment/train-ticket/ts-cancel-service/src/main/java/cancel/service/CancelService.java b/experiment/train-ticket/ts-cancel-service/src/main/java/cancel/service/CancelService.java
+index d28fcd1..a67aca7 100644
+--- a/experiment/train-ticket/ts-cancel-service/src/main/java/cancel/service/CancelService.java
++++ b/experiment/train-ticket/ts-cancel-service/src/main/java/cancel/service/CancelService.java
+@@ -9,15 +9,28 @@ import org.springframework.http.HttpHeaders;
+ public interface CancelService {
+ 
+     /**
+-     * cancel order by order id, login id
++     * cancel order by order id; the refund goes to the account that owns the order
+      *
+      * @param orderId order id
+-     * @param loginId login id
+      * @param headers headers
+      * @throws  Exception
+      * @return Response
+      */
+-    Response<Void> cancelOrder(String orderId, String loginId, HttpHeaders headers);
++    Response<Void> cancelOrder(String orderId, HttpHeaders headers);
++
++    /**
++     * Source compatibility only: not mapped to HTTP, loginId is ignored.
++     *
++     * @param orderId order id
++     * @param loginId ignored
++     * @param headers headers
++     * @return Response
++     * @deprecated use {@link #cancelOrder(String, HttpHeaders)}
++     */
++    @Deprecated
++    default Response<Void> cancelOrder(String orderId, String loginId, HttpHeaders headers) {
++        return cancelOrder(orderId, headers);
++    }
+ 
+     /**
+      * calculate refund by login id
+diff --git a/experiment/train-ticket/ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java b/experiment/train-ticket/ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java
+index 1bca742..13b33ec 100644
+--- a/experiment/train-ticket/ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java
++++ b/experiment/train-ticket/ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java
+@@ -31,7 +31,7 @@ public class CancelServiceImpl implements CancelService {
+     String orderStatusCancelNotPermitted = "Order Status Cancel Not Permitted";
+ 
+     @Override
+-    public Response<Void> cancelOrder(String orderId, String loginId, HttpHeaders headers) {
++    public Response<Void> cancelOrder(String orderId, HttpHeaders headers) {
+ 
+         Response<Order> orderResult = getOrderByIdFromOrder(orderId, headers);
+         if (orderResult.getStatus() == 1) {
+@@ -49,7 +49,7 @@ public class CancelServiceImpl implements CancelService {
+                     CancelServiceImpl.LOGGER.info("[Cancel Order Service][Cancel Order] Success.");
+                     //Draw back money
+                     String money = calculateRefund(order);
+-                    boolean status = drawbackMoney(money, loginId, headers);
++                    boolean status = drawbackMoney(money, order.getAccountId().toString(), headers);
+                     if (status) {
+                         CancelServiceImpl.LOGGER.info("[Cancel Order Service][Draw Back Money] Success.");
+ 
+@@ -105,7 +105,7 @@ public class CancelServiceImpl implements CancelService {
+                         CancelServiceImpl.LOGGER.info("[Cancel Order Service][Cancel Order] Success.");
+                         //Draw back money
+                         String money = calculateRefund(order);
+-                        boolean status = drawbackMoney(money, loginId, headers);
++                        boolean status = drawbackMoney(money, order.getAccountId().toString(), headers);
+                         if (status) {
+                             CancelServiceImpl.LOGGER.info("[Cancel Order Service][Draw Back Money] Success.");
+                         } else {

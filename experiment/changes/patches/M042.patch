@@ -1,0 +1,13 @@
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/Trip.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/Trip.java
+index 1591070..88d88a1 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/Trip.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/Trip.java
+@@ -30,6 +30,8 @@ public class Trip {
+     @NotNull
+     private String startingStationId;
+ 
++    @com.fasterxml.jackson.annotation.JsonIgnore
++    @io.swagger.v3.oas.annotations.media.Schema(hidden = true)
+     @Valid
+     private String stationsId;
+ 

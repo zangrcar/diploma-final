@@ -1,0 +1,93 @@
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripId.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripId.java
+index deae826..2da529c 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripId.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripId.java
+@@ -9,6 +9,7 @@ import java.io.Serializable;
+  */
+ @Data
+ public class TripId implements Serializable {
++    @io.swagger.v3.oas.annotations.media.Schema(implementation = String.class, allowableValues = {"G"})
+     private Type type;
+     private String number;
+ 
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
+index 61c5610..eb7aa80 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
+@@ -88,6 +88,7 @@ public class TravelServiceImpl implements TravelService {
+             if (tempTripList == null) {
+                 tempTripList = new ArrayList<>();
+             }
++            tempTripList.removeIf(trip -> !isPubliclyVisible(trip));
+             tripList.add(tempTripList);
+         }
+         if (!tripList.isEmpty()) {
+@@ -102,7 +103,7 @@ public class TravelServiceImpl implements TravelService {
+     public Response<Trip> retrieve(String tripId, HttpHeaders headers) {
+         TripId ti = new TripId(tripId);
+         Trip trip = repository.findByTripId(ti);
+-        if (trip != null) {
++        if (trip != null && isPubliclyVisible(trip)) {
+             return new Response<>(1, "Search Trip Success by Trip Id " + tripId, trip);
+         } else {
+             return new Response<>(0, "No Content according to tripId" + tripId, null);
+@@ -117,7 +118,7 @@ public class TravelServiceImpl implements TravelService {
+                     info.getStationsId(), info.getTerminalStationId(), info.getStartingTime(), info.getEndTime());
+             trip.setRouteId(info.getRouteId());
+             repository.save(trip);
+-            return new Response<>(1, "Update trip:" + ti.toString(), trip);
++            return new Response<>(1, "Update trip:" + ti.toString(), isPubliclyVisible(trip) ? trip : null);
+         } else {
+             return new Response<>(1, "Trip" + info.getTripId().toString() + "doesn 't exists", null);
+         }
+@@ -149,6 +150,9 @@ public class TravelServiceImpl implements TravelService {
+         //Check all train info
+         List<Trip> allTripList = repository.findAll();
+         for (Trip tempTrip : allTripList) {
++            if (!isPubliclyVisible(tempTrip)) {
++                continue;
++            }
+             //Get the detailed route list of this train
+             Route tempRoute = getRouteByRouteId(tempTrip.getRouteId(), headers);
+             //Check the route list for this train. Check that the required start and arrival stations are in the list of stops that are not on the route, and check that the location of the start station is before the stop
+@@ -171,7 +175,7 @@ public class TravelServiceImpl implements TravelService {
+         TripAllDetail gtdr = new TripAllDetail();
+         TravelServiceImpl.LOGGER.info("[TravelService] [TripAllDetailInfo] TripId: {}", gtdi.getTripId());
+         Trip trip = repository.findByTripId(new TripId(gtdi.getTripId()));
+-        if (trip == null) {
++        if (trip == null || !isPubliclyVisible(trip)) {
+             gtdr.setTripResponse(null);
+             gtdr.setTrip(null);
+         } else {
+@@ -277,6 +281,9 @@ public class TravelServiceImpl implements TravelService {
+     @Override
+     public Response<List<Trip>> queryAll(HttpHeaders headers) {
+         List<Trip> tripList = repository.findAll();
++        if (tripList != null) {
++            tripList.removeIf(trip -> !isPubliclyVisible(trip));
++        }
+         if (tripList != null && !tripList.isEmpty()) {
+             return new Response<>(1, success, tripList);
+         }
+@@ -381,6 +388,9 @@ public class TravelServiceImpl implements TravelService {
+         List<Trip> trips = repository.findAll();
+         ArrayList<AdminTrip> adminTrips = new ArrayList<>();
+         for (Trip trip : trips) {
++            if (!isPubliclyVisible(trip)) {
++                continue;
++            }
+             AdminTrip adminTrip = new AdminTrip();
+             adminTrip.setTrip(trip);
+             adminTrip.setRoute(getRouteByRouteId(trip.getRouteId(), headers));
+@@ -393,4 +403,11 @@ public class TravelServiceImpl implements TravelService {
+             return new Response<>(0, noContent, null);
+         }
+     }
++
++    /**
++     * D trips stay stored and usable internally, but are no longer part of the public responses.
++     */
++    private static boolean isPubliclyVisible(Trip trip) {
++        return trip.getTripId() == null || trip.getTripId().getType() != Type.D;
++    }
+ }

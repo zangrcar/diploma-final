@@ -1,0 +1,13 @@
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/SoldTicket.java b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/SoldTicket.java
+index 20e845c..a77dfba 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/SoldTicket.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/SoldTicket.java
+@@ -12,6 +12,8 @@ public class SoldTicket {
+ 
+     private Date travelDate;
+ 
++    @io.swagger.v3.oas.annotations.media.Schema(requiredMode = io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED)
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.ALWAYS)
+     private String trainNumber;
+ 
+     private int noSeat;

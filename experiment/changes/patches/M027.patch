@@ -1,0 +1,36 @@
+diff --git a/experiment/train-ticket/ts-user-service/src/main/java/user/controller/UserController.java b/experiment/train-ticket/ts-user-service/src/main/java/user/controller/UserController.java
+index 0309197..6d7585f 100644
+--- a/experiment/train-ticket/ts-user-service/src/main/java/user/controller/UserController.java
++++ b/experiment/train-ticket/ts-user-service/src/main/java/user/controller/UserController.java
+@@ -59,8 +59,9 @@ public class UserController {
+     @PostMapping("/register")
+     @HystrixCommand(fallbackMethod = "registerUserFallback")
+     @ResponseStatus(HttpStatus.CREATED)
++    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+     @ApiResponses({@ApiResponse(responseCode = "201", description = "Registration envelope", content = @Content(schema = @Schema(implementation = UserRegistrationResponse.class))), @ApiResponse(responseCode = "200", description = "Hystrix fallback with empty envelope", content = @Content(schema = @Schema(implementation = UserRegistrationResponse.class)))})
+-    public ResponseEntity<Response<User>> registerUser(@RequestBody UserDto userDto, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<User>> registerUser(@javax.validation.Valid @RequestBody UserDto userDto, @RequestHeader HttpHeaders headers) {
+         return ResponseEntity.status(HttpStatus.CREATED).body(userService.saveUser(userDto, headers));
+     }
+ 
+@@ -74,7 +75,8 @@ public class UserController {
+     }
+ 
+     @PutMapping
+-    public ResponseEntity<Response<User>> updateUser(@RequestBody UserDto user,
++    @edu.fudan.common.openapi.DocumentedValidationErrorResponse
++    public ResponseEntity<Response<User>> updateUser(@javax.validation.Valid @RequestBody UserDto user,
+                                                @RequestHeader HttpHeaders headers) {
+         return ok(userService.updateUser(user, headers));
+     }
+diff --git a/experiment/train-ticket/ts-user-service/src/main/java/user/dto/UserDto.java b/experiment/train-ticket/ts-user-service/src/main/java/user/dto/UserDto.java
+index 8a02a7e..5e2c1ed 100644
+--- a/experiment/train-ticket/ts-user-service/src/main/java/user/dto/UserDto.java
++++ b/experiment/train-ticket/ts-user-service/src/main/java/user/dto/UserDto.java
+@@ -27,5 +27,6 @@ public class UserDto {
+ 
+     private String documentNum;
+ 
++    @javax.validation.constraints.Pattern(regexp = "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
+     private String email;
+ }

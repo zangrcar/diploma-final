@@ -1,0 +1,12 @@
+diff --git a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/controller/AssuranceController.java b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/controller/AssuranceController.java
+index 7da63e6..edcdb62 100644
+--- a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/controller/AssuranceController.java
++++ b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/controller/AssuranceController.java
+@@ -57,7 +57,6 @@ public class AssuranceController {
+     }
+ 
+     @CrossOrigin(origins = "*")
+-    @DeleteMapping(path = "/assurances/orderid/{orderId}")
+     public ResponseEntity<Response<UUID>> deleteAssuranceByOrderId(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
+         AssuranceController.LOGGER.info("[Assurances Service][Delete Assurance by orderId]");
+         return ok(assuranceService.deleteByOrderId(UUID.fromString(orderId), headers));

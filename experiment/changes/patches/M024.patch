@@ -1,0 +1,76 @@
+diff --git a/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainType.java b/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainType.java
+index 0e23dca..698c232 100644
+--- a/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainType.java
++++ b/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainType.java
+@@ -20,6 +20,13 @@ public class TrainType {
+ 
+     private int averageSpeed;
+ 
++    /**
++     * Stored only; not part of any JSON body that uses TrainType. Absent in records created before it was introduced.
++     */
++    @com.fasterxml.jackson.annotation.JsonIgnore
++    @io.swagger.v3.oas.annotations.media.Schema(hidden = true)
++    private String manufacturer;
++
+     public TrainType(){
+         //Default Constructor
+     }
+diff --git a/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainTypeRequest.java b/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainTypeRequest.java
+index 014b4fb..de316c8 100644
+--- a/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainTypeRequest.java
++++ b/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainTypeRequest.java
+@@ -3,7 +3,8 @@ package train.entity;
+ import lombok.Data;
+ 
+ /**
+- * Request-only body of POST /trains (U1). Same JSON properties, Java types and defaults as {@link TrainType};
++ * Request-only body of POST /trains (U1). Same JSON properties, Java types and defaults as {@link TrainType}
++ * plus the required manufacturer;
+  * PUT /trains and all responses keep using TrainType without validation.
+  */
+ @Data
+@@ -21,11 +22,17 @@ public class TrainTypeRequest {
+ 
+     private int averageSpeed;
+ 
++    @javax.validation.constraints.NotNull
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Train manufacturer, stored with the train type")
++    private String manufacturer;
++
+     public TrainTypeRequest() {
+         //Default Constructor
+     }
+ 
+     public TrainType toTrainType() {
+-        return new TrainType(id, economyClass, confortClass, averageSpeed);
++        TrainType trainType = new TrainType(id, economyClass, confortClass, averageSpeed);
++        trainType.setManufacturer(manufacturer);
++        return trainType;
+     }
+ }
+diff --git a/experiment/train-ticket/ts-train-service/src/main/java/train/service/TrainServiceImpl.java b/experiment/train-ticket/ts-train-service/src/main/java/train/service/TrainServiceImpl.java
+index 8366097..60255d2 100644
+--- a/experiment/train-ticket/ts-train-service/src/main/java/train/service/TrainServiceImpl.java
++++ b/experiment/train-ticket/ts-train-service/src/main/java/train/service/TrainServiceImpl.java
+@@ -21,6 +21,7 @@ public class TrainServiceImpl implements TrainService {
+         if (repository.findById(trainType.getId()) == null) {
+             TrainType type = new TrainType(trainType.getId(), trainType.getEconomyClass(), trainType.getConfortClass());
+             type.setAverageSpeed(trainType.getAverageSpeed());
++            type.setManufacturer(trainType.getManufacturer());
+             repository.save(type);
+             result = true;
+         }
+@@ -39,9 +40,11 @@ public class TrainServiceImpl implements TrainService {
+     @Override
+     public boolean update(TrainType trainType, HttpHeaders headers) {
+         boolean result = false;
+-        if (repository.findById(trainType.getId()) != null) {
++        TrainType existing = repository.findById(trainType.getId());
++        if (existing != null) {
+             TrainType type = new TrainType(trainType.getId(), trainType.getEconomyClass(), trainType.getConfortClass());
+             type.setAverageSpeed(trainType.getAverageSpeed());
++            type.setManufacturer(existing.getManufacturer());
+             repository.save(type);
+             result = true;
+         }

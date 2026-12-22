@@ -1,0 +1,130 @@
+diff --git a/experiment/train-ticket/ts-route-service/src/main/java/route/controller/RouteController.java b/experiment/train-ticket/ts-route-service/src/main/java/route/controller/RouteController.java
+index db8c284..fd2a236 100644
+--- a/experiment/train-ticket/ts-route-service/src/main/java/route/controller/RouteController.java
++++ b/experiment/train-ticket/ts-route-service/src/main/java/route/controller/RouteController.java
+@@ -10,9 +10,11 @@ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
+ import route.entity.Route;
+ import route.entity.RouteInfo;
++import route.entity.RouteResponse;
+ import route.service.RouteService;
+ 
+ import java.util.List;
++import java.util.stream.Collectors;
+ 
+ import static org.springframework.http.ResponseEntity.ok;
+ 
+@@ -33,9 +35,9 @@ public class RouteController {
+ 
+     @PostMapping(path = "/routes")
+     @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+-    public ResponseEntity<Response<Route>> createAndModifyRoute(@javax.validation.Valid @RequestBody RouteInfo createAndModifyRouteInfo, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<RouteResponse>> createAndModifyRoute(@javax.validation.Valid @RequestBody RouteInfo createAndModifyRouteInfo, @RequestHeader HttpHeaders headers) {
+         RouteController.LOGGER.info("Create Route id: {}", createAndModifyRouteInfo.getId());
+-        return ok(routeService.createAndModify(createAndModifyRouteInfo, headers));
++        return ok(toRouteResponse(routeService.createAndModify(createAndModifyRouteInfo, headers)));
+     }
+ 
+     @DeleteMapping(path = "/routes/{routeId}")
+@@ -45,22 +47,32 @@ public class RouteController {
+     }
+ 
+     @GetMapping(path = "/routes/{routeId}")
+-    public ResponseEntity<Response<Route>> queryById(@PathVariable String routeId, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<RouteResponse>> queryById(@PathVariable String routeId, @RequestHeader HttpHeaders headers) {
+         RouteController.LOGGER.info("Route id: {}", routeId);
+-        return ok(routeService.getRouteById(routeId, headers));
++        return ok(toRouteResponse(routeService.getRouteById(routeId, headers)));
+     }
+ 
+     @GetMapping(path = "/routes")
+-    public ResponseEntity<Response<List<Route>>> queryAll(@RequestHeader HttpHeaders headers) {
+-        return ok(routeService.getAllRoutes(headers));
++    public ResponseEntity<Response<List<RouteResponse>>> queryAll(@RequestHeader HttpHeaders headers) {
++        return ok(toRouteResponseList(routeService.getAllRoutes(headers)));
+     }
+ 
+     @GetMapping(path = "/routes/{startId}/{terminalId}")
+-    public ResponseEntity<Response<List<Route>>> queryByStartAndTerminal(@PathVariable String startId,
++    public ResponseEntity<Response<List<RouteResponse>>> queryByStartAndTerminal(@PathVariable String startId,
+                                               @PathVariable String terminalId,
+                                               @RequestHeader HttpHeaders headers) {
+         RouteController.LOGGER.info("startId : {}, terminalId: {}", startId, terminalId);
+-        return ok(routeService.getRouteByStartAndTerminal(startId, terminalId, headers));
++        return ok(toRouteResponseList(routeService.getRouteByStartAndTerminal(startId, terminalId, headers)));
+     }
+ 
++    private static Response<RouteResponse> toRouteResponse(Response<Route> result) {
++        Route data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : RouteResponse.from(data));
++    }
++
++    private static Response<List<RouteResponse>> toRouteResponseList(Response<List<Route>> result) {
++        List<RouteResponse> data = result.getData() == null ? null
++                : result.getData().stream().map(RouteResponse::from).collect(Collectors.toList());
++        return new Response<>(result.getStatus(), result.getMsg(), data);
++    }
+ }
+\ No newline at end of file
+diff --git a/experiment/train-ticket/ts-route-service/src/main/java/route/entity/Distances.java b/experiment/train-ticket/ts-route-service/src/main/java/route/entity/Distances.java
+new file mode 100644
+index 0000000..2472169
+--- /dev/null
++++ b/experiment/train-ticket/ts-route-service/src/main/java/route/entity/Distances.java
+@@ -0,0 +1,18 @@
++package route.entity;
++
++import lombok.AllArgsConstructor;
++import lombok.Data;
++import lombok.NoArgsConstructor;
++
++import java.util.List;
++
++/**
++ * Object wrapper of the cumulative route distances in {@link RouteResponse}.
++ */
++@Data
++@NoArgsConstructor
++@AllArgsConstructor
++public class Distances {
++
++    private List<Integer> values;
++}
+diff --git a/experiment/train-ticket/ts-route-service/src/main/java/route/entity/RouteResponse.java b/experiment/train-ticket/ts-route-service/src/main/java/route/entity/RouteResponse.java
+new file mode 100644
+index 0000000..01b1eae
+--- /dev/null
++++ b/experiment/train-ticket/ts-route-service/src/main/java/route/entity/RouteResponse.java
+@@ -0,0 +1,32 @@
++package route.entity;
++
++import lombok.Data;
++
++import java.util.List;
++
++/**
++ * Response-only view of {@link Route} with distances wrapped in an object.
++ */
++@Data
++public class RouteResponse {
++
++    private String id;
++
++    private List<String> stations;
++
++    private Distances distances;
++
++    private String startStationId;
++
++    private String terminalStationId;
++
++    public static RouteResponse from(Route route) {
++        RouteResponse response = new RouteResponse();
++        response.setId(route.getId());
++        response.setStations(route.getStations());
++        response.setDistances(route.getDistances() == null ? null : new Distances(route.getDistances()));
++        response.setStartStationId(route.getStartStationId());
++        response.setTerminalStationId(route.getTerminalStationId());
++        return response;
++    }
++}

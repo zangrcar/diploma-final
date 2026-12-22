@@ -1,0 +1,14 @@
+diff --git a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/Contacts.java b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/Contacts.java
+index 899d70e..ac21f59 100644
+--- a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/Contacts.java
++++ b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/Contacts.java
+@@ -29,7 +29,8 @@ public class Contacts {
+     @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the contact was created or modified without a document number")
+     private String documentNumber;
+ 
+-    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the contact was created or modified without a phone number")
++    @com.fasterxml.jackson.annotation.JsonIgnore
++    @io.swagger.v3.oas.annotations.media.Schema(hidden = true)
+     private String phoneNumber;
+ 
+     public Contacts() {

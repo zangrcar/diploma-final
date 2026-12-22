@@ -1,0 +1,85 @@
+diff --git a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/controller/AssuranceController.java b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/controller/AssuranceController.java
+index 7da63e6..fa3c8cf 100644
+--- a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/controller/AssuranceController.java
++++ b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/controller/AssuranceController.java
+@@ -1,6 +1,7 @@
+ package assurance.controller;
+ 
+ import assurance.entity.Assurance;
++import assurance.entity.AssuranceResponse;
+ import assurance.entity.AssuranceTypeBean;
+ import assurance.entity.PlainAssurance;
+ import assurance.service.AssuranceService;
+@@ -65,31 +66,35 @@ public class AssuranceController {
+ 
+     @CrossOrigin(origins = "*")
+     @PatchMapping(path = "/assurances/{assuranceId}/{orderId}/{typeIndex}")
+-    public ResponseEntity<Response<Assurance>> modifyAssurance(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String assuranceId,
++    public ResponseEntity<Response<AssuranceResponse>> modifyAssurance(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String assuranceId,
+                                       @PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId,
+                                       @PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "AssuranceType index; 1 is the only defined type, other values get a controlled failure response", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "integer", format = "int32", minimum = "1", maximum = "1")) int typeIndex, @RequestHeader HttpHeaders headers) {
+         AssuranceController.LOGGER.info("[Assurances Service][Modify Assurance]");
+-        return ok(assuranceService.modify(assuranceId, orderId, typeIndex, headers));
++        return ok(toAssuranceResponse(assuranceService.modify(assuranceId, orderId, typeIndex, headers)));
+     }
+ 
+ 
+     @CrossOrigin(origins = "*")
+     @GetMapping(path = "/assurances/{typeIndex}/{orderId}")
+-    public ResponseEntity<Response<Assurance>> createNewAssurance(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "AssuranceType index; 1 is the only defined type, other values get a controlled failure response", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "integer", format = "int32", minimum = "1", maximum = "1")) int typeIndex, @PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<AssuranceResponse>> createNewAssurance(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "AssuranceType index; 1 is the only defined type, other values get a controlled failure response", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "integer", format = "int32", minimum = "1", maximum = "1")) int typeIndex, @PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
+         //Assurance
+-        return ok(assuranceService.create(typeIndex, orderId, headers));
++        return ok(toAssuranceResponse(assuranceService.create(typeIndex, orderId, headers)));
+     }
+ 
+     @CrossOrigin(origins = "*")
+     @GetMapping(path = "/assurances/assuranceid/{assuranceId}")
+-    public ResponseEntity<Response<Assurance>> getAssuranceById(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String assuranceId, @RequestHeader HttpHeaders headers) {
+-        return ok(assuranceService.findAssuranceById(UUID.fromString(assuranceId), headers));
++    public ResponseEntity<Response<AssuranceResponse>> getAssuranceById(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String assuranceId, @RequestHeader HttpHeaders headers) {
++        return ok(toAssuranceResponse(assuranceService.findAssuranceById(UUID.fromString(assuranceId), headers)));
+     }
+ 
+     @CrossOrigin(origins = "*")
+     @GetMapping(path = "/assurance/orderid/{orderId}")
+-    public ResponseEntity<Response<Assurance>> findAssuranceByOrderId(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
+-        return ok(assuranceService.findAssuranceByOrderId(UUID.fromString(orderId), headers));
++    public ResponseEntity<Response<AssuranceResponse>> findAssuranceByOrderId(@PathVariable @io.swagger.v3.oas.annotations.Parameter(description = "Parsed with java.util.UUID.fromString; canonical UUIDs are expected (Java 8 also tolerates some non-canonical forms such as 1-2-3-4-5). Unparseable values make the operation fail.", schema = @io.swagger.v3.oas.annotations.media.Schema(type = "string", format = "uuid")) String orderId, @RequestHeader HttpHeaders headers) {
++        return ok(toAssuranceResponse(assuranceService.findAssuranceByOrderId(UUID.fromString(orderId), headers)));
+     }
+ 
++    private static Response<AssuranceResponse> toAssuranceResponse(Response<Assurance> result) {
++        Assurance data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : AssuranceResponse.from(data));
++    }
+ }
+diff --git a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/AssuranceResponse.java b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/AssuranceResponse.java
+new file mode 100644
+index 0000000..0f669b5
+--- /dev/null
++++ b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/AssuranceResponse.java
+@@ -0,0 +1,23 @@
++package assurance.entity;
++
++import lombok.Data;
++
++import java.util.UUID;
++
++/**
++ * Response-only view of {@link Assurance} without the related order id.
++ */
++@Data
++public class AssuranceResponse {
++
++    private UUID id;
++
++    private AssuranceType type;
++
++    public static AssuranceResponse from(Assurance assurance) {
++        AssuranceResponse response = new AssuranceResponse();
++        response.setId(assurance.getId());
++        response.setType(assurance.getType());
++        return response;
++    }
++}

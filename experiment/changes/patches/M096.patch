@@ -1,0 +1,42 @@
+diff --git a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/Balance.java b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/Balance.java
+index 0aef1db..fee319d 100644
+--- a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/Balance.java
++++ b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/entity/Balance.java
+@@ -5,6 +5,8 @@ import lombok.Data;
+ import javax.validation.Valid;
+ import javax.validation.constraints.NotNull;
+ 
++import java.math.BigDecimal;
++
+ /**
+  * @author fdse
+  */
+@@ -18,6 +20,10 @@ public class Balance {
+     @NotNull
+     private String balance; //NOSONAR
+ 
++    @io.swagger.v3.oas.annotations.media.Schema(requiredMode = io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED, description = "Numeric form of balance")
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.ALWAYS)
++    private BigDecimal balanceAmount;
++
+     public Balance(){
+         //Default Constructor
+         this.userId = "";
+diff --git a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java
+index c7698b2..e05030b 100644
+--- a/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java
++++ b/experiment/train-ticket/ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java
+@@ -184,10 +184,12 @@ public class InsidePaymentServiceImpl implements InsidePaymentService {
+                 BigDecimal expand = new BigDecimal(totalExpand);
+                 totalExpand = expand.add(new BigDecimal(p.getPrice())).toString();
+             }
+-            String balanceMoney = new BigDecimal(money).subtract(new BigDecimal(totalExpand)).toString();
++            BigDecimal balanceAmount = new BigDecimal(money).subtract(new BigDecimal(totalExpand));
++            String balanceMoney = balanceAmount.toString();
+             Balance balance = new Balance();
+             balance.setUserId(userId);
+             balance.setBalance(balanceMoney);
++            balance.setBalanceAmount(balanceAmount);
+             result.add(balance);
+         }
+ 

@@ -1,0 +1,13 @@
+diff --git a/experiment/train-ticket/ts-config-service/src/main/java/config/entity/ConfigRequest.java b/experiment/train-ticket/ts-config-service/src/main/java/config/entity/ConfigRequest.java
+index 1eabd2f..8f5d94e 100644
+--- a/experiment/train-ticket/ts-config-service/src/main/java/config/entity/ConfigRequest.java
++++ b/experiment/train-ticket/ts-config-service/src/main/java/config/entity/ConfigRequest.java
+@@ -11,7 +11,7 @@ import lombok.Data;
+ public class ConfigRequest {
+ 
+     @javax.validation.constraints.NotNull
+-    @javax.validation.constraints.Size(min = 1)
++    @javax.validation.constraints.Size(min = 5)
+     @io.swagger.v3.oas.annotations.media.Schema(description = "Configuration key (MongoDB @Id)")
+     private String name;
+ 

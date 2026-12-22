@@ -1,0 +1,59 @@
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/OrderInfo.java b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/OrderInfo.java
+index c60cf14..08328e4 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/OrderInfo.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/OrderInfo.java
+@@ -8,7 +8,7 @@ import java.util.Date;
+  * @author fdse
+  */
+ @Data
+-@io.swagger.v3.oas.annotations.media.Schema(description = "Order query filter. loginId (account UUID) is required. When enableTravelDateQuery / enableBoughtDateQuery is true, the corresponding start/end dates must be present (otherwise the operation fails); note that the upstream travel-date filter compares against boughtDateStart. When enableStateQuery is true, state is compared with the order status.")
++@io.swagger.v3.oas.annotations.media.Schema(description = "Order query filter. loginId (account UUID) is required. When enableTravelDateQuery is true, the corresponding start/end dates must be present (otherwise the operation fails). The purchase-date filter is applied when both boughtDateStart and boughtDateEnd are present. Note that the upstream travel-date filter compares against boughtDateStart. When enableStateQuery is true, state is compared with the order status.")
+ public class OrderInfo {
+ 
+     /**
+@@ -34,8 +34,6 @@ public class OrderInfo {
+ 
+     private boolean enableTravelDateQuery;
+ 
+-    private boolean enableBoughtDateQuery;
+-
+     private boolean enableStateQuery;
+ 
+     public OrderInfo(){
+@@ -83,13 +81,11 @@ public class OrderInfo {
+     }
+ 
+     public void enableBoughtDateQuery(Date startTime, Date endTime){
+-        enableBoughtDateQuery = true;
+         boughtDateStart = startTime;
+         boughtDateEnd = endTime;
+     }
+ 
+     public void disableBoughtDateQuery(){
+-        enableBoughtDateQuery = false;
+         boughtDateStart = null;
+         boughtDateEnd = null;
+     }
+@@ -108,8 +104,21 @@ public class OrderInfo {
+         return enableTravelDateQuery;
+     }
+ 
++    /**
++     * Derived, not part of the JSON body: the purchase-date filter applies when both of its bounds are supplied.
++     */
++    @com.fasterxml.jackson.annotation.JsonIgnore
++    @io.swagger.v3.oas.annotations.media.Schema(hidden = true)
+     public boolean isEnableBoughtDateQuery() {
+-        return enableBoughtDateQuery;
++        return boughtDateStart != null && boughtDateEnd != null;
++    }
++
++    /**
++     * Source compatibility only; the flag is derived from the purchase dates and the argument is ignored.
++     */
++    @com.fasterxml.jackson.annotation.JsonIgnore
++    public void setEnableBoughtDateQuery(boolean ignored) {
++        //Derived from boughtDateStart and boughtDateEnd
+     }
+ 
+     public boolean isEnableStateQuery() {

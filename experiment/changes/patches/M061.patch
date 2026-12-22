@@ -1,0 +1,32 @@
+diff --git a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java
+index 431d506..064f96f 100644
+--- a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java
++++ b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java
+@@ -7,10 +7,13 @@ import org.springframework.beans.factory.annotation.Autowired;
+ import org.springframework.http.HttpEntity;
+ import edu.fudan.common.util.Response;
+ import org.springframework.http.HttpHeaders;
++import org.springframework.http.HttpStatus;
+ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
+ 
+ import java.util.List;
++import io.swagger.v3.oas.annotations.responses.ApiResponse;
++import io.swagger.v3.oas.annotations.responses.ApiResponses;
+ 
+ import static org.springframework.http.ResponseEntity.ok;
+ 
+@@ -31,8 +34,12 @@ public class PaymentController {
+     }
+ 
+     @PostMapping(path = "/payment")
++    @ApiResponses({
++            @ApiResponse(responseCode = "200", description = "OK"),
++            @ApiResponse(responseCode = "409", description = "A payment for this order already exists")})
+     public ResponseEntity<Response<Void>> pay(@RequestBody Payment info, @RequestHeader HttpHeaders headers) {
+-        return ok(service.pay(info, headers));
++        Response<Void> result = service.pay(info, headers);
++        return result.getStatus() == 0 ? ResponseEntity.status(HttpStatus.CONFLICT).body(result) : ok(result);
+     }
+ 
+     @PostMapping(path = "/payment/money")

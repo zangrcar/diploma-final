@@ -1,0 +1,199 @@
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
+index d0e2a30..8bc9d10 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/controller/TravelController.java
+@@ -10,6 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
+ import org.springframework.http.HttpEntity;
+ import org.springframework.http.HttpHeaders;
+ import org.springframework.http.HttpStatus;
++import org.springframework.http.InvalidMediaTypeException;
++import org.springframework.http.MediaType;
+ import org.springframework.http.ResponseEntity;
+ import io.swagger.v3.oas.annotations.media.Content;
+ import io.swagger.v3.oas.annotations.media.Schema;
+@@ -17,6 +19,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
+ import org.springframework.web.bind.annotation.*;
+ import travel.entity.*;
+ import travel.service.TravelService;
++import travel.util.TripCsvSerializer;
+ 
+ import java.util.ArrayList;
+ import java.util.List;
+@@ -115,17 +118,19 @@ public class TravelController {
+     @CrossOrigin(origins = "*")
+     @PostMapping(value = "/trips/left")
+     @HystrixCommand(fallbackMethod = "queryInfoFallback")
+-    @ApiResponse(responseCode = "200", description = "Normal search envelope, or a bare empty list for missing search input", content = @Content(mediaType = "application/json", schema = @Schema(oneOf = {TripSearchResponse.class, TripResponseList.class})))
++    @ApiResponse(responseCode = "200", description = "Normal search envelope, or a bare empty list for missing search input", content = {
++            @Content(mediaType = "application/json", schema = @Schema(oneOf = {TripSearchResponse.class, TripResponseList.class})),
++            @Content(mediaType = "text/csv", schema = @Schema(type = "string"))})
+     public ResponseEntity<Object> queryInfo(@RequestBody TripInfo info, @RequestHeader HttpHeaders headers) {
+         if (info.getStartingPlace() == null || info.getStartingPlace().length() == 0 ||
+                 info.getEndPlace() == null || info.getEndPlace().length() == 0 ||
+                 info.getDepartureTime() == null) {
+             TravelController.LOGGER.info("[Travel Service][Travel Query] Fail.Something null.");
+             ArrayList<TripResponse> errorList = new ArrayList<>();
+-            return ok(errorList);
++            return jsonOrCsv(errorList, headers);
+         }
+         TravelController.LOGGER.info("[Travel Service] Query TripResponse");
+-        return ok(travelService.query(info, headers));
++        return jsonOrCsv(travelService.query(info, headers), headers);
+     }
+ 
+     /**
+@@ -179,6 +184,53 @@ public class TravelController {
+     }
+ 
+     private ResponseEntity<Object> queryInfoFallback(@RequestBody TripInfo info, @RequestHeader HttpHeaders headers) {
+-        return ok(new Response<>());
++        return jsonOrCsv(new Response<>(), headers);
++    }
++
++    private static ResponseEntity<Object> jsonOrCsv(Object result, HttpHeaders headers) {
++        if (!prefersCsv(headers)) {
++            return ok(result);
++        }
++        return ResponseEntity.ok()
++                .contentType(MediaType.parseMediaType("text/csv;charset=UTF-8"))
++                .body(TripCsvSerializer.serialize(result));
++    }
++
++    /**
++     * CSV is used only when text/csv is listed explicitly with a higher quality than JSON; ties resolve to JSON.
++     */
++    private static boolean prefersCsv(HttpHeaders headers) {
++        List<MediaType> accepted;
++        try {
++            accepted = headers.getAccept();
++        } catch (InvalidMediaTypeException e) {
++            return false;
++        }
++        double csvQuality = 0;
++        for (MediaType type : accepted) {
++            if ("text".equalsIgnoreCase(type.getType()) && "csv".equalsIgnoreCase(type.getSubtype())) {
++                csvQuality = Math.max(csvQuality, type.getQualityValue());
++            }
++        }
++        return csvQuality > jsonQuality(accepted);
++    }
++
++    /**
++     * Quality of application/json, taken from the most specific matching range.
++     */
++    private static double jsonQuality(List<MediaType> accepted) {
++        double quality = 0;
++        int specificity = -1;
++        for (MediaType type : accepted) {
++            if (!type.includes(MediaType.APPLICATION_JSON)) {
++                continue;
++            }
++            int current = type.isWildcardType() ? 0 : type.isWildcardSubtype() ? 1 : 2;
++            if (current > specificity || (current == specificity && type.getQualityValue() > quality)) {
++                specificity = current;
++                quality = type.getQualityValue();
++            }
++        }
++        return quality;
+     }
+ }
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/util/TripCsvSerializer.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/util/TripCsvSerializer.java
+new file mode 100644
+index 0000000..ed560d6
+--- /dev/null
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/util/TripCsvSerializer.java
+@@ -0,0 +1,94 @@
++package travel.util;
++
++import edu.fudan.common.util.Response;
++import travel.entity.TripId;
++import travel.entity.TripResponse;
++
++import java.util.Date;
++import java.util.List;
++
++/**
++ * CSV representation of the train-search result (POST /trips/left).
++ * An envelope always yields a header and at least one row, so status and msg are kept for empty and failed results;
++ * a bare list has no envelope and an empty one yields only the header. Dates are epoch milliseconds.
++ */
++public class TripCsvSerializer {
++
++    private static final String LINE_END = "\r\n";
++
++    private static final String HEADER = "status,msg,tripId,trainTypeId,startingStation,terminalStation,startingTime,"
++            + "endTime,economyClass,confortClass,priceForEconomyClass,priceForConfortClass";
++
++    private TripCsvSerializer() {
++        throw new IllegalStateException("Utility class");
++    }
++
++    public static String serialize(Object result) {
++        StringBuilder csv = new StringBuilder(HEADER).append(LINE_END);
++        if (result instanceof Response) {
++            Response<?> envelope = (Response<?>) result;
++            if (envelope.getData() instanceof List && !((List<?>) envelope.getData()).isEmpty()) {
++                appendTrips(csv, envelope.getStatus(), envelope.getMsg(), (List<?>) envelope.getData());
++            } else {
++                appendRow(csv, envelope.getStatus(), envelope.getMsg(), null);
++            }
++        } else if (result instanceof List) {
++            appendTrips(csv, null, null, (List<?>) result);
++        }
++        return csv.toString();
++    }
++
++    private static void appendTrips(StringBuilder csv, Integer status, String msg, List<?> trips) {
++        for (Object trip : trips) {
++            appendRow(csv, status, msg, (TripResponse) trip);
++        }
++    }
++
++    private static void appendRow(StringBuilder csv, Integer status, String msg, TripResponse trip) {
++        Object[] values = new Object[12];
++        values[0] = status;
++        values[1] = msg;
++        if (trip != null) {
++            values[2] = tripNumber(trip.getTripId());
++            values[3] = trip.getTrainTypeId();
++            values[4] = trip.getStartingStation();
++            values[5] = trip.getTerminalStation();
++            values[6] = epochMillis(trip.getStartingTime());
++            values[7] = epochMillis(trip.getEndTime());
++            values[8] = trip.getEconomyClass();
++            values[9] = trip.getConfortClass();
++            values[10] = trip.getPriceForEconomyClass();
++            values[11] = trip.getPriceForConfortClass();
++        }
++        for (int i = 0; i < values.length; i++) {
++            if (i > 0) {
++                csv.append(',');
++            }
++            csv.append(escape(values[i]));
++        }
++        csv.append(LINE_END);
++    }
++
++    private static String tripNumber(TripId tripId) {
++        if (tripId == null) {
++            return null;
++        }
++        String type = tripId.getType() == null ? "" : tripId.getType().getName();
++        return type + (tripId.getNumber() == null ? "" : tripId.getNumber());
++    }
++
++    private static Long epochMillis(Date date) {
++        return date == null ? null : date.getTime();
++    }
++
++    private static String escape(Object value) {
++        if (value == null) {
++            return "";
++        }
++        String text = value.toString();
++        if (text.contains("\"") || text.contains(",") || text.contains("\n") || text.contains("\r")) {
++            return "\"" + text.replace("\"", "\"\"") + "\"";
++        }
++        return text;
++    }
++}

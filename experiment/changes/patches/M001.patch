@@ -1,0 +1,43 @@
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripResponse.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripResponse.java
+index 1551e35..d15d646 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripResponse.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/entity/TripResponse.java
+@@ -2,6 +2,7 @@ package travel.entity;
+ 
+ import lombok.Data;
+ 
++import java.math.BigDecimal;
+ import java.util.Date;
+ 
+ /**
+@@ -26,7 +27,7 @@ public class TripResponse {
+ 
+     private int confortClass;
+ 
+-    private String priceForEconomyClass;
++    private BigDecimal priceForEconomyClass;
+ 
+     private String priceForConfortClass;
+ 
+diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
+index 61c5610..66daf8a 100644
+--- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
++++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
+@@ -15,6 +15,7 @@ import org.springframework.web.client.RestTemplate;
+ import travel.entity.*;
+ import travel.repository.TripRepository;
+ 
++import java.math.BigDecimal;
+ import java.util.*;
+ 
+ /**
+@@ -269,7 +270,8 @@ public class TravelServiceImpl implements TravelService {
+         response.setTripId(new TripId(result.getData().getTrainNumber()));
+         response.setTrainTypeId(trip.getTrainTypeId());
+         response.setPriceForConfortClass(resultForTravel.getPrices().get("confortClass"));
+-        response.setPriceForEconomyClass(resultForTravel.getPrices().get("economyClass"));
++        String economyClassPrice = resultForTravel.getPrices().get("economyClass");
++        response.setPriceForEconomyClass(economyClassPrice == null ? null : new BigDecimal(economyClassPrice));
+ 
+         return response;
+     }

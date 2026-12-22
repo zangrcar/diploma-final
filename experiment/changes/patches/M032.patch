@@ -1,0 +1,55 @@
+diff --git a/experiment/train-ticket/ts-route-service/src/main/java/route/controller/RouteController.java b/experiment/train-ticket/ts-route-service/src/main/java/route/controller/RouteController.java
+index db8c284..9233677 100644
+--- a/experiment/train-ticket/ts-route-service/src/main/java/route/controller/RouteController.java
++++ b/experiment/train-ticket/ts-route-service/src/main/java/route/controller/RouteController.java
+@@ -63,4 +63,9 @@ public class RouteController {
+         return ok(routeService.getRouteByStartAndTerminal(startId, terminalId, headers));
+     }
+ 
++    @GetMapping(path = "/routes/search/station/{stationId}")
++    public ResponseEntity<Response<List<Route>>> queryByStation(@PathVariable String stationId, @RequestHeader HttpHeaders headers) {
++        RouteController.LOGGER.info("stationId: {}", stationId);
++        return ok(routeService.getRoutesByStation(stationId, headers));
++    }
+ }
+\ No newline at end of file
+diff --git a/experiment/train-ticket/ts-route-service/src/main/java/route/service/RouteService.java b/experiment/train-ticket/ts-route-service/src/main/java/route/service/RouteService.java
+index 601757c..b4f23fb 100644
+--- a/experiment/train-ticket/ts-route-service/src/main/java/route/service/RouteService.java
++++ b/experiment/train-ticket/ts-route-service/src/main/java/route/service/RouteService.java
+@@ -22,6 +22,15 @@ public interface RouteService {
+      */
+     Response<List<Route>> getRouteByStartAndTerminal(String startId, String terminalId, HttpHeaders headers);
+ 
++    /**
++     * get routes that stop at a station, regardless of its position on the route
++     *
++     * @param stationId station id
++     * @param headers headers
++     * @return Response
++     */
++    Response<List<Route>> getRoutesByStation(String stationId, HttpHeaders headers);
++
+     /**
+      * get all routes
+      *
+diff --git a/experiment/train-ticket/ts-route-service/src/main/java/route/service/RouteServiceImpl.java b/experiment/train-ticket/ts-route-service/src/main/java/route/service/RouteServiceImpl.java
+index 8c85d5d..dbf3842 100644
+--- a/experiment/train-ticket/ts-route-service/src/main/java/route/service/RouteServiceImpl.java
++++ b/experiment/train-ticket/ts-route-service/src/main/java/route/service/RouteServiceImpl.java
+@@ -123,4 +123,14 @@ public class RouteServiceImpl implements RouteService {
+         }
+     }
+ 
++    @Override
++    public Response<List<Route>> getRoutesByStation(String stationId, HttpHeaders headers) {
++        List<Route> resultList = new ArrayList<>();
++        for (Route route : routeRepository.findAll()) {
++            if (route.getStations() != null && route.getStations().contains(stationId)) {
++                resultList.add(route);
++            }
++        }
++        return new Response<>(1, success, resultList);
++    }
+ }
+\ No newline at end of file

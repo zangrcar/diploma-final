@@ -1,0 +1,12 @@
+diff --git a/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/controller/StationController.java b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/controller/StationController.java
+index c55b0b7..32663c8 100644
+--- a/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/controller/StationController.java
++++ b/experiment/train-ticket/ts-station-service/src/main/java/fdse/microservice/controller/StationController.java
+@@ -70,7 +70,6 @@ public class StationController {
+ 
+     // according to station id ---> query station name
+     @CrossOrigin(origins = "*")
+-    @GetMapping(value = "/stations/name/{stationIdForName}")
+     public ResponseEntity<Response<String>> queryById(@PathVariable(value = "stationIdForName")
+                                         String stationId, @RequestHeader HttpHeaders headers) {
+         StationController.LOGGER.info("[Station Service] Query By Id: {}", stationId);

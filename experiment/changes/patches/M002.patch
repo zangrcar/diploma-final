@@ -1,0 +1,72 @@
+diff --git a/experiment/train-ticket/ts-seat-service/src/main/java/seat/controller/SeatController.java b/experiment/train-ticket/ts-seat-service/src/main/java/seat/controller/SeatController.java
+index 4f86d04..7857475 100644
+--- a/experiment/train-ticket/ts-seat-service/src/main/java/seat/controller/SeatController.java
++++ b/experiment/train-ticket/ts-seat-service/src/main/java/seat/controller/SeatController.java
+@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
+ import seat.entity.Seat;
+ import seat.entity.Ticket;
++import seat.entity.TicketResponse;
+ import seat.service.SeatService;
+ 
+ import static org.springframework.http.ResponseEntity.ok;
+@@ -43,8 +44,8 @@ public class SeatController {
+     @CrossOrigin(origins = "*")
+     @PostMapping(value = "/seats")
+     @HystrixCommand(fallbackMethod = "createFallback")
+-    public ResponseEntity<Response<Ticket>> create(@RequestBody Seat seatRequest, @RequestHeader HttpHeaders headers) {
+-        return ok(seatService.distributeSeat(seatRequest, headers));
++    public ResponseEntity<Response<TicketResponse>> create(@RequestBody Seat seatRequest, @RequestHeader HttpHeaders headers) {
++        return ok(toTicketResponse(seatService.distributeSeat(seatRequest, headers)));
+     }
+ 
+     /**
+@@ -63,11 +64,16 @@ public class SeatController {
+         return ok(seatService.getLeftTicketOfInterval(seatRequest, headers));
+     }
+ 
+-    private ResponseEntity<Response<Ticket>> createFallback(@RequestBody Seat seatRequest, @RequestHeader HttpHeaders headers) {
+-        return ResponseEntity.ok(new Response<Ticket>());
++    private ResponseEntity<Response<TicketResponse>> createFallback(@RequestBody Seat seatRequest, @RequestHeader HttpHeaders headers) {
++        return ResponseEntity.ok(new Response<TicketResponse>());
+     }
+ 
+     private ResponseEntity<Response<Integer>> getLeftTicketOfIntervalFallback(@RequestBody Seat seatRequest, @RequestHeader HttpHeaders headers) {
+         return ResponseEntity.ok(new Response<Integer>());
+     }
++
++    private static Response<TicketResponse> toTicketResponse(Response<Ticket> result) {
++        Ticket data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : TicketResponse.from(data));
++    }
+ }
+diff --git a/experiment/train-ticket/ts-seat-service/src/main/java/seat/entity/TicketResponse.java b/experiment/train-ticket/ts-seat-service/src/main/java/seat/entity/TicketResponse.java
+new file mode 100644
+index 0000000..9ef7128
+--- /dev/null
++++ b/experiment/train-ticket/ts-seat-service/src/main/java/seat/entity/TicketResponse.java
+@@ -0,0 +1,24 @@
++package seat.entity;
++
++import lombok.Data;
++
++/**
++ * Response-only body of POST /seats. Seat number is exposed as a string; {@link Ticket} stays numeric internally.
++ */
++@Data
++public class TicketResponse {
++
++    private String seatNo;
++
++    private String startStation;
++
++    private String destStation;
++
++    public static TicketResponse from(Ticket ticket) {
++        TicketResponse response = new TicketResponse();
++        response.setSeatNo(String.valueOf(ticket.getSeatNo()));
++        response.setStartStation(ticket.getStartStation());
++        response.setDestStation(ticket.getDestStation());
++        return response;
++    }
++}

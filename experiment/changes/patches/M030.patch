@@ -1,0 +1,103 @@
+diff --git a/experiment/train-ticket/ts-train-service/src/main/java/train/controller/TrainController.java b/experiment/train-ticket/ts-train-service/src/main/java/train/controller/TrainController.java
+index a20c6b5..a81d567 100644
+--- a/experiment/train-ticket/ts-train-service/src/main/java/train/controller/TrainController.java
++++ b/experiment/train-ticket/ts-train-service/src/main/java/train/controller/TrainController.java
+@@ -8,9 +8,11 @@ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.annotation.*;
+ import train.entity.TrainType;
+ import train.entity.TrainTypeRequest;
++import train.entity.TrainTypeResponse;
+ import train.service.TrainService;
+ 
+ import java.util.List;
++import java.util.stream.Collectors;
+ 
+ import static org.springframework.http.ResponseEntity.ok;
+ 
+@@ -31,24 +33,24 @@ public class TrainController {
+     @CrossOrigin(origins = "*")
+     @PostMapping(value = "/trains")
+     @edu.fudan.common.openapi.DocumentedValidationErrorResponse
+-    public ResponseEntity<Response<TrainType>> create(@javax.validation.Valid @RequestBody TrainTypeRequest request, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<TrainTypeResponse>> create(@javax.validation.Valid @RequestBody TrainTypeRequest request, @RequestHeader HttpHeaders headers) {
+         TrainType trainType = request.toTrainType();
+         boolean isCreateSuccess = trainService.create(trainType, headers);
+         if (isCreateSuccess) {
+-            return ok(new Response<TrainType>(1, "create success", null));
++            return ok(new Response<TrainTypeResponse>(1, "create success", null));
+         } else {
+-            return ok(new Response<>(0, "train type already exist", trainType));
++            return ok(new Response<>(0, "train type already exist", TrainTypeResponse.from(trainType)));
+         }
+     }
+ 
+     @CrossOrigin(origins = "*")
+     @GetMapping(value = "/trains/{id}")
+-    public ResponseEntity<Response<TrainType>> retrieve(@PathVariable String id, @RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<TrainTypeResponse>> retrieve(@PathVariable String id, @RequestHeader HttpHeaders headers) {
+         TrainType trainType = trainService.retrieve(id, headers);
+         if (trainType == null) {
+-            return ok(new Response<TrainType>(0, "here is no TrainType with the trainType id: " + id, null));
++            return ok(new Response<TrainTypeResponse>(0, "here is no TrainType with the trainType id: " + id, null));
+         } else {
+-            return ok(new Response<>(1, "success", trainType));
++            return ok(new Response<>(1, "success", TrainTypeResponse.from(trainType)));
+         }
+     }
+ 
+@@ -76,12 +78,17 @@ public class TrainController {
+ 
+     @CrossOrigin(origins = "*")
+     @GetMapping(value = "/trains")
+-    public ResponseEntity<Response<List<TrainType>>> query(@RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<List<TrainTypeResponse>>> query(@RequestHeader HttpHeaders headers) {
+         List<TrainType> trainTypes = trainService.query(headers);
+         if (trainTypes != null && !trainTypes.isEmpty()) {
+-            return ok(new Response<>(1, "success", trainTypes));
++            return ok(new Response<>(1, "success", toTrainTypeResponses(trainTypes)));
+         } else {
+-            return ok(new Response<>(0, "no content", trainTypes));
++            return ok(new Response<>(0, "no content", toTrainTypeResponses(trainTypes)));
+         }
+     }
++
++    private static List<TrainTypeResponse> toTrainTypeResponses(List<TrainType> trainTypes) {
++        return trainTypes == null ? null
++                : trainTypes.stream().map(TrainTypeResponse::from).collect(Collectors.toList());
++    }
+ }
+diff --git a/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainTypeResponse.java b/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainTypeResponse.java
+new file mode 100644
+index 0000000..7a1778f
+--- /dev/null
++++ b/experiment/train-ticket/ts-train-service/src/main/java/train/entity/TrainTypeResponse.java
+@@ -0,0 +1,29 @@
++package train.entity;
++
++import lombok.Data;
++
++/**
++ * Response-only view of {@link TrainType}; an unset (zero) average speed is exposed as null.
++ */
++@Data
++public class TrainTypeResponse {
++
++    private String id;
++
++    private int economyClass;
++
++    private int confortClass;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.ALWAYS)
++    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the average speed is not set")
++    private Integer averageSpeed;
++
++    public static TrainTypeResponse from(TrainType trainType) {
++        TrainTypeResponse response = new TrainTypeResponse();
++        response.setId(trainType.getId());
++        response.setEconomyClass(trainType.getEconomyClass());
++        response.setConfortClass(trainType.getConfortClass());
++        response.setAverageSpeed(trainType.getAverageSpeed() == 0 ? null : trainType.getAverageSpeed());
++        return response;
++    }
++}

@@ -1,0 +1,28 @@
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/OrderInfo.java b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/OrderInfo.java
+index c60cf14..63b6b77 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/entity/OrderInfo.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/entity/OrderInfo.java
+@@ -38,6 +38,9 @@ public class OrderInfo {
+ 
+     private boolean enableStateQuery;
+ 
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Exact train number of the returned orders; no filter when absent")
++    private String trainNumber;
++
+     public OrderInfo(){
+         //Default Constructor
+     }
+diff --git a/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java b/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
+index aa67131..b9a2e3b 100644
+--- a/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
++++ b/experiment/train-ticket/ts-order-service/src/main/java/order/service/OrderServiceImpl.java
+@@ -108,6 +108,9 @@ public class OrderServiceImpl implements OrderService {
+         //1.Get all orders of the user
+         ArrayList<Order> list = orderRepository.findByAccountId(UUID.fromString(accountId));
+         OrderServiceImpl.LOGGER.info("[Order Service][Query Order][Step 1] Get Orders Number of Account: {}", list.size());
++        if (qi.getTrainNumber() != null) {
++            list.removeIf(order -> !qi.getTrainNumber().equals(order.getTrainNumber()));
++        }
+         //2.Check is these orders fit the requirement/
+         if (qi.isEnableStateQuery() || qi.isEnableBoughtDateQuery() || qi.isEnableTravelDateQuery()) {
+             ArrayList<Order> finalList = new ArrayList<>();

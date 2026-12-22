@@ -1,0 +1,87 @@
+diff --git a/experiment/train-ticket/ts-security-service/src/main/java/security/controller/SecurityController.java b/experiment/train-ticket/ts-security-service/src/main/java/security/controller/SecurityController.java
+index 5c0ba1b..50904fd 100644
+--- a/experiment/train-ticket/ts-security-service/src/main/java/security/controller/SecurityController.java
++++ b/experiment/train-ticket/ts-security-service/src/main/java/security/controller/SecurityController.java
+@@ -14,6 +14,7 @@ import security.entity.*;
+ import security.service.SecurityService;
+ 
+ import java.util.List;
++import java.util.stream.Collectors;
+ 
+ import static org.springframework.http.ResponseEntity.ok;
+ 
+@@ -36,9 +37,9 @@ public class SecurityController {
+ 
+     @CrossOrigin(origins = "*")
+     @GetMapping(path = "/securityConfigs")
+-    public ResponseEntity<Response<List<SecurityConfig>>> findAllSecurityConfig(@RequestHeader HttpHeaders headers) {
++    public ResponseEntity<Response<List<SecurityConfigListItem>>> findAllSecurityConfig(@RequestHeader HttpHeaders headers) {
+         SecurityController.LOGGER.info("[Security Service][Find All]");
+-        return ok(securityService.findAllSecurityConfig(headers));
++        return ok(toSecurityConfigListItems(securityService.findAllSecurityConfig(headers)));
+     }
+ 
+     @CrossOrigin(origins = "*")
+@@ -76,4 +77,10 @@ public class SecurityController {
+     private ResponseEntity<Response<String>> checkFallback(@PathVariable String accountId, @RequestHeader HttpHeaders headers) {
+         return ResponseEntity.ok(new Response<String>());
+     }
++
++    private static Response<List<SecurityConfigListItem>> toSecurityConfigListItems(Response<List<SecurityConfig>> result) {
++        List<SecurityConfigListItem> data = result.getData() == null ? null
++                : result.getData().stream().map(SecurityConfigListItem::from).collect(Collectors.toList());
++        return new Response<>(result.getStatus(), result.getMsg(), data);
++    }
+ }
+diff --git a/experiment/train-ticket/ts-security-service/src/main/java/security/entity/SecurityConfigListItem.java b/experiment/train-ticket/ts-security-service/src/main/java/security/entity/SecurityConfigListItem.java
+new file mode 100644
+index 0000000..29bcecb
+--- /dev/null
++++ b/experiment/train-ticket/ts-security-service/src/main/java/security/entity/SecurityConfigListItem.java
+@@ -0,0 +1,46 @@
++package security.entity;
++
++import lombok.Data;
++
++import java.util.UUID;
++
++/**
++ * Response-only element of GET /securityConfigs: {@link SecurityConfig} plus the parsed order limit.
++ */
++@Data
++public class SecurityConfigListItem {
++
++    private UUID id;
++
++    private String name;
++
++    private String value;
++
++    @io.swagger.v3.oas.annotations.media.Schema(nullable = true, description = "null when the configuration was created or modified without a description")
++    private String description;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Order limit used by the security check; present only for valid max_order_1_hour and max_order_not_use values")
++    private Integer orderLimit;
++
++    public static SecurityConfigListItem from(SecurityConfig securityConfig) {
++        SecurityConfigListItem response = new SecurityConfigListItem();
++        response.setId(securityConfig.getId());
++        response.setName(securityConfig.getName());
++        response.setValue(securityConfig.getValue());
++        response.setDescription(securityConfig.getDescription());
++        response.setOrderLimit(orderLimit(securityConfig.getName(), securityConfig.getValue()));
++        return response;
++    }
++
++    private static Integer orderLimit(String name, String value) {
++        if (!"max_order_1_hour".equals(name) && !"max_order_not_use".equals(name)) {
++            return null;
++        }
++        try {
++            return Integer.valueOf(value);
++        } catch (NumberFormatException e) {
++            return null;
++        }
++    }
++}

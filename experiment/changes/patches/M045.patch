@@ -1,0 +1,36 @@
+diff --git a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/PlainAssurance.java b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/PlainAssurance.java
+index ac3377b..9431198 100644
+--- a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/PlainAssurance.java
++++ b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/entity/PlainAssurance.java
+@@ -20,12 +20,17 @@ public class PlainAssurance implements Serializable {
+ 
+     private  int typeIndex;
+ 
+-    private String typeName;
+-
+     private double typePrice;
+ 
+     public PlainAssurance(){
+         //Default Constructor
+     }
+ 
++    /**
++     * Source compatibility only; typeName is no longer part of the model and is ignored.
++     */
++    public PlainAssurance(UUID id, UUID orderId, int typeIndex, String typeName, double typePrice) {
++        this(id, orderId, typeIndex, typePrice);
++    }
++
+ }
+diff --git a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/service/AssuranceServiceImpl.java b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/service/AssuranceServiceImpl.java
+index eecc74e..b1f473c 100644
+--- a/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/service/AssuranceServiceImpl.java
++++ b/experiment/train-ticket/ts-assurance-service/src/main/java/assurance/service/AssuranceServiceImpl.java
+@@ -119,7 +119,6 @@ public class AssuranceServiceImpl implements AssuranceService {
+                 pa.setId(a.getId());
+                 pa.setOrderId(a.getOrderId());
+                 pa.setTypeIndex(a.getType().getIndex());
+-                pa.setTypeName(a.getType().getName());
+                 pa.setTypePrice(a.getType().getPrice());
+                 result.add(pa);
+             }

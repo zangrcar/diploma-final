@@ -1,0 +1,77 @@
+diff --git a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java
+index 431d506..22b868d 100644
+--- a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java
++++ b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java
+@@ -1,6 +1,7 @@
+ package com.trainticket.controller;
+ 
+ import com.trainticket.entity.Money;
++import com.trainticket.entity.MoneyResponse;
+ import com.trainticket.entity.Payment;
+ import com.trainticket.service.PaymentService;
+ import org.springframework.beans.factory.annotation.Autowired;
+@@ -36,12 +37,17 @@ public class PaymentController {
+     }
+ 
+     @PostMapping(path = "/payment/money")
+-    public ResponseEntity<Response<Money>> addMoney(@RequestBody Payment info, @RequestHeader HttpHeaders headers) {
+-        return ok(service.addMoney(info, headers));
++    public ResponseEntity<Response<MoneyResponse>> addMoney(@RequestBody Payment info, @RequestHeader HttpHeaders headers) {
++        return ok(toMoneyResponse(service.addMoney(info, headers)));
+     }
+ 
+     @GetMapping(path = "/payment")
+     public ResponseEntity<Response<List<Payment>>> query(@RequestHeader HttpHeaders headers) {
+         return ok(service.query(headers));
+     }
++
++    private static Response<MoneyResponse> toMoneyResponse(Response<Money> result) {
++        Money data = result.getData();
++        return new Response<>(result.getStatus(), result.getMsg(), data == null ? null : MoneyResponse.from(data));
++    }
+ }
+diff --git a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/entity/MoneyResponse.java b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/entity/MoneyResponse.java
+new file mode 100644
+index 0000000..7708d82
+--- /dev/null
++++ b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/entity/MoneyResponse.java
+@@ -0,0 +1,39 @@
++package com.trainticket.entity;
++
++import lombok.Data;
++
++import java.math.BigDecimal;
++
++/**
++ * Response-only body of POST /payment/money: {@link Money} plus the numeric amount.
++ */
++@Data
++public class MoneyResponse {
++
++    private String userId;
++
++    private String money;
++
++    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
++    @io.swagger.v3.oas.annotations.media.Schema(description = "Numeric form of money; omitted when money is not a number")
++    private BigDecimal amount;
++
++    public static MoneyResponse from(Money money) {
++        MoneyResponse response = new MoneyResponse();
++        response.setUserId(money.getUserId());
++        response.setMoney(money.getMoney());
++        response.setAmount(parseAmount(money.getMoney()));
++        return response;
++    }
++
++    private static BigDecimal parseAmount(String money) {
++        if (money == null) {
++            return null;
++        }
++        try {
++            return new BigDecimal(money);
++        } catch (NumberFormatException e) {
++            return null;
++        }
++    }
++}

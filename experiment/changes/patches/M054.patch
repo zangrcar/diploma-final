@@ -1,0 +1,17 @@
+diff --git a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/ContactsRequest.java b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/ContactsRequest.java
+index 2323b68..ffd35dd 100644
+--- a/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/ContactsRequest.java
++++ b/experiment/train-ticket/ts-contacts-service/src/main/java/contacts/entity/ContactsRequest.java
+@@ -23,9 +23,9 @@ public class ContactsRequest {
+     private String name;
+ 
+     @javax.validation.constraints.Min(0)
+-    @javax.validation.constraints.Max(3)
+-    @io.swagger.v3.oas.annotations.media.Schema(allowableValues = {"0", "1", "2", "3"}, defaultValue = "0",
+-            description = "DocumentType: 0 = none, 1 = ID card, 2 = passport, 3 = other")
++    @javax.validation.constraints.Max(4)
++    @io.swagger.v3.oas.annotations.media.Schema(allowableValues = {"0", "1", "2", "3", "4"}, defaultValue = "0",
++            description = "DocumentType: 0 = none, 1 = ID card, 2 = passport, 3 = other, 4 = driving licence")
+     private int documentType;
+ 
+     private String documentNumber;

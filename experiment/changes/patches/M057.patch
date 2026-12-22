@@ -1,0 +1,48 @@
+diff --git a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java
+index 431d506..0470f25 100644
+--- a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java
++++ b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java
+@@ -41,7 +41,7 @@ public class PaymentController {
+     }
+ 
+     @GetMapping(path = "/payment")
+-    public ResponseEntity<Response<List<Payment>>> query(@RequestHeader HttpHeaders headers) {
+-        return ok(service.query(headers));
++    public ResponseEntity<Response<List<Payment>>> query(@io.swagger.v3.oas.annotations.Parameter(description = "Return only payments of this user; all payments when absent") @RequestParam(value = "userId", required = false) String userId, @RequestHeader HttpHeaders headers) {
++        return ok(userId == null ? service.query(headers) : service.queryByUserId(userId, headers));
+     }
+ }
+diff --git a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/service/PaymentService.java b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/service/PaymentService.java
+index 3a398cc..a6030ab 100644
+--- a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/service/PaymentService.java
++++ b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/service/PaymentService.java
+@@ -19,6 +19,8 @@ public interface PaymentService {
+ 
+     Response<List<Payment>> query(HttpHeaders headers);
+ 
++    Response<List<Payment>> queryByUserId(String userId, HttpHeaders headers);
++
+     void initPayment(Payment payment,HttpHeaders headers);
+ 
+ }
+diff --git a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/service/PaymentServiceImpl.java b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/service/PaymentServiceImpl.java
+index 4e561a6..c138701 100644
+--- a/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/service/PaymentServiceImpl.java
++++ b/experiment/train-ticket/ts-payment-service/src/main/java/com/trainticket/service/PaymentServiceImpl.java
+@@ -62,6 +62,16 @@ public class PaymentServiceImpl implements PaymentService{
+         }
+     }
+ 
++    @Override
++    public Response<List<Payment>> queryByUserId(String userId, HttpHeaders headers){
++        List<Payment> payments = paymentRepository.findByUserId(userId);
++        if(payments!= null && !payments.isEmpty()){
++            return new Response<>(1,"Query Success",  payments);
++        }else {
++            return new Response<>(0, "No Content", null);
++        }
++    }
++
+     @Override
+     public void initPayment(Payment payment, HttpHeaders headers){
+         Payment paymentTemp = paymentRepository.findById(payment.getId());
