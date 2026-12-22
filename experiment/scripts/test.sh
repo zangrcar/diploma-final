@@ -9,6 +9,7 @@ docker run --rm \
   -v "$PWD:/experiment:ro" \
   -v "$PWD/traces:/experiment/traces" \
   -v "$PWD/dependencies.json:/experiment/dependencies.json" \
+  -v "$PWD/results:/experiment/results" \
   -w /experiment/testing \
   tt-diploma-testing \
   python -m pytest -p no:cacheprovider "$@"
