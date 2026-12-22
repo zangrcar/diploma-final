@@ -327,3 +327,6 @@ def main():
                 restartServices(change)
                 waitForHealth()
                 restoreState()
+
+if __name__ == "__main__":
+    main()
