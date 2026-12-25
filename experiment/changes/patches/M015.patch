@@ -165,19 +165,20 @@ index ee5ffcd..cac7849 100644
          this.trip = trip;
      }
 diff --git a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
-index 61c5610..c214dc4 100644
+index 61c5610..f5c031c 100644
 --- a/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
 +++ b/experiment/train-ticket/ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java
-@@ -187,7 +187,7 @@ public class TravelServiceImpl implements TravelService {
+@@ -187,7 +187,8 @@ public class TravelServiceImpl implements TravelService {
                  gtdr.setTrip(null);
              } else {
                  gtdr.setTripResponse(tripResponse);
 -                gtdr.setTrip(repository.findByTripId(new TripId(gtdi.getTripId())));
-+                gtdr.setTrip(PublicTrip.from(repository.findByTripId(new TripId(gtdi.getTripId()))));
++                Trip storedTrip = repository.findByTripId(new TripId(gtdi.getTripId()));
++                gtdr.setTrip(storedTrip == null ? null : PublicTrip.from(storedTrip));
              }
          }
          return new Response<>(1, success, gtdr);
-@@ -382,7 +382,7 @@ public class TravelServiceImpl implements TravelService {
+@@ -382,7 +383,7 @@ public class TravelServiceImpl implements TravelService {
          ArrayList<AdminTrip> adminTrips = new ArrayList<>();
          for (Trip trip : trips) {
              AdminTrip adminTrip = new AdminTrip();

@@ -150,6 +150,9 @@ def getChangedOperations(change, diffs):
 
                 operations.update(matching)
 
+            elif finding.get("section") == "components":
+                print(f"Component finding skipped: {finding['id']}")
+
             else:
                 raise ValueError(f"Unmapped finding: {finding}")
 
@@ -304,6 +307,7 @@ def main():
     run(["bash", "scripts/health.sh"])
 
     changes = loadChanges()
+
 
     for change in changes:
         print(f"\n=== {change['id']} ===", flush=True)
