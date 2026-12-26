@@ -1,0 +1,43 @@
+{
+  "change": "M049",
+  "strategy": "B",
+  "repetition": 1,
+  "duration": 18.603646999923512,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_cancel.py::test_can_01_a",
+    "tests/test_cancel.py::test_can_01_c2",
+    "tests/test_notification.py::test_not_01_a",
+    "tests/test_notification.py::test_not_01_b",
+    "tests/test_notification.py::test_not_01_d",
+    "tests/test_notification.py::test_not_02_a",
+    "tests/test_notification.py::test_not_02_b",
+    "tests/test_notification.py::test_not_02_d",
+    "tests/test_notification.py::test_not_03_a",
+    "tests/test_notification.py::test_not_03_b",
+    "tests/test_notification.py::test_not_03_d",
+    "tests/test_notification.py::test_not_04_a",
+    "tests/test_notification.py::test_not_04_b",
+    "tests/test_notification.py::test_not_04_d",
+    "tests/test_preserve.py::test_prs_01_a",
+    "tests/test_preserve.py::test_prs_01_c"
+  ],
+  "results": {
+    "tests/test_cancel.py::test_can_01_a": "passed",
+    "tests/test_cancel.py::test_can_01_c2": "passed",
+    "tests/test_notification.py::test_not_01_a": "passed",
+    "tests/test_notification.py::test_not_01_b": "passed",
+    "tests/test_notification.py::test_not_01_d": "passed",
+    "tests/test_notification.py::test_not_02_a": "passed",
+    "tests/test_notification.py::test_not_02_b": "passed",
+    "tests/test_notification.py::test_not_02_d": "passed",
+    "tests/test_notification.py::test_not_03_a": "passed",
+    "tests/test_notification.py::test_not_03_b": "passed",
+    "tests/test_notification.py::test_not_03_d": "passed",
+    "tests/test_notification.py::test_not_04_a": "passed",
+    "tests/test_notification.py::test_not_04_b": "passed",
+    "tests/test_notification.py::test_not_04_d": "passed",
+    "tests/test_preserve.py::test_prs_01_a": "passed",
+    "tests/test_preserve.py::test_prs_01_c": "passed"
+  }
+}

@@ -1,0 +1,1 @@
+[{"id":"request-property-removed","text":"removed the request property `startStation`","level":2,"operation":"POST","operationId":"createAndModifyRoute","path":"/api/v1/routeservice/routes","section":"paths","baseSource":{"file":"/experiment/openapi/ts-route-service.json","line":1,"column":2307,"endLine":1,"endColumn":5228},"fingerprint":"75d9a9415128"}]

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="11" skipped="0" tests="18" time="0.380" timestamp="2026-12-25T21:31:52.114729+00:00" hostname="2161e2e65452"><testcase classname="tests.test_assurance" name="test_asr_01_a" time="0.009"><failure message="AssertionError: fixture creation failed: {&quot;timestamp&quot;:1798234312199,&quot;status&quot;:404,&quot;error&quot;:&quot;Not Found&quot;,&quot;message&quot;:&quot;No message available&quot;,&quot;path&quot;:&quot;/api/v1/assuranceservice/assurances/1/4cc30285-26d1-476a-92c9-87f3a97d3ce3&quot;}&#10;assert 404 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_01_a&gt;&gt;
+
+    def test_asr_01_a(mongo, request):
+&gt;       created, order_id = own_assurance(request, mongo)
+
+tests/test_assurance.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;FixtureRequest for &lt;Function test_asr_01_a&gt;&gt;
+mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+
+    def own_assurance(request, mongo):
+        """Type-1 assurance for a random order id. Returns (created assurance, order id)."""
+        order_id = str(uuid.uuid4())
+        assurance_cleanup(request, mongo, order_id)
+        response = api(S, "GET", f"{AS}/assurances/1/{order_id}")
+&gt;       assert response.json()["status"] == 1, f"fixture creation failed: {response.text}"
+E       AssertionError: fixture creation failed: {"timestamp":1798234312199,"status":404,"error":"Not Found","message":"No message available","path":"/api/v1/assuranceservice/assurances/1/4cc30285-26d1-476a-92c9-87f3a97d3ce3"}
+E       assert 404 == 1
+
+tests/test_assurance.py:28: AssertionError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_01_c" time="0.006" /><testcase classname="tests.test_assurance" name="test_asr_02_a" time="0.004"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_02_a&gt;&gt;
+
+    def test_asr_02_a(mongo, request):
+        order_id = str(uuid.uuid4())
+        assurance_cleanup(request, mongo, order_id)
+    
+        response = api(S, "GET", f"{AS}/assurances/1/{order_id}")
+    
+&gt;       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+tests/test_assurance.py:82: AssertionError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_02_c" time="0.003"><failure message="AssertionError: fixture creation failed: {&quot;timestamp&quot;:1798234312230,&quot;status&quot;:404,&quot;error&quot;:&quot;Not Found&quot;,&quot;message&quot;:&quot;No message available&quot;,&quot;path&quot;:&quot;/api/v1/assuranceservice/assurances/1/f2091461-0283-4ff9-908b-343e2a44ef49&quot;}&#10;assert 404 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_02_c&gt;&gt;
+
+    def test_asr_02_c(mongo, request):
+&gt;       _, order_id = own_assurance(request, mongo)
+
+tests/test_assurance.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;FixtureRequest for &lt;Function test_asr_02_c&gt;&gt;
+mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+
+    def own_assurance(request, mongo):
+        """Type-1 assurance for a random order id. Returns (created assurance, order id)."""
+        order_id = str(uuid.uuid4())
+        assurance_cleanup(request, mongo, order_id)
+        response = api(S, "GET", f"{AS}/assurances/1/{order_id}")
+&gt;       assert response.json()["status"] == 1, f"fixture creation failed: {response.text}"
+E       AssertionError: fixture creation failed: {"timestamp":1798234312230,"status":404,"error":"Not Found","message":"No message available","path":"/api/v1/assuranceservice/assurances/1/f2091461-0283-4ff9-908b-343e2a44ef49"}
+E       assert 404 == 1
+
+tests/test_assurance.py:28: AssertionError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_02_d" time="0.003"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_02_d&gt;&gt;
+
+    def test_asr_02_d(mongo, request):
+        order_id = str(uuid.uuid4())
+        assurance_cleanup(request, mongo, order_id)
+    
+        # typeIndex 0 is not an assurance type.
+        response = api(S, "GET", f"{AS}/assurances/0/{order_id}")
+    
+&gt;       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+tests/test_assurance.py:111: AssertionError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_03_a" time="0.003"><failure message="AssertionError: fixture creation failed: {&quot;timestamp&quot;:1798234312242,&quot;status&quot;:404,&quot;error&quot;:&quot;Not Found&quot;,&quot;message&quot;:&quot;No message available&quot;,&quot;path&quot;:&quot;/api/v1/assuranceservice/assurances/1/a8063d27-4fbb-4ad0-983e-17d9c5636aab&quot;}&#10;assert 404 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_03_a&gt;&gt;
+
+    def test_asr_03_a(mongo, request):
+&gt;       created, order_id = own_assurance(request, mongo)
+
+tests/test_assurance.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;FixtureRequest for &lt;Function test_asr_03_a&gt;&gt;
+mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+
+    def own_assurance(request, mongo):
+        """Type-1 assurance for a random order id. Returns (created assurance, order id)."""
+        order_id = str(uuid.uuid4())
+        assurance_cleanup(request, mongo, order_id)
+        response = api(S, "GET", f"{AS}/assurances/1/{order_id}")
+&gt;       assert response.json()["status"] == 1, f"fixture creation failed: {response.text}"
+E       AssertionError: fixture creation failed: {"timestamp":1798234312242,"status":404,"error":"Not Found","message":"No message available","path":"/api/v1/assuranceservice/assurances/1/a8063d27-4fbb-4ad0-983e-17d9c5636aab"}
+E       assert 404 == 1
+
+tests/test_assurance.py:28: AssertionError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_03_c" time="0.004" /><testcase classname="tests.test_assurance" name="test_asr_03_d" time="0.003"><failure message="AssertionError: fixture creation failed: {&quot;timestamp&quot;:1798234312252,&quot;status&quot;:404,&quot;error&quot;:&quot;Not Found&quot;,&quot;message&quot;:&quot;No message available&quot;,&quot;path&quot;:&quot;/api/v1/assuranceservice/assurances/1/c3bf4418-724f-4e4d-bb74-63232127e5f4&quot;}&#10;assert 404 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_03_d&gt;&gt;
+
+    def test_asr_03_d(mongo, request):
+&gt;       created, order_id = own_assurance(request, mongo)
+
+tests/test_assurance.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;FixtureRequest for &lt;Function test_asr_03_d&gt;&gt;
+mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+
+    def own_assurance(request, mongo):
+        """Type-1 assurance for a random order id. Returns (created assurance, order id)."""
+        order_id = str(uuid.uuid4())
+        assurance_cleanup(request, mongo, order_id)
+        response = api(S, "GET", f"{AS}/assurances/1/{order_id}")
+&gt;       assert response.json()["status"] == 1, f"fixture creation failed: {response.text}"
+E       AssertionError: fixture creation failed: {"timestamp":1798234312252,"status":404,"error":"Not Found","message":"No message available","path":"/api/v1/assuranceservice/assurances/1/c3bf4418-724f-4e4d-bb74-63232127e5f4"}
+E       assert 404 == 1
+
+tests/test_assurance.py:28: AssertionError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_04_a" time="0.002" /><testcase classname="tests.test_assurance" name="test_asr_05_a" time="0.003"><failure message="AssertionError: fixture creation failed: {&quot;timestamp&quot;:1798234312260,&quot;status&quot;:404,&quot;error&quot;:&quot;Not Found&quot;,&quot;message&quot;:&quot;No message available&quot;,&quot;path&quot;:&quot;/api/v1/assuranceservice/assurances/1/3951cdb1-0966-44c5-8c33-234de6894eca&quot;}&#10;assert 404 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_05_a&gt;&gt;
+
+    def test_asr_05_a(mongo, request):
+&gt;       _, order_id = own_assurance(request, mongo)
+
+tests/test_assurance.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;FixtureRequest for &lt;Function test_asr_05_a&gt;&gt;
+mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+
+    def own_assurance(request, mongo):
+        """Type-1 assurance for a random order id. Returns (created assurance, order id)."""
+        order_id = str(uuid.uuid4())
+        assurance_cleanup(request, mongo, order_id)
+        response = api(S, "GET", f"{AS}/assurances/1/{order_id}")
+&gt;       assert response.json()["status"] == 1, f"fixture creation failed: {response.text}"
+E       AssertionError: fixture creation failed: {"timestamp":1798234312260,"status":404,"error":"Not Found","message":"No message available","path":"/api/v1/assuranceservice/assurances/1/3951cdb1-0966-44c5-8c33-234de6894eca"}
+E       assert 404 == 1
+
+tests/test_assurance.py:28: AssertionError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_05_c" time="0.004" /><testcase classname="tests.test_assurance" name="test_asr_06_a" time="0.006"><failure message="AssertionError: fixture creation failed: {&quot;timestamp&quot;:1798234312273,&quot;status&quot;:404,&quot;error&quot;:&quot;Not Found&quot;,&quot;message&quot;:&quot;No message available&quot;,&quot;path&quot;:&quot;/api/v1/assuranceservice/assurances/1/a0d50436-14a6-4abe-abfe-ce5f0dda9a54&quot;}&#10;assert 404 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_06_a&gt;&gt;
+
+    def test_asr_06_a(mongo, request):
+&gt;       created, order_id = own_assurance(request, mongo)
+
+tests/test_assurance.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;FixtureRequest for &lt;Function test_asr_06_a&gt;&gt;
+mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+
+    def own_assurance(request, mongo):
+        """Type-1 assurance for a random order id. Returns (created assurance, order id)."""
+        order_id = str(uuid.uuid4())
+        assurance_cleanup(request, mongo, order_id)
+        response = api(S, "GET", f"{AS}/assurances/1/{order_id}")
+&gt;       assert response.json()["status"] == 1, f"fixture creation failed: {response.text}"
+E       AssertionError: fixture creation failed: {"timestamp":1798234312273,"status":404,"error":"Not Found","message":"No message available","path":"/api/v1/assuranceservice/assurances/1/a0d50436-14a6-4abe-abfe-ce5f0dda9a54"}
+E       assert 404 == 1
+
+tests/test_assurance.py:28: AssertionError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_06_c" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_07_a" time="0.003"><failure message="AssertionError: fixture creation failed: {&quot;timestamp&quot;:1798234312283,&quot;status&quot;:404,&quot;error&quot;:&quot;Not Found&quot;,&quot;message&quot;:&quot;No message available&quot;,&quot;path&quot;:&quot;/api/v1/assuranceservice/assurances/1/3c0868f1-2647-45dd-a1e9-559f4a835914&quot;}&#10;assert 404 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_07_a&gt;&gt;
+
+    def test_asr_07_a(mongo, request):
+&gt;       created, order_id = own_assurance(request, mongo)
+
+tests/test_assurance.py:239: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;FixtureRequest for &lt;Function test_asr_07_a&gt;&gt;
+mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+
+    def own_assurance(request, mongo):
+        """Type-1 assurance for a random order id. Returns (created assurance, order id)."""
+        order_id = str(uuid.uuid4())
+        assurance_cleanup(request, mongo, order_id)
+        response = api(S, "GET", f"{AS}/assurances/1/{order_id}")
+&gt;       assert response.json()["status"] == 1, f"fixture creation failed: {response.text}"
+E       AssertionError: fixture creation failed: {"timestamp":1798234312283,"status":404,"error":"Not Found","message":"No message available","path":"/api/v1/assuranceservice/assurances/1/3c0868f1-2647-45dd-a1e9-559f4a835914"}
+E       assert 404 == 1
+
+tests/test_assurance.py:28: AssertionError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_07_c" time="0.004" /><testcase classname="tests.test_assurance" name="test_asr_08_a" time="0.003"><failure message="AssertionError: fixture creation failed: {&quot;timestamp&quot;:1798234312292,&quot;status&quot;:404,&quot;error&quot;:&quot;Not Found&quot;,&quot;message&quot;:&quot;No message available&quot;,&quot;path&quot;:&quot;/api/v1/assuranceservice/assurances/1/64aeec08-c921-4661-8e52-9b26e4bd72bf&quot;}&#10;assert 404 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_08_a&gt;&gt;
+
+    def test_asr_08_a(mongo, request):
+&gt;       created, order_id = own_assurance(request, mongo)
+
+tests/test_assurance.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;FixtureRequest for &lt;Function test_asr_08_a&gt;&gt;
+mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+
+    def own_assurance(request, mongo):
+        """Type-1 assurance for a random order id. Returns (created assurance, order id)."""
+        order_id = str(uuid.uuid4())
+        assurance_cleanup(request, mongo, order_id)
+        response = api(S, "GET", f"{AS}/assurances/1/{order_id}")
+&gt;       assert response.json()["status"] == 1, f"fixture creation failed: {response.text}"
+E       AssertionError: fixture creation failed: {"timestamp":1798234312292,"status":404,"error":"Not Found","message":"No message available","path":"/api/v1/assuranceservice/assurances/1/64aeec08-c921-4661-8e52-9b26e4bd72bf"}
+E       assert 404 == 1
+
+tests/test_assurance.py:28: AssertionError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_08_c" time="0.003" /><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.193"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff99490e00&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_a&gt;&gt;
+
+    def test_prs_01_a(mongo, request):
+        t = tag("PRS-01-A")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t)
+    
+        response = api(S, "POST", PRS, {**reservation(person, net), "seatType": 2, "assurance": 1, **NEUTRAL})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_preserve.py:61: AssertionError</failure></testcase></testsuite></testsuites>

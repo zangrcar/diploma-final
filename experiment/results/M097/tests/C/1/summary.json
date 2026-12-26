@@ -1,0 +1,25 @@
+{
+  "change": "M097",
+  "strategy": "C",
+  "repetition": 1,
+  "duration": 1.570039291982539,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_order.py::test_ord_04_a",
+    "tests/test_order.py::test_ord_04_d",
+    "tests/test_preserve.py::test_prs_01_a",
+    "tests/test_preserve.py::test_prs_01_c",
+    "tests/test_travel.py::test_trv_07_a",
+    "tests/test_travel.py::test_trv_07_b",
+    "tests/test_travel.py::test_trv_08_a"
+  ],
+  "results": {
+    "tests/test_order.py::test_ord_04_a": "passed",
+    "tests/test_order.py::test_ord_04_d": "passed",
+    "tests/test_preserve.py::test_prs_01_a": "passed",
+    "tests/test_preserve.py::test_prs_01_c": "passed",
+    "tests/test_travel.py::test_trv_07_a": "passed",
+    "tests/test_travel.py::test_trv_07_b": "passed",
+    "tests/test_travel.py::test_trv_08_a": "passed"
+  }
+}

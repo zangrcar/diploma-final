@@ -1,0 +1,29 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________________________________ test_sta_06_a _________________________________
+
+    def test_sta_06_a():
+        response = api(S, "GET", ST + "/name/nanjing")
+    
+>       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+tests/test_station.py:229: AssertionError
+________________________________ test_sta_06_c _________________________________
+
+    def test_sta_06_c():
+        station_id = tag("STA-06-C") + "unknown"
+    
+        response = api(S, "GET", f"{ST}/name/{station_id}")
+    
+>       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+tests/test_station.py:242: AssertionError
+------- generated xml file: /experiment/results/M009/tests/C/2/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_station.py::test_sta_06_a - assert 404 == 200
+FAILED tests/test_station.py::test_sta_06_c - assert 404 == 200
+2 failed in 0.09s

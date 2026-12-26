@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.089" timestamp="2026-12-25T21:08:17.470700+00:00" hostname="ee8605e00c2e"><testcase classname="tests.test_station" name="test_sta_06_a" time="0.004"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">def test_sta_06_a():
+        response = api(S, "GET", ST + "/name/nanjing")
+    
+&gt;       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+tests/test_station.py:229: AssertionError</failure></testcase><testcase classname="tests.test_station" name="test_sta_06_c" time="0.002"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">def test_sta_06_c():
+        station_id = tag("STA-06-C") + "unknown"
+    
+        response = api(S, "GET", f"{ST}/name/{station_id}")
+    
+&gt;       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+tests/test_station.py:242: AssertionError</failure></testcase></testsuite></testsuites>

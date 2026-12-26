@@ -1,0 +1,13 @@
+{
+  "change": "M095",
+  "strategy": "C",
+  "repetition": 3,
+  "duration": 0.48076383292209357,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_assurance.py::test_asr_04_a"
+  ],
+  "results": {
+    "tests/test_assurance.py::test_asr_04_a": "passed"
+  }
+}

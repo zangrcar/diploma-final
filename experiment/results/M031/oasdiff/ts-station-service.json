@@ -1,0 +1,1 @@
+[{"id":"endpoint-added","text":"endpoint added","level":1,"operation":"PUT","operationId":"updateStayTime","path":"/api/v1/stationservice/stations/{stationId}/stay-time","section":"paths","revisionSource":{"file":"/experiment/results/M031/openapi/ts-station-service.json","line":1,"column":1509,"endLine":1,"endColumn":6834},"fingerprint":"ab7ab45f1718"}]

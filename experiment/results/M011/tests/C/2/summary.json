@@ -1,0 +1,15 @@
+{
+  "change": "M011",
+  "strategy": "C",
+  "repetition": 2,
+  "duration": 0.974107209010981,
+  "exit_code": 1,
+  "selected": [
+    "tests/test_assurance.py::test_asr_05_a",
+    "tests/test_assurance.py::test_asr_05_c"
+  ],
+  "results": {
+    "tests/test_assurance.py::test_asr_05_a": "failed",
+    "tests/test_assurance.py::test_asr_05_c": "failed"
+  }
+}

@@ -1,0 +1,36 @@
+.....................................................................F.. [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+........................................................................ [100%]
+=================================== FAILURES ===================================
+________________________________ test_ipy_03_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff7ca77f60>
+request = <FixtureRequest for <Function test_ipy_03_a>>
+
+    def test_ipy_03_a(mongo, request):
+        person = Person(request, mongo, tag("IPY-03-A"), contact=False)
+        person.wallet(100)
+        order_id = str(uuid.uuid4())
+        setup = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": order_id, "tripId": "G1234",
+                                                    "price": "12.5"})
+        assert setup.json()["status"] == 1, setup.text
+    
+        response = api(S, "GET", IP + "/payment")
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        mine = [(x.get("userId"), x.get("price"), x.get("type"))
+                for x in response.json()["data"] if x.get("orderId") == order_id]
+>       assert mine == [(person.id, "12.5", "E")]
+E       AssertionError: assert [('23d9f5cc-1... '12.5', 'D')] == [('23d9f5cc-1... '12.5', 'E')]
+E         
+E         At index 0 diff: ('23d9f5cc-1719-4988-b42c-c2e674cb342a', '12.5', 'D') != ('23d9f5cc-1719-4988-b42c-c2e674cb342a', '12.5', 'E')
+E         Use -v to get more diff
+
+tests/test_inside_payment.py:163: AssertionError
+------- generated xml file: /experiment/results/M008/tests/A/2/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_inside_payment.py::test_ipy_03_a - AssertionError: assert [...
+1 failed, 287 passed in 19.74s

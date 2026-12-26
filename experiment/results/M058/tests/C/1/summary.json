@@ -1,0 +1,13 @@
+{
+  "change": "M058",
+  "strategy": "C",
+  "repetition": 1,
+  "duration": 0.4641946670599282,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_station.py::test_sta_01_a"
+  ],
+  "results": {
+    "tests/test_station.py::test_sta_01_a": "passed"
+  }
+}

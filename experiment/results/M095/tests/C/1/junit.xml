@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.073" timestamp="2026-12-26T00:33:08.264387+00:00" hostname="05f26a3c2922"><testcase classname="tests.test_assurance" name="test_asr_04_a" time="0.004" /></testsuite></testsuites>

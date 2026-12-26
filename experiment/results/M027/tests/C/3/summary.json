@@ -1,0 +1,17 @@
+{
+  "change": "M027",
+  "strategy": "C",
+  "repetition": 3,
+  "duration": 0.9550515410955995,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_user.py::test_usr_02_a",
+    "tests/test_user.py::test_usr_02_b",
+    "tests/test_user.py::test_usr_02_c"
+  ],
+  "results": {
+    "tests/test_user.py::test_usr_02_a": "passed",
+    "tests/test_user.py::test_usr_02_b": "passed",
+    "tests/test_user.py::test_usr_02_c": "passed"
+  }
+}

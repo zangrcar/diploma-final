@@ -1,0 +1,13 @@
+{
+  "change": "M096",
+  "strategy": "C",
+  "repetition": 1,
+  "duration": 0.9914296249626204,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_inside_payment.py::test_ipy_07_a"
+  ],
+  "results": {
+    "tests/test_inside_payment.py::test_ipy_07_a": "passed"
+  }
+}

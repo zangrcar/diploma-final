@@ -1,0 +1,1 @@
+[{"id":"request-property-removed","text":"removed the request property `description`","level":2,"operation":"PUT","operationId":"updateConfig","path":"/api/v1/configservice/configs","section":"paths","baseSource":{"file":"/experiment/openapi/ts-config-service.json","line":1,"column":2717,"endLine":1,"endColumn":5152},"fingerprint":"1fb7b2043c86"}]

@@ -1,0 +1,163 @@
+..F..F.....F...F..                                                       [100%]
+=================================== FAILURES ===================================
+________________________________ test_asr_02_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff99620e00>
+request = <FixtureRequest for <Function test_asr_02_a>>
+
+    def test_asr_02_a(mongo, request):
+        order_id = str(uuid.uuid4())
+        assurance_cleanup(request, mongo, order_id)
+    
+        response = api(S, "GET", f"{AS}/assurances/1/{order_id}")
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_assurance.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...onseAssurance', 'components': {'schemas': {'Assurance': {'properties': {'id'...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'data': {'id': 'dd405b95-50ed-4e86-bd08-17dac83c47ee', 'type': 'TRAFFIC_ACCIDENT'}, 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = <ValidationError: "{'id': 'dd405b95-50ed-4e86-bd08-17dac83c47ee', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas">
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: {'id': 'dd405b95-50ed-4e86-bd08-17dac83c47ee', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Assurance'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': 'dd405b95-50ed-4e86-bd08-17dac83c47ee',
+E                'type': 'TRAFFIC_ACCIDENT'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+________________________________ test_asr_03_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff99620e00>
+request = <FixtureRequest for <Function test_asr_03_a>>
+
+    def test_asr_03_a(mongo, request):
+        created, order_id = own_assurance(request, mongo)
+    
+        # Only one type exists, so an actual type change is not observable.
+        response = api(S, "PATCH", f"{AS}/assurances/{created['id']}/{order_id}/1")
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_assurance.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...onseAssurance', 'components': {'schemas': {'Assurance': {'properties': {'id'...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'data': {'id': '925e4dad-ab0c-4ed5-b9e1-494e12142f6a', 'type': 'TRAFFIC_ACCIDENT'}, 'msg': 'Modify Success', 'status': 1},)
+kwargs = {}
+error = <ValidationError: "{'id': '925e4dad-ab0c-4ed5-b9e1-494e12142f6a', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas">
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: {'id': '925e4dad-ab0c-4ed5-b9e1-494e12142f6a', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Assurance'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': '925e4dad-ab0c-4ed5-b9e1-494e12142f6a',
+E                'type': 'TRAFFIC_ACCIDENT'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+________________________________ test_asr_06_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff99620e00>
+request = <FixtureRequest for <Function test_asr_06_a>>
+
+    def test_asr_06_a(mongo, request):
+        created, order_id = own_assurance(request, mongo)
+    
+        response = api(S, "GET", f"{AS}/assurances/assuranceid/{created['id']}")
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_assurance.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...onseAssurance', 'components': {'schemas': {'Assurance': {'properties': {'id'...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'data': {'id': '1528e341-a7f0-45e5-a942-efe4fd24ff74', 'type': 'TRAFFIC_ACCIDENT'}, 'msg': 'Find Assurace Success', 'status': 1},)
+kwargs = {}
+error = <ValidationError: "{'id': '1528e341-a7f0-45e5-a942-efe4fd24ff74', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas">
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: {'id': '1528e341-a7f0-45e5-a942-efe4fd24ff74', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Assurance'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': '1528e341-a7f0-45e5-a942-efe4fd24ff74',
+E                'type': 'TRAFFIC_ACCIDENT'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+________________________________ test_asr_08_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff99620e00>
+request = <FixtureRequest for <Function test_asr_08_a>>
+
+    def test_asr_08_a(mongo, request):
+        created, order_id = own_assurance(request, mongo)
+    
+        response = api(S, "GET", f"{AS}/assurance/orderid/{order_id}")
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_assurance.py:272: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...onseAssurance', 'components': {'schemas': {'Assurance': {'properties': {'id'...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'data': {'id': 'bc4da001-373a-46e8-a278-43962b3b56e7', 'type': 'TRAFFIC_ACCIDENT'}, 'msg': 'Find Assurace Success', 'status': 1},)
+kwargs = {}
+error = <ValidationError: "{'id': 'bc4da001-373a-46e8-a278-43962b3b56e7', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas">
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: {'id': 'bc4da001-373a-46e8-a278-43962b3b56e7', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Assurance'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': 'bc4da001-373a-46e8-a278-43962b3b56e7',
+E                'type': 'TRAFFIC_ACCIDENT'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+------- generated xml file: /experiment/results/M014/tests/B/3/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_assurance.py::test_asr_02_a - jsonschema.exceptions.Validat...
+FAILED tests/test_assurance.py::test_asr_03_a - jsonschema.exceptions.Validat...
+FAILED tests/test_assurance.py::test_asr_06_a - jsonschema.exceptions.Validat...
+FAILED tests/test_assurance.py::test_asr_08_a - jsonschema.exceptions.Validat...
+4 failed, 14 passed in 0.36s

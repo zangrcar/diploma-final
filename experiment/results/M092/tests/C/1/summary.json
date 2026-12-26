@@ -1,0 +1,21 @@
+{
+  "change": "M092",
+  "strategy": "C",
+  "repetition": 1,
+  "duration": 1.0077329999767244,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_inside_payment.py::test_ipy_01_a",
+    "tests/test_inside_payment.py::test_ipy_01_c",
+    "tests/test_inside_payment.py::test_ipy_01_e",
+    "tests/test_inside_payment.py::test_ipy_01_f",
+    "tests/test_inside_payment.py::test_ipy_01_g"
+  ],
+  "results": {
+    "tests/test_inside_payment.py::test_ipy_01_a": "passed",
+    "tests/test_inside_payment.py::test_ipy_01_c": "passed",
+    "tests/test_inside_payment.py::test_ipy_01_e": "passed",
+    "tests/test_inside_payment.py::test_ipy_01_f": "passed",
+    "tests/test_inside_payment.py::test_ipy_01_g": "passed"
+  }
+}

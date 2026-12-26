@@ -1,0 +1,21 @@
+{
+  "change": "M006",
+  "strategy": "C",
+  "repetition": 3,
+  "duration": 1.1550655839964747,
+  "exit_code": 1,
+  "selected": [
+    "tests/test_travel.py::test_trv_07_a",
+    "tests/test_travel.py::test_trv_07_b",
+    "tests/test_travel.py::test_trv_07_d",
+    "tests/test_travel.py::test_trv_07_e",
+    "tests/test_travel.py::test_trv_07_f"
+  ],
+  "results": {
+    "tests/test_travel.py::test_trv_07_a": "failed",
+    "tests/test_travel.py::test_trv_07_b": "failed",
+    "tests/test_travel.py::test_trv_07_d": "failed",
+    "tests/test_travel.py::test_trv_07_e": "failed",
+    "tests/test_travel.py::test_trv_07_f": "failed"
+  }
+}

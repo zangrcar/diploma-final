@@ -1,0 +1,13 @@
+{
+  "change": "M057",
+  "strategy": "C",
+  "repetition": 2,
+  "duration": 0.9654984170338139,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_payment.py::test_pay_01_a"
+  ],
+  "results": {
+    "tests/test_payment.py::test_pay_01_a": "passed"
+  }
+}

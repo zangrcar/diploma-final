@@ -1,0 +1,1 @@
+[{"id":"request-property-became-optional","text":"the request property `travelDate` became optional","level":1,"operation":"POST","operationId":"getTripAllDetailInfo","path":"/api/v1/travelservice/trip_detail","section":"paths","baseSource":{"file":"/experiment/openapi/ts-travel-service.json","line":1,"column":9168},"fingerprint":"59c76319be06"}]

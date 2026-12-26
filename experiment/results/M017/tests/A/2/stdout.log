@@ -1,0 +1,70 @@
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................F.FF............................................ [ 75%]
+........................................................................ [100%]
+=================================== FAILURES ===================================
+________________________________ test_prs_01_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff8d6ebf60>
+request = <FixtureRequest for <Function test_prs_01_a>>
+
+    def test_prs_01_a(mongo, request):
+        t = tag("PRS-01-A")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t)
+    
+        response = api(S, "POST", PRS, {**reservation(person, net), "seatType": 2, "assurance": 1, **NEUTRAL})
+    
+>       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = <Response [400]>.status_code
+
+tests/test_preserve.py:59: AssertionError
+________________________________ test_prs_01_d _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff8d6ebf60>
+request = <FixtureRequest for <Function test_prs_01_d>>
+
+    def test_prs_01_d(mongo, request):
+        t = tag("PRS-01-D")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t)
+        # The account already holds 2 valid orders bought hours ago; the valid-order limit is lowered to 1.
+        old = ms(dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5))
+        for seat in ("1", "2"):
+            person.order("order", "G1234", status=0, seatNumber=seat, boughtDate=old)
+        security_limits(request, mongo, valid=1)
+    
+        response = api(S, "POST", PRS, {**reservation(person, net), "seatType": 2, "assurance": 1, **NEUTRAL})
+    
+>       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = <Response [400]>.status_code
+
+tests/test_preserve.py:126: AssertionError
+________________________________ test_prs_01_e _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff8d6ebf60>
+request = <FixtureRequest for <Function test_prs_01_e>>
+
+    def test_prs_01_e(mongo, request):
+        t = tag("PRS-01-E")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t, contact=False)
+        reservation_body = {"accountId": person.id, "contactsId": str(uuid.uuid4()), "tripId": net.trip_id,
+                            "date": TRAVEL_MS, "from": net.names[0], "to": net.names[-1], "seatType": 2,
+                            "assurance": 1, **NEUTRAL}
+    
+        response = api(S, "POST", PRS, reservation_body)
+    
+>       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = <Response [400]>.status_code
+
+tests/test_preserve.py:147: AssertionError
+------- generated xml file: /experiment/results/M017/tests/A/2/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_preserve.py::test_prs_01_a - assert 400 == 200
+FAILED tests/test_preserve.py::test_prs_01_d - assert 400 == 200
+FAILED tests/test_preserve.py::test_prs_01_e - assert 400 == 200
+3 failed, 285 passed in 19.59s

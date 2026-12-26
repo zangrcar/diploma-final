@@ -1,0 +1,94 @@
+...........F..FF....                                                     [100%]
+=================================== FAILURES ===================================
+________________________________ test_ipy_03_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff81ab6700>
+request = <FixtureRequest for <Function test_ipy_03_a>>
+
+    def test_ipy_03_a(mongo, request):
+        person = Person(request, mongo, tag("IPY-03-A"), contact=False)
+        person.wallet(100)
+        order_id = str(uuid.uuid4())
+        setup = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": order_id, "tripId": "G1234",
+                                                    "price": "12.5"})
+        assert setup.json()["status"] == 1, setup.text
+    
+        response = api(S, "GET", IP + "/payment")
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_inside_payment.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...seListPayment', 'components': {'schemas': {'AccountInfo': {'properties': {'m...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'data': [{'id': '5ad7750ba68b49c0a8c035276b321701', 'orderId': '5ad7750b-a68b-49c0-a8c0-32776b067702', 'price': '100...8493d-3faa-439b-9600-fdffba05ad0f', 'price': '12.5', 'type': 'I', ...}], 'msg': 'Query Payment Success', 'status': 1},)
+kwargs = {}, error = <ValidationError: "'I' is not one of ['P', 'D', 'O', 'E']">
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: 'I' is not one of ['P', 'D', 'O', 'E']
+E           
+E           Failed validating 'enum' in schema['properties']['data']['items']['properties']['type']:
+E               {'type': 'string', 'enum': ['P', 'D', 'O', 'E']}
+E           
+E           On instance['data'][1]['type']:
+E               'I'
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+________________________________ test_ipy_06_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff81ab6700>
+request = <FixtureRequest for <Function test_ipy_06_a>>
+
+    def test_ipy_06_a(mongo, request):
+        person = Person(request, mongo, tag("IPY-06-A"), contact=False)
+        person.wallet(100)
+        order_id = str(uuid.uuid4())
+    
+        response = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": order_id, "tripId": "G1234",
+                                                       "price": "30"})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+>       assert inside_payments(mongo, person.id) == [(order_id, "30", "E")]
+E       AssertionError: assert [('1fae12dd-4...', '30', 'I')] == [('1fae12dd-4...', '30', 'E')]
+E         
+E         At index 0 diff: ('1fae12dd-485e-4edb-bfd9-ceff91e89996', '30', 'I') != ('1fae12dd-485e-4edb-bfd9-ceff91e89996', '30', 'E')
+E         Use -v to get more diff
+
+tests/test_inside_payment.py:212: AssertionError
+________________________________ test_ipy_06_b _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff81ab6700>
+request = <FixtureRequest for <Function test_ipy_06_b>>
+
+    def test_ipy_06_b(mongo, request):
+        person = Person(request, mongo, tag("IPY-06-B"), contact=False)
+        person.wallet(100)
+        order_id = str(uuid.uuid4())
+    
+        # tripId is not used by payDifference().
+        response = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": order_id, "price": "30"})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+>       assert inside_payments(mongo, person.id) == [(order_id, "30", "E")]
+E       AssertionError: assert [('5b13464f-d...', '30', 'I')] == [('5b13464f-d...', '30', 'E')]
+E         
+E         At index 0 diff: ('5b13464f-de07-4701-a037-e146491c52b0', '30', 'I') != ('5b13464f-de07-4701-a037-e146491c52b0', '30', 'E')
+E         Use -v to get more diff
+
+tests/test_inside_payment.py:229: AssertionError
+------- generated xml file: /experiment/results/M088/tests/B/3/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_inside_payment.py::test_ipy_03_a - jsonschema.exceptions.Va...
+FAILED tests/test_inside_payment.py::test_ipy_06_a - AssertionError: assert [...
+FAILED tests/test_inside_payment.py::test_ipy_06_b - AssertionError: assert [...
+3 failed, 17 passed in 0.37s

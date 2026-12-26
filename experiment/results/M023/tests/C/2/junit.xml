@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="5" time="0.151" timestamp="2026-12-25T21:41:46.298285+00:00" hostname="966103a26baa"><testcase classname="tests.test_inside_payment" name="test_ipy_03_a" time="0.021"><failure message="AssertionError: {&quot;timestamp&quot;:1798234906380,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.http.converter.HttpMessageNotReadableException&quot;,&quot;message&quot;:&quot;JSON parse error: Expected a JSON number; nested exception is com.fasterxml.jackson.databind.JsonMappingException: Expected a JSON number\n at [Source: java.io.PushbackInputStream@31b5c16d; line: 1, column: 131] (through reference chain: inside_payment.entity.PaymentDifferenceInfo[\&quot;price\&quot;])&quot;,&quot;path&quot;:&quot;/api/v1/inside_pay_service/inside_payment/difference&quot;}&#10;assert 400 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffa8723a60&gt;
+request = &lt;FixtureRequest for &lt;Function test_ipy_03_a&gt;&gt;
+
+    def test_ipy_03_a(mongo, request):
+        person = Person(request, mongo, tag("IPY-03-A"), contact=False)
+        person.wallet(100)
+        order_id = str(uuid.uuid4())
+        setup = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": order_id, "tripId": "G1234",
+                                                    "price": "12.5"})
+&gt;       assert setup.json()["status"] == 1, setup.text
+E       AssertionError: {"timestamp":1798234906380,"status":400,"error":"Bad Request","exception":"org.springframework.http.converter.HttpMessageNotReadableException","message":"JSON parse error: Expected a JSON number; nested exception is com.fasterxml.jackson.databind.JsonMappingException: Expected a JSON number\n at [Source: java.io.PushbackInputStream@31b5c16d; line: 1, column: 131] (through reference chain: inside_payment.entity.PaymentDifferenceInfo[\"price\"])","path":"/api/v1/inside_pay_service/inside_payment/difference"}
+E       assert 400 == 1
+
+tests/test_inside_payment.py:154: AssertionError</failure></testcase><testcase classname="tests.test_inside_payment" name="test_ipy_06_a" time="0.009"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffa8723a60&gt;
+request = &lt;FixtureRequest for &lt;Function test_ipy_06_a&gt;&gt;
+
+    def test_ipy_06_a(mongo, request):
+        person = Person(request, mongo, tag("IPY-06-A"), contact=False)
+        person.wallet(100)
+        order_id = str(uuid.uuid4())
+    
+        response = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": order_id, "tripId": "G1234",
+                                                       "price": "30"})
+    
+&gt;       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400]&gt;.status_code
+
+tests/test_inside_payment.py:209: AssertionError</failure></testcase><testcase classname="tests.test_inside_payment" name="test_ipy_06_b" time="0.008"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffa8723a60&gt;
+request = &lt;FixtureRequest for &lt;Function test_ipy_06_b&gt;&gt;
+
+    def test_ipy_06_b(mongo, request):
+        person = Person(request, mongo, tag("IPY-06-B"), contact=False)
+        person.wallet(100)
+        order_id = str(uuid.uuid4())
+    
+        # tripId is not used by payDifference().
+        response = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": order_id, "price": "30"})
+    
+&gt;       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400]&gt;.status_code
+
+tests/test_inside_payment.py:226: AssertionError</failure></testcase><testcase classname="tests.test_inside_payment" name="test_ipy_06_g" time="0.009" /><testcase classname="tests.test_inside_payment" name="test_ipy_07_a" time="0.011"><failure message="AssertionError: {&quot;timestamp&quot;:1798234906441,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.http.converter.HttpMessageNotReadableException&quot;,&quot;message&quot;:&quot;JSON parse error: Expected a JSON number; nested exception is com.fasterxml.jackson.databind.JsonMappingException: Expected a JSON number\n at [Source: java.io.PushbackInputStream@2ecc5271; line: 1, column: 112] (through reference chain: inside_payment.entity.PaymentDifferenceInfo[\&quot;price\&quot;])&quot;,&quot;path&quot;:&quot;/api/v1/inside_pay_service/inside_payment/difference&quot;}&#10;assert 400 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffa8723a60&gt;
+request = &lt;FixtureRequest for &lt;Function test_ipy_07_a&gt;&gt;
+
+    def test_ipy_07_a(mongo, request):
+        person = Person(request, mongo, tag("IPY-07-A"), contact=False)
+        person.wallet(500)
+        deposit = api(S, "GET", f"{IP}/{person.id}/250")
+        assert deposit.json()["status"] == 1, deposit.text
+        difference = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": str(uuid.uuid4()),
+                                                         "price": "100"})
+&gt;       assert difference.json()["status"] == 1, difference.text
+E       AssertionError: {"timestamp":1798234906441,"status":400,"error":"Bad Request","exception":"org.springframework.http.converter.HttpMessageNotReadableException","message":"JSON parse error: Expected a JSON number; nested exception is com.fasterxml.jackson.databind.JsonMappingException: Expected a JSON number\n at [Source: java.io.PushbackInputStream@2ecc5271; line: 1, column: 112] (through reference chain: inside_payment.entity.PaymentDifferenceInfo[\"price\"])","path":"/api/v1/inside_pay_service/inside_payment/difference"}
+E       assert 400 == 1
+
+tests/test_inside_payment.py:258: AssertionError</failure></testcase></testsuite></testsuites>

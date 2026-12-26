@@ -1,0 +1,48 @@
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+________________________________ test_cfg_02_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffaaf5dc60>
+request = <FixtureRequest for <Function test_cfg_02_a>>
+
+    def test_cfg_02_a(mongo, request):
+        config = own_config(request, mongo, tag("CFG-02-A"))
+    
+        response = api(S, "PUT", CF, {**config, "value": "0.75", "description": "tcl4 fixture v2"})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+>       assert fields(response.json()["data"]) == (config["name"], "0.75", "tcl4 fixture v2")
+E       AssertionError: assert ('t4cfg02a1c5...tcl4 fixture') == ('t4cfg02a1c5...4 fixture v2')
+E         
+E         At index 2 diff: 'tcl4 fixture' != 'tcl4 fixture v2'
+E         Use -v to get more diff
+
+tests/test_config.py:61: AssertionError
+________________________________ test_cfg_02_b _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffaaf5dc60>
+request = <FixtureRequest for <Function test_cfg_02_b>>
+
+    def test_cfg_02_b(mongo, request):
+        config = own_config(request, mongo, tag("CFG-02-B"))
+    
+        # value omitted: default "".
+        response = api(S, "PUT", CF, {"name": config["name"]})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+>       assert fields(response.json()["data"]) == (config["name"], "", None)
+E       AssertionError: assert ('t4cfg02b720...tcl4 fixture') == ('t4cfg02b720...fg', '', None)
+E         
+E         At index 2 diff: 'tcl4 fixture' != None
+E         Use -v to get more diff
+
+tests/test_config.py:76: AssertionError
+------- generated xml file: /experiment/results/M094/tests/C/2/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_config.py::test_cfg_02_a - AssertionError: assert ('t4cfg02...
+FAILED tests/test_config.py::test_cfg_02_b - AssertionError: assert ('t4cfg02...
+2 failed, 2 passed in 0.10s

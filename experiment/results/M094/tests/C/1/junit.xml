@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="4" time="0.113" timestamp="2026-12-26T00:30:47.271966+00:00" hostname="006a3af115bf"><testcase classname="tests.test_config" name="test_cfg_02_a" time="0.017"><failure message="AssertionError: assert ('t4cfg02a3fd...tcl4 fixture') == ('t4cfg02a3fd...4 fixture v2')&#10;  &#10;  At index 2 diff: 'tcl4 fixture' != 'tcl4 fixture v2'&#10;  Use -v to get more diff">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffa4dc1c60&gt;
+request = &lt;FixtureRequest for &lt;Function test_cfg_02_a&gt;&gt;
+
+    def test_cfg_02_a(mongo, request):
+        config = own_config(request, mongo, tag("CFG-02-A"))
+    
+        response = api(S, "PUT", CF, {**config, "value": "0.75", "description": "tcl4 fixture v2"})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+&gt;       assert fields(response.json()["data"]) == (config["name"], "0.75", "tcl4 fixture v2")
+E       AssertionError: assert ('t4cfg02a3fd...tcl4 fixture') == ('t4cfg02a3fd...4 fixture v2')
+E         
+E         At index 2 diff: 'tcl4 fixture' != 'tcl4 fixture v2'
+E         Use -v to get more diff
+
+tests/test_config.py:61: AssertionError</failure></testcase><testcase classname="tests.test_config" name="test_cfg_02_b" time="0.007"><failure message="AssertionError: assert ('t4cfg02bf06...tcl4 fixture') == ('t4cfg02bf06...fg', '', None)&#10;  &#10;  At index 2 diff: 'tcl4 fixture' != None&#10;  Use -v to get more diff">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffa4dc1c60&gt;
+request = &lt;FixtureRequest for &lt;Function test_cfg_02_b&gt;&gt;
+
+    def test_cfg_02_b(mongo, request):
+        config = own_config(request, mongo, tag("CFG-02-B"))
+    
+        # value omitted: default "".
+        response = api(S, "PUT", CF, {"name": config["name"]})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+&gt;       assert fields(response.json()["data"]) == (config["name"], "", None)
+E       AssertionError: assert ('t4cfg02bf06...tcl4 fixture') == ('t4cfg02bf06...fg', '', None)
+E         
+E         At index 2 diff: 'tcl4 fixture' != None
+E         Use -v to get more diff
+
+tests/test_config.py:76: AssertionError</failure></testcase><testcase classname="tests.test_config" name="test_cfg_02_c" time="0.009" /><testcase classname="tests.test_config" name="test_cfg_02_d" time="0.005" /></testsuite></testsuites>

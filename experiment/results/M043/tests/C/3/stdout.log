@@ -1,0 +1,37 @@
+F......                                                                  [100%]
+=================================== FAILURES ===================================
+________________________________ test_ord_04_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff7d34a520>
+request = <FixtureRequest for <Function test_ord_04_a>>
+
+    def test_ord_04_a(mongo, request):
+        prefix = tag("ORD-04-A")
+        train_number = train()
+        account = new_account(request, mongo)
+        # First class status 0 and 1, second class status 2, cancelled first class (status 4, not counted).
+        for i, (seat_class, status) in enumerate([(2, 0), (2, 1), (3, 2), (2, 4)]):
+            add_order(request, mongo, S, account, train_number, seatClass=seat_class, status=status,
+                      seatNumber=str(i + 1), contactsName=f"P{i} {prefix}")
+    
+        response = api(S, "GET", f"{BASE}/{java_date(TRAVEL_DAY)}/{train_number}")
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        data = response.json()["data"]
+        assert fields(data, ("noSeat", "businessSeat", "firstClassSeat", "secondClassSeat", "hardSeat", "softSeat",
+                             "hardBed", "softBed", "highSoftBed")) == \
+            {"noSeat": 0, "businessSeat": 0, "firstClassSeat": 2, "secondClassSeat": 1, "hardSeat": 0,
+             "softSeat": 0, "hardBed": 0, "softBed": 0, "highSoftBed": 0}
+>       assert (data.get("trainNumber"), data.get("travelDate")) == (train_number, TRAVEL_MS)
+E       AssertionError: assert ('G96625959', None) == ('G96625959', 1894665600000)
+E         
+E         At index 1 diff: None != 1894665600000
+E         Use -v to get more diff
+
+tests/test_order.py:346: AssertionError
+------- generated xml file: /experiment/results/M043/tests/C/3/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_order.py::test_ord_04_a - AssertionError: assert ('G9662595...
+1 failed, 6 passed in 0.73s

@@ -1,0 +1,1 @@
+[{"id":"endpoint-added","text":"endpoint added","level":1,"operation":"GET","operationId":"queryByStation","path":"/api/v1/routeservice/routes/search/station/{stationId}","section":"paths","revisionSource":{"file":"/experiment/results/M032/openapi/ts-route-service.json","line":1,"column":2231,"endLine":1,"endColumn":5565},"fingerprint":"cbc7575bb685"}]

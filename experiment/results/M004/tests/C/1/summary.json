@@ -1,0 +1,29 @@
+{
+  "change": "M004",
+  "strategy": "C",
+  "repetition": 1,
+  "duration": 1.680529166944325,
+  "exit_code": 1,
+  "selected": [
+    "tests/test_preserve.py::test_prs_01_a",
+    "tests/test_preserve.py::test_prs_01_c",
+    "tests/test_ticketinfo.py::test_tki_01_a",
+    "tests/test_ticketinfo.py::test_tki_01_b",
+    "tests/test_ticketinfo.py::test_tki_01_e",
+    "tests/test_ticketinfo.py::test_tki_01_f",
+    "tests/test_travel.py::test_trv_07_a",
+    "tests/test_travel.py::test_trv_07_b",
+    "tests/test_travel.py::test_trv_08_a"
+  ],
+  "results": {
+    "tests/test_preserve.py::test_prs_01_a": "failed",
+    "tests/test_preserve.py::test_prs_01_c": "failed",
+    "tests/test_ticketinfo.py::test_tki_01_a": "failed",
+    "tests/test_ticketinfo.py::test_tki_01_b": "failed",
+    "tests/test_ticketinfo.py::test_tki_01_e": "failed",
+    "tests/test_ticketinfo.py::test_tki_01_f": "passed",
+    "tests/test_travel.py::test_trv_07_a": "failed",
+    "tests/test_travel.py::test_trv_07_b": "failed",
+    "tests/test_travel.py::test_trv_08_a": "failed"
+  }
+}

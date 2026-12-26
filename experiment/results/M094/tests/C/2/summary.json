@@ -1,0 +1,19 @@
+{
+  "change": "M094",
+  "strategy": "C",
+  "repetition": 2,
+  "duration": 0.9861145000904799,
+  "exit_code": 1,
+  "selected": [
+    "tests/test_config.py::test_cfg_02_a",
+    "tests/test_config.py::test_cfg_02_b",
+    "tests/test_config.py::test_cfg_02_c",
+    "tests/test_config.py::test_cfg_02_d"
+  ],
+  "results": {
+    "tests/test_config.py::test_cfg_02_a": "failed",
+    "tests/test_config.py::test_cfg_02_b": "failed",
+    "tests/test_config.py::test_cfg_02_c": "passed",
+    "tests/test_config.py::test_cfg_02_d": "passed"
+  }
+}

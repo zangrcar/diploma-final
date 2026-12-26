@@ -1,0 +1,1 @@
+[{"id":"request-property-enum-value-removed","text":"removed the enum value `Z` of the request property `trip/tripId/type`","level":3,"operation":"POST","operationId":"queryForTravel","path":"/api/v1/ticketinfoservice/ticketinfo","section":"paths","baseSource":{"file":"/experiment/openapi/ts-ticketinfo-service.json","line":1,"column":2612},"fingerprint":"028b3dc2e4f2"}]

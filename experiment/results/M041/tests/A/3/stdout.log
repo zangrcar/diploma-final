@@ -1,0 +1,76 @@
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+............................................................F..F........ [100%]
+=================================== FAILURES ===================================
+________________________________ test_trv_10_a _________________________________
+
+    def test_trv_10_a():
+        response = api(S, "GET", TR + "/routes/G9002")
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_travel.py:448: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...ResponseRoute', 'components': {'schemas': {'AdminTrip': {'properties': {'rou...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'data': {'distances': [0, 350, 1000, 1300], 'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'startStationId': 'shanghai', 'stations': ['shanghai', 'nanjing', 'shijiazhuang', 'taiyuan'], ...}, 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = <ValidationError: "{'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'stations': ['shanghai', 'nanjing', 'shijiazhuang', ...50, 1000, 1300], 'startStationId': 'shanghai', 'terminalStationId': None} is not valid under any of the given schemas">
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: {'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'stations': ['shanghai', 'nanjing', 'shijiazhuang', 'taiyuan'], 'distances': [0, 350, 1000, 1300], 'startStationId': 'shanghai', 'terminalStationId': None} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04',
+E                'stations': ['shanghai', 'nanjing', 'shijiazhuang', 'taiyuan'],
+E                'distances': [0, 350, 1000, 1300],
+E                'startStationId': 'shanghai',
+E                'terminalStationId': None}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+________________________________ test_trv_11_a _________________________________
+
+    def test_trv_11_a():
+        response = api(S, "GET", TR + "/admin_trip")
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_travel.py:485: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...ListAdminTrip', 'components': {'schemas': {'AdminTrip': {'properties': {'rou...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'data': [{'route': {'distances': [0, 100, 150, 200, 250], 'id': '92708982-77af-4318-be25-57ccb0ff69ad', 'startStatio...c50a90c90b04', 'startingStationId': 'shanghai', 'startingTime': 1894698000000, ...}}], 'msg': 'Success', 'status': 1},)
+kwargs = {}, error = <ValidationError: 'None for not nullable'>
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: None for not nullable
+E           
+E           Failed validating 'type' in schema['properties']['data']['items']['properties']['route']['properties']['terminalStationId']:
+E               {'type': 'string'}
+E           
+E           On instance['data'][0]['route']['terminalStationId']:
+E               None
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+------- generated xml file: /experiment/results/M041/tests/A/3/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_travel.py::test_trv_10_a - jsonschema.exceptions.Validation...
+FAILED tests/test_travel.py::test_trv_11_a - jsonschema.exceptions.Validation...
+2 failed, 286 passed in 19.59s

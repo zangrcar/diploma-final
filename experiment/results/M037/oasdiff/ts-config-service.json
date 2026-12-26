@@ -1,0 +1,1 @@
+[{"id":"endpoint-added","text":"endpoint added","level":1,"operation":"PATCH","operationId":"updateConfigValue","path":"/api/v1/configservice/configs/{configName}/value","section":"paths","revisionSource":{"file":"/experiment/results/M037/openapi/ts-config-service.json","line":1,"column":2447,"endLine":1,"endColumn":6026},"fingerprint":"afb0f1ca3390"}]

@@ -1,0 +1,71 @@
+..FF..F........                                                          [100%]
+=================================== FAILURES ===================================
+________________________________ test_trv_01_a _________________________________
+
+    def test_trv_01_a():
+        response = api(S, "GET", TR + "/trips")
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        got = {trip_key(t): essentials(t) for t in response.json()["data"]}
+>       assert got.get("G9002") == SEED_G9002
+E       AssertionError: assert {'routeId': '...taiyuan', ...} == {'routeId': '...taiyuan', ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'stationsId': None} != {'stationsId': 'nanjing'}
+E         Use -v to get more diff
+
+tests/test_travel.py:61: AssertionError
+________________________________ test_trv_02_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff8d1b23e0>
+request = <FixtureRequest for <Function test_trv_02_a>>
+
+    def test_trv_02_a(mongo, request):
+        net = Network(request, mongo, tag("TRV-02-A"))
+        old = net.trip_body(net.trip_id)
+        new = {**old, "stationsId": net.ids[0], "startingTime": TRIP_START_MS + 3600000,
+               "endTime": TRIP_START_MS + 7200000}
+        changed = ("stationsId", "startingTime", "endTime")
+        kept = ("trainTypeId", "routeId", "startingStationId", "terminalStationId")
+    
+        response = api(S, "PUT", TR + "/trips", new)
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        data = response.json()["data"] or {}
+>       assert {k: data.get(k) for k in changed} == {k: new[k] for k in changed}
+E       AssertionError: assert {'endTime': 1...ionsId': None} == {'endTime': 1...rv02ad6f624x'}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'stationsId': None} != {'stationsId': 't4trv02ad6f624x'}
+E         Use -v to get more diff
+
+tests/test_travel.py:83: AssertionError
+________________________________ test_trv_04_a _________________________________
+
+    def test_trv_04_a():
+        response = api(S, "GET", TR + "/trips/G9002")
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+>       assert essentials(response.json()["data"]) == SEED_G9002
+E       AssertionError: assert {'routeId': '...taiyuan', ...} == {'routeId': '...taiyuan', ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'stationsId': None} != {'stationsId': 'nanjing'}
+E         Use -v to get more diff
+
+tests/test_travel.py:178: AssertionError
+------- generated xml file: /experiment/results/M042/tests/C/1/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_travel.py::test_trv_01_a - AssertionError: assert {'routeId...
+FAILED tests/test_travel.py::test_trv_02_a - AssertionError: assert {'endTime...
+FAILED tests/test_travel.py::test_trv_04_a - AssertionError: assert {'routeId...
+3 failed, 12 passed in 0.67s

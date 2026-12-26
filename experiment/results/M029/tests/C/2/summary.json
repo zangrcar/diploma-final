@@ -1,0 +1,25 @@
+{
+  "change": "M029",
+  "strategy": "C",
+  "repetition": 2,
+  "duration": 0.9671432920731604,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_security.py::test_sec_02_a",
+    "tests/test_security.py::test_sec_02_b",
+    "tests/test_security.py::test_sec_02_c",
+    "tests/test_security.py::test_sec_03_a",
+    "tests/test_security.py::test_sec_03_b",
+    "tests/test_security.py::test_sec_03_c",
+    "tests/test_security.py::test_sec_04_a"
+  ],
+  "results": {
+    "tests/test_security.py::test_sec_02_a": "passed",
+    "tests/test_security.py::test_sec_02_b": "passed",
+    "tests/test_security.py::test_sec_02_c": "passed",
+    "tests/test_security.py::test_sec_03_a": "passed",
+    "tests/test_security.py::test_sec_03_b": "passed",
+    "tests/test_security.py::test_sec_03_c": "passed",
+    "tests/test_security.py::test_sec_04_a": "passed"
+  }
+}

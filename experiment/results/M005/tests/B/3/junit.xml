@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="24" skipped="0" tests="43" time="0.948" timestamp="2026-12-25T20:59:52.206708+00:00" hostname="783cb62cf30c"><testcase classname="tests.test_basic" name="test_bas_02_a" time="0.019"><failure message="AssertionError: assert False&#10; +  where False = &lt;built-in function isclose&gt;(0.0, ((1300 - 350) * 0.35), abs_tol=0.005)&#10; +    where &lt;built-in function isclose&gt; = math.isclose&#10; +    and   0.0 = float('0.0')&#10; +      where '0.0' = &lt;built-in method get of dict object at 0xffff9b779fc0&gt;('economyClass')&#10; +        where &lt;built-in method get of dict object at 0xffff9b779fc0&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get">def test_bas_02_a():
+        travel = {"trip": {"tripId": {"type": "G", "number": "9002"}, "trainTypeId": "ZhiDa", "routeId": SEED_ROUTE,
+                           "startingStationId": "shanghai", "stationsId": "nanjing", "terminalStationId": "taiyuan",
+                           "startingTime": TRAVEL_MS + 9 * 3600 * 1000, "endTime": TRAVEL_MS + 20 * 3600 * 1000},
+                  "startingPlace": "Nan Jing", "endPlace": "Tai Yuan", "departureTime": TRAVEL_MS}
+    
+        response = api(S, "POST", BA + "/travel", travel)
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        data = response.json()["data"]
+        assert data.get("status") is True
+        assert (data.get("trainType") or {}).get("id") == "ZhiDa"
+        # Nan Jing (350) -&gt; Tai Yuan (1300): non-zero origin.
+        prices = data.get("prices") or {}
+&gt;       assert math.isclose(float(prices.get("economyClass")), (1300 - 350) * 0.35, abs_tol=TOL)
+E       AssertionError: assert False
+E        +  where False = &lt;built-in function isclose&gt;(0.0, ((1300 - 350) * 0.35), abs_tol=0.005)
+E        +    where &lt;built-in function isclose&gt; = math.isclose
+E        +    and   0.0 = float('0.0')
+E        +      where '0.0' = &lt;built-in method get of dict object at 0xffff9b779fc0&gt;('economyClass')
+E        +        where &lt;built-in method get of dict object at 0xffff9b779fc0&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get
+
+tests/test_basic.py:72: AssertionError</failure></testcase><testcase classname="tests.test_basic" name="test_bas_02_b" time="0.011"><failure message="AssertionError: assert False&#10; +  where False = &lt;built-in function isclose&gt;(0.0, (350 * 0.35), abs_tol=0.005)&#10; +    where &lt;built-in function isclose&gt; = math.isclose&#10; +    and   0.0 = float('0.0')&#10; +      where '0.0' = &lt;built-in method get of dict object at 0xffff9ab50b00&gt;('economyClass')&#10; +        where &lt;built-in method get of dict object at 0xffff9ab50b00&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get">def test_bas_02_b():
+        response = api(S, "POST", BA + "/travel", minimal_travel())
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        # Shang Hai (0) -&gt; Nan Jing (350).
+        prices = (response.json()["data"] or {}).get("prices") or {}
+&gt;       assert math.isclose(float(prices.get("economyClass")), 350 * 0.35, abs_tol=TOL)
+E       AssertionError: assert False
+E        +  where False = &lt;built-in function isclose&gt;(0.0, (350 * 0.35), abs_tol=0.005)
+E        +    where &lt;built-in function isclose&gt; = math.isclose
+E        +    and   0.0 = float('0.0')
+E        +      where '0.0' = &lt;built-in method get of dict object at 0xffff9ab50b00&gt;('economyClass')
+E        +        where &lt;built-in method get of dict object at 0xffff9ab50b00&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get
+
+tests/test_basic.py:86: AssertionError</failure></testcase><testcase classname="tests.test_basic" name="test_bas_02_e" time="0.009" /><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.074"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_a&gt;&gt;
+
+    def test_prs_01_a(mongo, request):
+        t = tag("PRS-01-A")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t)
+    
+        response = api(S, "POST", PRS, {**reservation(person, net), "seatType": 2, "assurance": 1, **NEUTRAL})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_preserve.py:61: AssertionError</failure></testcase><testcase classname="tests.test_preserve" name="test_prs_01_c" time="0.044"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_c&gt;&gt;
+
+    def test_prs_01_c(mongo, request):
+        t = tag("PRS-01-C")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t)
+    
+        # seatType and assurance omitted: defaults 0 (second-class branch) and no assurance.
+        response = api(S, "POST", PRS, reservation(person, net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_preserve.py:93: AssertionError</failure></testcase><testcase classname="tests.test_preserve" name="test_prs_01_d" time="0.036" /><testcase classname="tests.test_preserve" name="test_prs_01_e" time="0.025" /><testcase classname="tests.test_preserve" name="test_prs_01_f" time="0.018" /><testcase classname="tests.test_route" name="test_rte_01_a" time="0.003"><failure message="jsonschema.exceptions.ValidationError: {'values': [0, 350, 1000, 1300]} is not of type 'array'&#10;&#10;Failed validating 'type' in schema['properties']['data']['items']['properties']['distances']:&#10;    {'type': 'array', 'items': {'type': 'integer', 'format': 'int32'}}&#10;&#10;On instance['data'][0]['distances']:&#10;    {'values': [0, 350, 1000, 1300]}">def test_rte_01_a():
+        response = api(S, "GET", RT)
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_route.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...onseListRoute', 'components': {'schemas': {'ResponseListRoute': {'properties...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': [{'distances': {'values': [0, 350, 1000, 1300]}, 'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'startStation...jing', 'stations': ['nanjing', 'zhenjiang', 'wuxi', 'suzhou', 'shanghai'], ...}, ...], 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'values': [0, 350, 1000, 1300]} is not of type 'array'"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'values': [0, 350, 1000, 1300]} is not of type 'array'
+E           
+E           Failed validating 'type' in schema['properties']['data']['items']['properties']['distances']:
+E               {'type': 'array', 'items': {'type': 'integer', 'format': 'int32'}}
+E           
+E           On instance['data'][0]['distances']:
+E               {'values': [0, 350, 1000, 1300]}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_route" name="test_rte_02_a" time="0.003"><failure message="jsonschema.exceptions.ValidationError: {'id': 't4-3d4a0424-92c5-40e2-a68b-68301afebbc2', 'stations': ['shanghai', 'nanjing', 'taiyuan'], 'distances': {'values': [0, 300, 1200]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'id': 't4-3d4a0424-92c5-40e2-a68b-68301afebbc2',&#10;     'stations': ['shanghai', 'nanjing', 'taiyuan'],&#10;     'distances': {'values': [0, 300, 1200]},&#10;     'startStationId': 'shanghai',&#10;     'terminalStationId': 'taiyuan'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_rte_02_a&gt;&gt;
+
+    def test_rte_02_a(mongo, request):
+        rid = route_id(request, mongo)
+    
+        response = api(S, "POST", RT, {"id": rid, "startStation": "shanghai", "endStation": "taiyuan",
+                                       "stationList": "shanghai,nanjing,taiyuan", "distanceList": "0,300,1200"})
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_route.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...ResponseRoute', 'components': {'schemas': {'ResponseListRoute': {'properties...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'distances': {'values': [0, 300, 1200]}, 'id': 't4-3d4a0424-92c5-40e2-a68b-68301afebbc2', 'startStationId': 'shanghai', 'stations': ['shanghai', 'nanjing', 'taiyuan'], ...}, 'msg': 'Modify success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'id': 't4-3d4a0424-92c5-40e2-a68b-68301afebbc2', 'stations': ['shanghai', 'nanjing', 'taiyuan'], '...00, 1200]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'id': 't4-3d4a0424-92c5-40e2-a68b-68301afebbc2', 'stations': ['shanghai', 'nanjing', 'taiyuan'], 'distances': {'values': [0, 300, 1200]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': 't4-3d4a0424-92c5-40e2-a68b-68301afebbc2',
+E                'stations': ['shanghai', 'nanjing', 'taiyuan'],
+E                'distances': {'values': [0, 300, 1200]},
+E                'startStationId': 'shanghai',
+E                'terminalStationId': 'taiyuan'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_route" name="test_rte_02_b" time="0.002"><failure message="jsonschema.exceptions.ValidationError: {'id': '4485a96d-aca1-4950-9e62-048dbcdfe6d8', 'stations': ['t4rte02b2b858da', 't4rte02b2b858db'], 'distances': {'values': [0, 120]}, 'startStationId': 't4rte02b2b858da', 'terminalStationId': 't4rte02b2b858db'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'id': '4485a96d-aca1-4950-9e62-048dbcdfe6d8',&#10;     'stations': ['t4rte02b2b858da', 't4rte02b2b858db'],&#10;     'distances': {'values': [0, 120]},&#10;     'startStationId': 't4rte02b2b858da',&#10;     'terminalStationId': 't4rte02b2b858db'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_rte_02_b&gt;&gt;
+
+    def test_rte_02_b(mongo, request):
+        prefix = tag("RTE-02-B")
+        stations = [prefix + "a", prefix + "b"]
+        # The id is generated: delete routes with the fixture-only station list.
+        request.addfinalizer(lambda: mongo("route").routes.delete_many({"stations": stations}))
+    
+        response = api(S, "POST", RT, {"startStation": stations[0], "endStation": stations[1],
+                                       "stationList": ",".join(stations), "distanceList": "0,120"})
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_route.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...ResponseRoute', 'components': {'schemas': {'ResponseListRoute': {'properties...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'distances': {'values': [0, 120]}, 'id': '4485a96d-aca1-4950-9e62-048dbcdfe6d8', 'startStationId': 't4rte02b2b858da', 'stations': ['t4rte02b2b858da', 't4rte02b2b858db'], ...}, 'msg': 'Save Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'id': '4485a96d-aca1-4950-9e62-048dbcdfe6d8', 'stations': ['t4rte02b2b858da', 't4rte02b2b858db'], ...artStationId': 't4rte02b2b858da', 'terminalStationId': 't4rte02b2b858db'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'id': '4485a96d-aca1-4950-9e62-048dbcdfe6d8', 'stations': ['t4rte02b2b858da', 't4rte02b2b858db'], 'distances': {'values': [0, 120]}, 'startStationId': 't4rte02b2b858da', 'terminalStationId': 't4rte02b2b858db'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': '4485a96d-aca1-4950-9e62-048dbcdfe6d8',
+E                'stations': ['t4rte02b2b858da', 't4rte02b2b858db'],
+E                'distances': {'values': [0, 120]},
+E                'startStationId': 't4rte02b2b858da',
+E                'terminalStationId': 't4rte02b2b858db'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_route" name="test_rte_02_c" time="0.004"><failure message="jsonschema.exceptions.ValidationError: {'id': 't4-73ce0ee9-8b68-4b28-84f1-3bc9ba878dd2', 'stations': ['shanghai', 'nanjing', 'taiyuan'], 'distances': {'values': [0, 320, 1250]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'id': 't4-73ce0ee9-8b68-4b28-84f1-3bc9ba878dd2',&#10;     'stations': ['shanghai', 'nanjing', 'taiyuan'],&#10;     'distances': {'values': [0, 320, 1250]},&#10;     'startStationId': 'shanghai',&#10;     'terminalStationId': 'taiyuan'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_rte_02_c&gt;&gt;
+
+    def test_rte_02_c(mongo, request):
+        route = own_route(request, mongo, ["shanghai", "nanjing", "taiyuan"], [0, 300, 1200])
+    
+        # Existing id: the distances are modified.
+        response = api(S, "POST", RT, {**route, "distanceList": "0,320,1250"})
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_route.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...ResponseRoute', 'components': {'schemas': {'ResponseListRoute': {'properties...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'distances': {'values': [0, 320, 1250]}, 'id': 't4-73ce0ee9-8b68-4b28-84f1-3bc9ba878dd2', 'startStationId': 'shanghai', 'stations': ['shanghai', 'nanjing', 'taiyuan'], ...}, 'msg': 'Modify success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'id': 't4-73ce0ee9-8b68-4b28-84f1-3bc9ba878dd2', 'stations': ['shanghai', 'nanjing', 'taiyuan'], '...20, 1250]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'id': 't4-73ce0ee9-8b68-4b28-84f1-3bc9ba878dd2', 'stations': ['shanghai', 'nanjing', 'taiyuan'], 'distances': {'values': [0, 320, 1250]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': 't4-73ce0ee9-8b68-4b28-84f1-3bc9ba878dd2',
+E                'stations': ['shanghai', 'nanjing', 'taiyuan'],
+E                'distances': {'values': [0, 320, 1250]},
+E                'startStationId': 'shanghai',
+E                'terminalStationId': 'taiyuan'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_route" name="test_rte_02_e" time="0.002" /><testcase classname="tests.test_route" name="test_rte_02_f" time="0.002" /><testcase classname="tests.test_route" name="test_rte_03_a" time="0.006"><failure message="jsonschema.exceptions.ValidationError: {'values': [0, 10, 30]} is not of type 'array'&#10;&#10;Failed validating 'type' in schema['properties']['data']['items']['properties']['distances']:&#10;    {'type': 'array', 'items': {'type': 'integer', 'format': 'int32'}}&#10;&#10;On instance['data'][0]['distances']:&#10;    {'values': [0, 10, 30]}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_rte_03_a&gt;&gt;
+
+    def test_rte_03_a(mongo, request):
+        prefix = tag("RTE-03-A")
+        x, y, z = prefix + "x", prefix + "y", prefix + "z"
+        forward = own_route(request, mongo, [x, y, z], [0, 10, 30])
+        reversed_route = own_route(request, mongo, [z, y, x], [0, 20, 30])
+    
+        response = api(S, "GET", f"{RT}/{x}/{z}")
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_route.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...onseListRoute', 'components': {'schemas': {'ResponseListRoute': {'properties...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': [{'distances': {'values': [0, 10, 30]}, 'id': 't4-d56826b8-f444-4717-a3d2-32a095f3beda', 'startStationId': '...e785fx', 'stations': ['t4rte03a3e785fx', 't4rte03a3e785fy', 't4rte03a3e785fz'], ...}], 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'values': [0, 10, 30]} is not of type 'array'"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'values': [0, 10, 30]} is not of type 'array'
+E           
+E           Failed validating 'type' in schema['properties']['data']['items']['properties']['distances']:
+E               {'type': 'array', 'items': {'type': 'integer', 'format': 'int32'}}
+E           
+E           On instance['data'][0]['distances']:
+E               {'values': [0, 10, 30]}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_route" name="test_rte_03_d" time="0.004" /><testcase classname="tests.test_route" name="test_rte_04_a" time="0.001"><failure message="jsonschema.exceptions.ValidationError: {'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'stations': ['shanghai', 'nanjing', 'shijiazhuang', 'taiyuan'], 'distances': {'values': [0, 350, 1000, 1300]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04',&#10;     'stations': ['shanghai', 'nanjing', 'shijiazhuang', 'taiyuan'],&#10;     'distances': {'values': [0, 350, 1000, 1300]},&#10;     'startStationId': 'shanghai',&#10;     'terminalStationId': 'taiyuan'}">def test_rte_04_a():
+        response = api(S, "GET", f"{RT}/{SEED_ROUTE}")
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_route.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...ResponseRoute', 'components': {'schemas': {'ResponseListRoute': {'properties...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'distances': {'values': [0, 350, 1000, 1300]}, 'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'startStationId': 'shanghai', 'stations': ['shanghai', 'nanjing', 'shijiazhuang', 'taiyuan'], ...}, 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'stations': ['shanghai', 'nanjing', 'shijiazhuang', ...00, 1300]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'stations': ['shanghai', 'nanjing', 'shijiazhuang', 'taiyuan'], 'distances': {'values': [0, 350, 1000, 1300]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04',
+E                'stations': ['shanghai', 'nanjing', 'shijiazhuang', 'taiyuan'],
+E                'distances': {'values': [0, 350, 1000, 1300]},
+E                'startStationId': 'shanghai',
+E                'terminalStationId': 'taiyuan'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_route" name="test_rte_04_c" time="0.001" /><testcase classname="tests.test_route" name="test_rte_05_a" time="0.003" /><testcase classname="tests.test_route" name="test_rte_05_c" time="0.002" /><testcase classname="tests.test_seat" name="test_sea_01_a" time="0.032"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_01_a&gt;&gt;
+
+    def test_sea_01_a(mongo, request):
+        prefix = tag("SEA-01-A")
+        net = Network(request, mongo, prefix)   # economy capacity 11
+        account = str(uuid.uuid4())
+        for seat in (3, 4):
+            sell(request, mongo, prefix, net, account, seat, net.ids[0], net.ids[2])
+        orders_before = mongo("order").orders.count_documents({"trainNumber": net.trip_id})
+    
+        response = api(S, "POST", SE, {"travelDate": TRAVEL_MS, "trainNumber": net.trip_id,
+                                       "startStation": net.ids[0], "destStation": net.ids[2], "seatType": 3})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_seat.py:40: AssertionError</failure></testcase><testcase classname="tests.test_seat" name="test_sea_01_c" time="0.025"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_01_c&gt;&gt;
+
+    def test_sea_01_c(mongo, request):
+        prefix = tag("SEA-01-C")
+        net = Network(request, mongo, prefix, stations=4)   # x, y, z, w; confort capacity 7
+        # Sold first-class seat 5 on x-&gt;y ends before the requested start z.
+        sell(request, mongo, prefix, net, str(uuid.uuid4()), 5, net.ids[0], net.ids[1], seat_class=2)
+    
+        response = api(S, "POST", SE, {"travelDate": TRAVEL_MS, "trainNumber": net.trip_id,
+                                       "startStation": net.ids[2], "destStation": net.ids[3], "seatType": 2})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_seat.py:65: AssertionError</failure></testcase><testcase classname="tests.test_seat" name="test_sea_02_a" time="0.029"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_02_a&gt;&gt;
+
+    def test_sea_02_a(mongo, request):
+        prefix = tag("SEA-02-A")
+        net = Network(request, mongo, prefix)
+        account = str(uuid.uuid4())
+        for seat in (3, 4):
+            sell(request, mongo, prefix, net, account, seat, net.ids[0], net.ids[2])
+    
+        response = api(S, "POST", SE + "/left_tickets", {"travelDate": TRAVEL_MS, "trainNumber": net.trip_id,
+                                                         "startStation": net.ids[0], "destStation": net.ids[2],
+                                                         "seatType": 3})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_seat.py:88: AssertionError</failure></testcase><testcase classname="tests.test_seat" name="test_sea_02_c" time="0.023"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_02_c&gt;&gt;
+
+    def test_sea_02_c(mongo, request):
+        net = Network(request, mongo, tag("SEA-02-C"))
+    
+        response = api(S, "POST", SE + "/left_tickets", {"travelDate": TRAVEL_MS, "trainNumber": net.trip_id,
+                                                         "startStation": net.ids[0], "destStation": net.ids[1],
+                                                         "seatType": 2})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_seat.py:104: AssertionError</failure></testcase><testcase classname="tests.test_ticketinfo" name="test_tki_01_a" time="0.026"><failure message="AssertionError: assert False&#10; +  where False = &lt;built-in function isclose&gt;(0.0, ((300 - 120) * 0.35), abs_tol=0.005)&#10; +    where &lt;built-in function isclose&gt; = math.isclose&#10; +    and   0.0 = float('0.0')&#10; +      where '0.0' = &lt;built-in method get of dict object at 0xffff9acd6600&gt;('economyClass')&#10; +        where &lt;built-in method get of dict object at 0xffff9acd6600&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get&#10; +    and   0.35 = Network.BASIC">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_tki_01_a&gt;&gt;
+
+    def test_tki_01_a(mongo, request):
+        net = Network(request, mongo, tag("TKI-01-A"))
+        trip = net.trip_body(net.trip_id)
+        travel = {"trip": {"tripId": {"type": net.trip_id[0], "number": net.trip_id[1:]},
+                           "trainTypeId": trip["trainTypeId"], "routeId": trip["routeId"],
+                           "startingStationId": trip["startingStationId"], "stationsId": trip["stationsId"],
+                           "terminalStationId": trip["terminalStationId"], "startingTime": trip["startingTime"],
+                           "endTime": trip["endTime"]},
+                  "startingPlace": net.names[1], "endPlace": net.names[2], "departureTime": TRAVEL_MS}
+    
+        response = api(S, "POST", TI, travel)
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        data = response.json()["data"]
+        assert (data.get("trainType") or {}).get("id") == net.train_type
+        # Y (120) -&gt; Z (300): non-zero origin.
+        prices = data.get("prices") or {}
+&gt;       assert math.isclose(float(prices.get("economyClass")), (300 - 120) * Network.BASIC, abs_tol=TOL)
+E       AssertionError: assert False
+E        +  where False = &lt;built-in function isclose&gt;(0.0, ((300 - 120) * 0.35), abs_tol=0.005)
+E        +    where &lt;built-in function isclose&gt; = math.isclose
+E        +    and   0.0 = float('0.0')
+E        +      where '0.0' = &lt;built-in method get of dict object at 0xffff9acd6600&gt;('economyClass')
+E        +        where &lt;built-in method get of dict object at 0xffff9acd6600&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get
+E        +    and   0.35 = Network.BASIC
+
+tests/test_ticketinfo.py:48: AssertionError</failure></testcase><testcase classname="tests.test_ticketinfo" name="test_tki_01_b" time="0.023"><failure message="AssertionError: assert False&#10; +  where False = &lt;built-in function isclose&gt;(0.0, (300 * 0.35), abs_tol=0.005)&#10; +    where &lt;built-in function isclose&gt; = math.isclose&#10; +    and   0.0 = float('0.0')&#10; +      where '0.0' = &lt;built-in method get of dict object at 0xffff9acd7f00&gt;('economyClass')&#10; +        where &lt;built-in method get of dict object at 0xffff9acd7f00&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get&#10; +    and   0.35 = Network.BASIC">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_tki_01_b&gt;&gt;
+
+    def test_tki_01_b(mongo, request):
+        net = Network(request, mongo, tag("TKI-01-B"), trip=False)
+    
+        response = api(S, "POST", TI, minimal_travel(net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        # X (0) -&gt; Z (300).
+        prices = (response.json()["data"] or {}).get("prices") or {}
+&gt;       assert math.isclose(float(prices.get("economyClass")), 300 * Network.BASIC, abs_tol=TOL)
+E       AssertionError: assert False
+E        +  where False = &lt;built-in function isclose&gt;(0.0, (300 * 0.35), abs_tol=0.005)
+E        +    where &lt;built-in function isclose&gt; = math.isclose
+E        +    and   0.0 = float('0.0')
+E        +      where '0.0' = &lt;built-in method get of dict object at 0xffff9acd7f00&gt;('economyClass')
+E        +        where &lt;built-in method get of dict object at 0xffff9acd7f00&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get
+E        +    and   0.35 = Network.BASIC
+
+tests/test_ticketinfo.py:64: AssertionError</failure></testcase><testcase classname="tests.test_ticketinfo" name="test_tki_01_e" time="0.023" /><testcase classname="tests.test_travel" name="test_trv_02_a" time="0.013" /><testcase classname="tests.test_travel" name="test_trv_02_c" time="0.011" /><testcase classname="tests.test_travel" name="test_trv_02_d" time="0.012" /><testcase classname="tests.test_travel" name="test_trv_03_a" time="0.012" /><testcase classname="tests.test_travel" name="test_trv_03_c" time="0.011" /><testcase classname="tests.test_travel" name="test_trv_03_d" time="0.012" /><testcase classname="tests.test_travel" name="test_trv_05_a" time="0.014" /><testcase classname="tests.test_travel" name="test_trv_06_a" time="0.023" /><testcase classname="tests.test_travel" name="test_trv_07_a" time="0.029"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_a&gt;&gt;
+
+    def test_trv_07_a(mongo, request):
+        prefix = tag("TRV-07-A")
+        net = Network(request, mongo, prefix)
+        # A consistent trip on the reverse route Z -&gt; Y -&gt; X over the same stations must be excluded.
+        reverse_route = "t4-" + prefix + "rev"
+        reverse_trip = trip_number()
+        request.addfinalizer(lambda: mongo("route").routes.delete_many({"_id": reverse_route}))
+        request.addfinalizer(lambda: mongo("price").price_config.delete_many({"routeId": reverse_route}))
+        own_trip_cleanup(request, mongo, reverse_trip)
+        setup = api("route", "POST", RT, {"id": reverse_route, "startStation": net.ids[2], "endStation": net.ids[0],
+                                          "stationList": ",".join(reversed(net.ids)), "distanceList": "0,180,300"})
+        assert setup.json()["status"] == 1, setup.text
+        setup = api("price", "POST", PR, {"routeId": reverse_route, "trainType": net.train_type,
+                                          "basicPriceRate": Network.BASIC, "firstClassPriceRate": Network.FIRST})
+        assert setup.json()["status"] == 1, setup.text
+        setup = api("travel", "POST", TR + "/trips", {
+            "tripId": reverse_trip, "trainTypeId": net.train_type, "routeId": reverse_route,
+            "startingStationId": net.ids[2], "stationsId": net.ids[1], "terminalStationId": net.ids[0],
+            "startingTime": TRIP_START_MS, "endTime": TRIP_START_MS + 300 * 60 * 1000})
+        assert setup.json()["status"] == 1, setup.text
+    
+        response = api(S, "POST", TR + "/trips/left", search(net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:281: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_b" time="0.026"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_b&gt;&gt;
+
+    def test_trv_07_b(mongo, request):
+        net = Network(request, mongo, tag("TRV-07-B"))
+        query = search(net)
+        # departureTime omitted: default "now" (an explicit null would yield the bare [] branch).
+        query.pop("departureTime")
+    
+        response = api(S, "POST", TR + "/trips/left", query)
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:302: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_d" time="0.025"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_d&gt;&gt;
+
+    def test_trv_07_d(mongo, request):
+        net = Network(request, mongo, tag("TRV-07-D"))
+    
+        # Reversed pair: no matching route.
+        response = api(S, "POST", TR + "/trips/left", search(net, startingPlace=net.names[-1], endPlace=net.names[0]))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:320: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_e" time="0.029"><failure message="assert None == 0">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_e&gt;&gt;
+
+    def test_trv_07_e(mongo, request):
+        net = Network(request, mongo, tag("TRV-07-E"))
+    
+        # Yesterday noon in the service time zone (Asia/Shanghai).
+        response = api(S, "POST", TR + "/trips/left", search(net, departureTime=service_today_noon(-1)))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 0
+E       assert None == 0
+
+tests/test_travel.py:334: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_08_a" time="0.027"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_08_a&gt;&gt;
+
+    def test_trv_08_a(mongo, request):
+        net = Network(request, mongo, tag("TRV-08-A"))
+    
+        response = api(S, "POST", TR + "/trip_detail", detail(net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:362: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_08_d" time="0.024"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9adf7240&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_08_d&gt;&gt;
+
+    def test_trv_08_d(mongo, request):
+        net = Network(request, mongo, tag("TRV-08-D"))
+    
+        response = api(S, "POST", TR + "/trip_detail", detail(net, travelDate=service_today_noon(-1)))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:386: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_10_a" time="0.004"><failure message="assert None == 1">def test_trv_10_a():
+        response = api(S, "GET", TR + "/routes/G9002")
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:449: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_11_a" time="0.006"><failure message="assert None == 1">def test_trv_11_a():
+        response = api(S, "GET", TR + "/admin_trip")
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:486: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="0.759" timestamp="2026-12-25T22:28:14.784938+00:00" hostname="d4074e460578"><testcase classname="tests.test_order" name="test_ord_04_a" time="0.017"><failure message="AssertionError: assert ('G61708204', None) == ('G61708204', 1894665600000)&#10;  &#10;  At index 1 diff: None != 1894665600000&#10;  Use -v to get more diff">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb14ea520&gt;
+request = &lt;FixtureRequest for &lt;Function test_ord_04_a&gt;&gt;
+
+    def test_ord_04_a(mongo, request):
+        prefix = tag("ORD-04-A")
+        train_number = train()
+        account = new_account(request, mongo)
+        # First class status 0 and 1, second class status 2, cancelled first class (status 4, not counted).
+        for i, (seat_class, status) in enumerate([(2, 0), (2, 1), (3, 2), (2, 4)]):
+            add_order(request, mongo, S, account, train_number, seatClass=seat_class, status=status,
+                      seatNumber=str(i + 1), contactsName=f"P{i} {prefix}")
+    
+        response = api(S, "GET", f"{BASE}/{java_date(TRAVEL_DAY)}/{train_number}")
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        data = response.json()["data"]
+        assert fields(data, ("noSeat", "businessSeat", "firstClassSeat", "secondClassSeat", "hardSeat", "softSeat",
+                             "hardBed", "softBed", "highSoftBed")) == \
+            {"noSeat": 0, "businessSeat": 0, "firstClassSeat": 2, "secondClassSeat": 1, "hardSeat": 0,
+             "softSeat": 0, "hardBed": 0, "softBed": 0, "highSoftBed": 0}
+&gt;       assert (data.get("trainNumber"), data.get("travelDate")) == (train_number, TRAVEL_MS)
+E       AssertionError: assert ('G61708204', None) == ('G61708204', 1894665600000)
+E         
+E         At index 1 diff: None != 1894665600000
+E         Use -v to get more diff
+
+tests/test_order.py:346: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_ord_04_d" time="0.003" /><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.191" /><testcase classname="tests.test_preserve" name="test_prs_01_c" time="0.145" /><testcase classname="tests.test_travel" name="test_trv_07_a" time="0.097" /><testcase classname="tests.test_travel" name="test_trv_07_b" time="0.086" /><testcase classname="tests.test_travel" name="test_trv_08_a" time="0.085" /></testsuite></testsuites>

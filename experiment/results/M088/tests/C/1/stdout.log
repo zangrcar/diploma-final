@@ -1,0 +1,46 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________________ test_ipy_03_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff9e6e3b00>
+request = <FixtureRequest for <Function test_ipy_03_a>>
+
+    def test_ipy_03_a(mongo, request):
+        person = Person(request, mongo, tag("IPY-03-A"), contact=False)
+        person.wallet(100)
+        order_id = str(uuid.uuid4())
+        setup = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": order_id, "tripId": "G1234",
+                                                    "price": "12.5"})
+        assert setup.json()["status"] == 1, setup.text
+    
+        response = api(S, "GET", IP + "/payment")
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_inside_payment.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...seListPayment', 'components': {'schemas': {'AccountInfo': {'properties': {'m...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'data': [{'id': '5ad7750ba68b49c0a8c035276b321701', 'orderId': '5ad7750b-a68b-49c0-a8c0-32776b067702', 'price': '100...7a3c4-d57f-47d4-bef0-fca2fbd9754a', 'price': '12.5', 'type': 'I', ...}], 'msg': 'Query Payment Success', 'status': 1},)
+kwargs = {}, error = <ValidationError: "'I' is not one of ['P', 'D', 'O', 'E']">
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: 'I' is not one of ['P', 'D', 'O', 'E']
+E           
+E           Failed validating 'enum' in schema['properties']['data']['items']['properties']['type']:
+E               {'type': 'string', 'enum': ['P', 'D', 'O', 'E']}
+E           
+E           On instance['data'][1]['type']:
+E               'I'
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+------- generated xml file: /experiment/results/M088/tests/C/1/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_inside_payment.py::test_ipy_03_a - jsonschema.exceptions.Va...
+1 failed in 0.11s

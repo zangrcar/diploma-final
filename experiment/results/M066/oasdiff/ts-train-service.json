@@ -1,0 +1,1 @@
+[{"id":"response-success-status-added","text":"added the success response with the status `201`","level":1,"operation":"POST","operationId":"create","path":"/api/v1/trainservice/trains","section":"paths","revisionSource":{"file":"/experiment/results/M066/openapi/ts-train-service.json","line":1,"column":994,"endLine":1,"endColumn":5129},"fingerprint":"b5b4d0216409"}]

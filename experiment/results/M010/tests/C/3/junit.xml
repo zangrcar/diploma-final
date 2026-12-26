@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.140" timestamp="2026-12-25T21:11:28.822971+00:00" hostname="9ec9f31bff98"><testcase classname="tests.test_travel" name="test_trv_06_a" time="0.044"><failure message="assert 405 == 200&#10; +  where 405 = &lt;Response [405]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb3b40540&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_06_a&gt;&gt;
+
+    def test_trv_06_a(mongo, request):
+        prefix = tag("TRV-06-A")
+        a = Network(request, mongo, prefix)
+        b = Network(request, mongo, prefix + "n2")
+    
+        response = api(S, "POST", TR + "/trips/routes", [a.route_id, prefix + "unknown-route", b.route_id])
+    
+&gt;       assert response.status_code == 200
+E       assert 405 == 200
+E        +  where 405 = &lt;Response [405]&gt;.status_code
+
+tests/test_travel.py:233: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_06_d" time="0.003"><failure message="assert 405 == 200&#10; +  where 405 = &lt;Response [405]&gt;.status_code">def test_trv_06_d():
+        response = api(S, "POST", TR + "/trips/routes", [])
+    
+&gt;       assert response.status_code == 200
+E       assert 405 == 200
+E        +  where 405 = &lt;Response [405]&gt;.status_code
+
+tests/test_travel.py:245: AssertionError</failure></testcase></testsuite></testsuites>

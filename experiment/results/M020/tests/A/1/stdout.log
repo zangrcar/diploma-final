@@ -1,0 +1,99 @@
+.......................FFFFF............................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+........................................................................ [100%]
+=================================== FAILURES ===================================
+________________________________ test_can_01_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffb4c07f60>
+request = <FixtureRequest for <Function test_can_01_a>>
+
+    def test_can_01_a(mongo, request):
+        person = Person(request, mongo, tag("CAN-01-A"), contact=False)
+        person.wallet(0)
+        order = person.order("order", "G1234", status=1, price="100.0")
+    
+        response = api(S, "GET", f"{CAN}/{order['id']}/{person.id}")
+    
+>       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+tests/test_cancel.py:45: AssertionError
+________________________________ test_can_01_c1 ________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffb4c07f60>
+request = <FixtureRequest for <Function test_can_01_c1>>
+
+    def test_can_01_c1(mongo, request):
+        person = Person(request, mongo, tag("CAN-01-C1"), contact=False)
+        person.wallet(0)
+        order = person.order("order-other", "Z1234", status=1, price="100.0")
+    
+        # Order-other branch; no assumption about a notification.
+        response = api(S, "GET", f"{CAN}/{order['id']}/{person.id}")
+    
+>       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+tests/test_cancel.py:65: AssertionError
+________________________________ test_can_01_c2 ________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffb4c07f60>
+request = <FixtureRequest for <Function test_can_01_c2>>
+
+    def test_can_01_c2(mongo, request):
+        person = Person(request, mongo, tag("CAN-01-C2"), contact=False)
+        person.wallet(0)
+        order = person.order("order", "G1234", status=0, price="100.0")
+    
+        response = api(S, "GET", f"{CAN}/{order['id']}/{person.id}")
+    
+>       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+tests/test_cancel.py:82: AssertionError
+________________________________ test_can_01_d _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffb4c07f60>
+request = <FixtureRequest for <Function test_can_01_d>>
+
+    def test_can_01_d(mongo, request):
+        person = Person(request, mongo, tag("CAN-01-D"), contact=False)
+        person.wallet(0)
+        order = person.order("order", "G1234", status=4, price="100.0")
+    
+        # CANCEL (4) is not a cancellable status.
+        response = api(S, "GET", f"{CAN}/{order['id']}/{person.id}")
+    
+>       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+tests/test_cancel.py:104: AssertionError
+________________________________ test_can_01_e _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffb4c07f60>
+request = <FixtureRequest for <Function test_can_01_e>>
+
+    def test_can_01_e(mongo, request):
+        person = Person(request, mongo, tag("CAN-01-E"), contact=False)
+        person.wallet(0)
+    
+        response = api(S, "GET", f"{CAN}/{uuid.uuid4()}/{person.id}")
+    
+>       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+tests/test_cancel.py:120: AssertionError
+------- generated xml file: /experiment/results/M020/tests/A/1/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_cancel.py::test_can_01_a - assert 404 == 200
+FAILED tests/test_cancel.py::test_can_01_c1 - assert 404 == 200
+FAILED tests/test_cancel.py::test_can_01_c2 - assert 404 == 200
+FAILED tests/test_cancel.py::test_can_01_d - assert 404 == 200
+FAILED tests/test_cancel.py::test_can_01_e - assert 404 == 200
+5 failed, 283 passed in 19.83s

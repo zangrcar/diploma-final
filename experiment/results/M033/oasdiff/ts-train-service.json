@@ -1,0 +1,1 @@
+[{"id":"endpoint-added","text":"endpoint added","level":1,"operation":"POST","operationId":"retrieveByIds","path":"/api/v1/trainservice/trains/search/by-ids","section":"paths","revisionSource":{"file":"/experiment/results/M033/openapi/ts-train-service.json","line":1,"column":2083,"endLine":1,"endColumn":5434},"fingerprint":"826f9d7e3512"}]

@@ -1,0 +1,270 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+________________________________ test_trv_07_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff844647c0>
+request = <FixtureRequest for <Function test_trv_07_a>>
+
+    def test_trv_07_a(mongo, request):
+        prefix = tag("TRV-07-A")
+        net = Network(request, mongo, prefix)
+        # A consistent trip on the reverse route Z -> Y -> X over the same stations must be excluded.
+        reverse_route = "t4-" + prefix + "rev"
+        reverse_trip = trip_number()
+        request.addfinalizer(lambda: mongo("route").routes.delete_many({"_id": reverse_route}))
+        request.addfinalizer(lambda: mongo("price").price_config.delete_many({"routeId": reverse_route}))
+        own_trip_cleanup(request, mongo, reverse_trip)
+        setup = api("route", "POST", RT, {"id": reverse_route, "startStation": net.ids[2], "endStation": net.ids[0],
+                                          "stationList": ",".join(reversed(net.ids)), "distanceList": "0,180,300"})
+        assert setup.json()["status"] == 1, setup.text
+        setup = api("price", "POST", PR, {"routeId": reverse_route, "trainType": net.train_type,
+                                          "basicPriceRate": Network.BASIC, "firstClassPriceRate": Network.FIRST})
+        assert setup.json()["status"] == 1, setup.text
+        setup = api("travel", "POST", TR + "/trips", {
+            "tripId": reverse_trip, "trainTypeId": net.train_type, "routeId": reverse_route,
+            "startingStationId": net.ids[2], "stationsId": net.ids[1], "terminalStationId": net.ids[0],
+            "startingTime": TRIP_START_MS, "endTime": TRIP_START_MS + 300 * 60 * 1000})
+        assert setup.json()["status"] == 1, setup.text
+    
+        response = api(S, "POST", TR + "/trips/left", search(net))
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_travel.py:280: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+service = 'travel', response = <Response [200]>
+
+    def validate_response(service, response):
+        # Find the OpenAPI operation corresponding to the HTTP request.
+        spec = specification(service)
+        method = response.request.method.lower()
+        path = urlsplit(response.request.url).path
+        operation = find_operation(spec, method, path)
+    
+        # Check whether the returned HTTP status code is documented.
+        status = str(response.status_code)
+        assert status in operation["responses"], f"Undocumented status: {status}"
+    
+        # If no response body is documented, expect an empty body.
+        content = operation["responses"][status].get("content", {})
+    
+        if not content:
+            assert not response.content
+            return
+    
+        # Remove Content-Type parameters, such as charset=UTF-8.
+        media = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+    
+        # Find the matching media type, including wildcards.
+        for candidate in (media, media.split("/")[0] + "/*", "*/*"):
+            if candidate in content:
+                break
+        else:
+>           raise AssertionError(f"Undocumented content type: {media}")
+E           AssertionError: Undocumented content type: text/csv
+
+contract.py:92: AssertionError
+________________________________ test_trv_07_b _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff844647c0>
+request = <FixtureRequest for <Function test_trv_07_b>>
+
+    def test_trv_07_b(mongo, request):
+        net = Network(request, mongo, tag("TRV-07-B"))
+        query = search(net)
+        # departureTime omitted: default "now" (an explicit null would yield the bare [] branch).
+        query.pop("departureTime")
+    
+        response = api(S, "POST", TR + "/trips/left", query)
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_travel.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+service = 'travel', response = <Response [200]>
+
+    def validate_response(service, response):
+        # Find the OpenAPI operation corresponding to the HTTP request.
+        spec = specification(service)
+        method = response.request.method.lower()
+        path = urlsplit(response.request.url).path
+        operation = find_operation(spec, method, path)
+    
+        # Check whether the returned HTTP status code is documented.
+        status = str(response.status_code)
+        assert status in operation["responses"], f"Undocumented status: {status}"
+    
+        # If no response body is documented, expect an empty body.
+        content = operation["responses"][status].get("content", {})
+    
+        if not content:
+            assert not response.content
+            return
+    
+        # Remove Content-Type parameters, such as charset=UTF-8.
+        media = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+    
+        # Find the matching media type, including wildcards.
+        for candidate in (media, media.split("/")[0] + "/*", "*/*"):
+            if candidate in content:
+                break
+        else:
+>           raise AssertionError(f"Undocumented content type: {media}")
+E           AssertionError: Undocumented content type: text/csv
+
+contract.py:92: AssertionError
+________________________________ test_trv_07_d _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff844647c0>
+request = <FixtureRequest for <Function test_trv_07_d>>
+
+    def test_trv_07_d(mongo, request):
+        net = Network(request, mongo, tag("TRV-07-D"))
+    
+        # Reversed pair: no matching route.
+        response = api(S, "POST", TR + "/trips/left", search(net, startingPlace=net.names[-1], endPlace=net.names[0]))
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_travel.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+service = 'travel', response = <Response [200]>
+
+    def validate_response(service, response):
+        # Find the OpenAPI operation corresponding to the HTTP request.
+        spec = specification(service)
+        method = response.request.method.lower()
+        path = urlsplit(response.request.url).path
+        operation = find_operation(spec, method, path)
+    
+        # Check whether the returned HTTP status code is documented.
+        status = str(response.status_code)
+        assert status in operation["responses"], f"Undocumented status: {status}"
+    
+        # If no response body is documented, expect an empty body.
+        content = operation["responses"][status].get("content", {})
+    
+        if not content:
+            assert not response.content
+            return
+    
+        # Remove Content-Type parameters, such as charset=UTF-8.
+        media = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+    
+        # Find the matching media type, including wildcards.
+        for candidate in (media, media.split("/")[0] + "/*", "*/*"):
+            if candidate in content:
+                break
+        else:
+>           raise AssertionError(f"Undocumented content type: {media}")
+E           AssertionError: Undocumented content type: text/csv
+
+contract.py:92: AssertionError
+________________________________ test_trv_07_e _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff844647c0>
+request = <FixtureRequest for <Function test_trv_07_e>>
+
+    def test_trv_07_e(mongo, request):
+        net = Network(request, mongo, tag("TRV-07-E"))
+    
+        # Yesterday noon in the service time zone (Asia/Shanghai).
+        response = api(S, "POST", TR + "/trips/left", search(net, departureTime=service_today_noon(-1)))
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_travel.py:333: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+service = 'travel', response = <Response [200]>
+
+    def validate_response(service, response):
+        # Find the OpenAPI operation corresponding to the HTTP request.
+        spec = specification(service)
+        method = response.request.method.lower()
+        path = urlsplit(response.request.url).path
+        operation = find_operation(spec, method, path)
+    
+        # Check whether the returned HTTP status code is documented.
+        status = str(response.status_code)
+        assert status in operation["responses"], f"Undocumented status: {status}"
+    
+        # If no response body is documented, expect an empty body.
+        content = operation["responses"][status].get("content", {})
+    
+        if not content:
+            assert not response.content
+            return
+    
+        # Remove Content-Type parameters, such as charset=UTF-8.
+        media = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+    
+        # Find the matching media type, including wildcards.
+        for candidate in (media, media.split("/")[0] + "/*", "*/*"):
+            if candidate in content:
+                break
+        else:
+>           raise AssertionError(f"Undocumented content type: {media}")
+E           AssertionError: Undocumented content type: text/csv
+
+contract.py:92: AssertionError
+________________________________ test_trv_07_f _________________________________
+
+    def test_trv_07_f():
+        response = api(S, "POST", TR + "/trips/left", {"startingPlace": "", "endPlace": "Nan Jing",
+                                                       "departureTime": TRAVEL_MS})
+    
+        # Documented alternative response: a bare JSON list without the Response envelope.
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_travel.py:346: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+service = 'travel', response = <Response [200]>
+
+    def validate_response(service, response):
+        # Find the OpenAPI operation corresponding to the HTTP request.
+        spec = specification(service)
+        method = response.request.method.lower()
+        path = urlsplit(response.request.url).path
+        operation = find_operation(spec, method, path)
+    
+        # Check whether the returned HTTP status code is documented.
+        status = str(response.status_code)
+        assert status in operation["responses"], f"Undocumented status: {status}"
+    
+        # If no response body is documented, expect an empty body.
+        content = operation["responses"][status].get("content", {})
+    
+        if not content:
+            assert not response.content
+            return
+    
+        # Remove Content-Type parameters, such as charset=UTF-8.
+        media = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+    
+        # Find the matching media type, including wildcards.
+        for candidate in (media, media.split("/")[0] + "/*", "*/*"):
+            if candidate in content:
+                break
+        else:
+>           raise AssertionError(f"Undocumented content type: {media}")
+E           AssertionError: Undocumented content type: text/csv
+
+contract.py:92: AssertionError
+------- generated xml file: /experiment/results/M006/tests/C/3/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_travel.py::test_trv_07_a - AssertionError: Undocumented con...
+FAILED tests/test_travel.py::test_trv_07_b - AssertionError: Undocumented con...
+FAILED tests/test_travel.py::test_trv_07_d - AssertionError: Undocumented con...
+FAILED tests/test_travel.py::test_trv_07_e - AssertionError: Undocumented con...
+FAILED tests/test_travel.py::test_trv_07_f - AssertionError: Undocumented con...
+5 failed in 0.44s

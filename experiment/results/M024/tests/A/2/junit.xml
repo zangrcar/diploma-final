@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="32" skipped="0" tests="288" time="19.078" timestamp="2026-12-25T21:44:07.901574+00:00" hostname="43468f6916ba"><testcase classname="tests.test_assurance" name="test_asr_01_a" time="0.011" /><testcase classname="tests.test_assurance" name="test_asr_01_c" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_02_a" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_02_c" time="0.005" /><testcase classname="tests.test_assurance" name="test_asr_02_d" time="0.002" /><testcase classname="tests.test_assurance" name="test_asr_03_a" time="0.004" /><testcase classname="tests.test_assurance" name="test_asr_03_c" time="0.002" /><testcase classname="tests.test_assurance" name="test_asr_03_d" time="0.004" /><testcase classname="tests.test_assurance" name="test_asr_04_a" time="0.001" /><testcase classname="tests.test_assurance" name="test_asr_05_a" time="0.004" /><testcase classname="tests.test_assurance" name="test_asr_05_c" time="0.002" /><testcase classname="tests.test_assurance" name="test_asr_06_a" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_06_c" time="0.002" /><testcase classname="tests.test_assurance" name="test_asr_07_a" time="0.004" /><testcase classname="tests.test_assurance" name="test_asr_07_c" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_08_a" time="0.004" /><testcase classname="tests.test_assurance" name="test_asr_08_c" time="0.002" /><testcase classname="tests.test_basic" name="test_bas_01_a" time="0.005" /><testcase classname="tests.test_basic" name="test_bas_01_c" time="0.004" /><testcase classname="tests.test_basic" name="test_bas_02_a" time="0.016" /><testcase classname="tests.test_basic" name="test_bas_02_b" time="0.009" /><testcase classname="tests.test_basic" name="test_bas_02_e" time="0.008" /><testcase classname="tests.test_basic" name="test_bas_02_f" time="0.002" /><testcase classname="tests.test_cancel" name="test_can_01_a" time="0.049" /><testcase classname="tests.test_cancel" name="test_can_01_c1" time="0.023" /><testcase classname="tests.test_cancel" name="test_can_01_c2" time="0.028" /><testcase classname="tests.test_cancel" name="test_can_01_d" time="0.017" /><testcase classname="tests.test_cancel" name="test_can_01_e" time="0.014" /><testcase classname="tests.test_cancel" name="test_can_02_a" time="0.010" /><testcase classname="tests.test_cancel" name="test_can_02_c" time="0.009" /><testcase classname="tests.test_cancel" name="test_can_02_d" time="0.011" /><testcase classname="tests.test_cancel" name="test_can_02_e" time="0.008" /><testcase classname="tests.test_config" name="test_cfg_01_a" time="0.005" /><testcase classname="tests.test_config" name="test_cfg_02_a" time="0.008" /><testcase classname="tests.test_config" name="test_cfg_02_b" time="0.005" /><testcase classname="tests.test_config" name="test_cfg_02_c" time="0.002" /><testcase classname="tests.test_config" name="test_cfg_02_d" time="0.002" /><testcase classname="tests.test_config" name="test_cfg_03_a" time="0.003" /><testcase classname="tests.test_config" name="test_cfg_03_b" time="0.003" /><testcase classname="tests.test_config" name="test_cfg_03_c" time="0.004" /><testcase classname="tests.test_config" name="test_cfg_03_d" time="0.003" /><testcase classname="tests.test_config" name="test_cfg_04_a" time="0.005" /><testcase classname="tests.test_config" name="test_cfg_04_c" time="0.002" /><testcase classname="tests.test_config" name="test_cfg_05_a" time="0.006" /><testcase classname="tests.test_config" name="test_cfg_05_c" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_01_a" time="0.004" /><testcase classname="tests.test_contacts" name="test_con_02_a" time="0.004" /><testcase classname="tests.test_contacts" name="test_con_02_b" time="0.004" /><testcase classname="tests.test_contacts" name="test_con_02_c" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_02_d" time="0.005" /><testcase classname="tests.test_contacts" name="test_con_03_a" time="0.003" /><testcase classname="tests.test_contacts" name="test_con_03_b" time="0.004" /><testcase classname="tests.test_contacts" name="test_con_03_c" time="0.004" /><testcase classname="tests.test_contacts" name="test_con_03_d" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_04_a" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_04_c" time="0.001" /><testcase classname="tests.test_contacts" name="test_con_05_a" time="0.004" /><testcase classname="tests.test_contacts" name="test_con_05_c" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_06_a" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_06_b" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_06_d" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_07_a" time="0.007" /><testcase classname="tests.test_contacts" name="test_con_07_d" time="0.002" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_a" time="0.031" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_c" time="0.023" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_e" time="0.011" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_f" time="0.021" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_g" time="0.008" /><testcase classname="tests.test_inside_payment" name="test_ipy_02_a" time="0.012" /><testcase classname="tests.test_inside_payment" name="test_ipy_03_a" time="0.011" /><testcase classname="tests.test_inside_payment" name="test_ipy_04_a" time="0.002" /><testcase classname="tests.test_inside_payment" name="test_ipy_05_a" time="0.009" /><testcase classname="tests.test_inside_payment" name="test_ipy_06_a" time="0.011" /><testcase classname="tests.test_inside_payment" name="test_ipy_06_b" time="0.009" /><testcase classname="tests.test_inside_payment" name="test_ipy_06_g" time="0.008" /><testcase classname="tests.test_inside_payment" name="test_ipy_07_a" time="0.019" /><testcase classname="tests.test_inside_payment" name="test_ipy_08_a" time="0.006" /><testcase classname="tests.test_inside_payment" name="test_ipy_08_c" time="0.008" /><testcase classname="tests.test_notification" name="test_not_01_a" time="0.009" /><testcase classname="tests.test_notification" name="test_not_01_b" time="0.008" /><testcase classname="tests.test_notification" name="test_not_01_d" time="4.295" /><testcase classname="tests.test_notification" name="test_not_02_a" time="0.012" /><testcase classname="tests.test_notification" name="test_not_02_b" time="0.011" /><testcase classname="tests.test_notification" name="test_not_02_d" time="4.293" /><testcase classname="tests.test_notification" name="test_not_03_a" time="0.011" /><testcase classname="tests.test_notification" name="test_not_03_b" time="0.009" /><testcase classname="tests.test_notification" name="test_not_03_d" time="4.285" /><testcase classname="tests.test_notification" name="test_not_04_a" time="0.020" /><testcase classname="tests.test_notification" name="test_not_04_b" time="0.007" /><testcase classname="tests.test_notification" name="test_not_04_d" time="4.290" /><testcase classname="tests.test_order" name="test_ord_01_a" time="0.007" /><testcase classname="tests.test_order" name="test_ord_02_a" time="0.005" /><testcase classname="tests.test_order" name="test_ord_02_c" time="0.002" /><testcase classname="tests.test_order" name="test_ord_14_a" time="0.005" /><testcase classname="tests.test_order" name="test_ord_14_c" time="0.002" /><testcase classname="tests.test_order" name="test_ord_03_a" time="0.002" /><testcase classname="tests.test_order" name="test_ord_03_b" time="0.002" /><testcase classname="tests.test_order" name="test_ord_03_c" time="0.003" /><testcase classname="tests.test_order" name="test_ord_15_a" time="0.002" /><testcase classname="tests.test_order" name="test_ord_15_b" time="0.002" /><testcase classname="tests.test_order" name="test_ord_15_c" time="0.003" /><testcase classname="tests.test_order" name="test_ord_04_a" time="0.006" /><testcase classname="tests.test_order" name="test_ord_04_d" time="0.001" /><testcase classname="tests.test_order" name="test_ord_05_a" time="0.002" /><testcase classname="tests.test_order" name="test_ord_05_c" time="0.001" /><testcase classname="tests.test_order" name="test_ord_06_a" time="0.004" /><testcase classname="tests.test_order" name="test_ord_06_c" time="0.001" /><testcase classname="tests.test_order" name="test_ord_07_a" time="0.005" /><testcase classname="tests.test_order" name="test_ord_07_b" time="0.004" /><testcase classname="tests.test_order" name="test_ord_07_d" time="0.001" /><testcase classname="tests.test_order" name="test_ord_08_a" time="0.004" /><testcase classname="tests.test_order" name="test_ord_08_e" time="0.001" /><testcase classname="tests.test_order" name="test_ord_09_a" time="0.006" /><testcase classname="tests.test_order" name="test_ord_09_e" time="0.001" /><testcase classname="tests.test_order" name="test_ord_10_a" time="0.010" /><testcase classname="tests.test_order" name="test_ord_10_b" time="0.008" /><testcase classname="tests.test_order" name="test_ord_10_d" time="0.007" /><testcase classname="tests.test_order" name="test_ord_10_f" time="0.006" /><testcase classname="tests.test_order" name="test_ord_11_a" time="0.006" /><testcase classname="tests.test_order" name="test_ord_11_b" time="0.007" /><testcase classname="tests.test_order" name="test_ord_11_d" time="0.006" /><testcase classname="tests.test_order" name="test_ord_11_f" time="0.006" /><testcase classname="tests.test_order" name="test_ord_12_a" time="0.003" /><testcase classname="tests.test_order" name="test_ord_12_c" time="0.001" /><testcase classname="tests.test_order" name="test_ord_13_a" time="0.003" /><testcase classname="tests.test_order" name="test_ord_13_e" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_01_a" time="0.004" /><testcase classname="tests.test_order_other" name="test_oro_02_a" time="0.003" /><testcase classname="tests.test_order_other" name="test_oro_02_c" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_14_a" time="0.003" /><testcase classname="tests.test_order_other" name="test_oro_14_c" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_03_a" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_03_b" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_03_c" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_15_a" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_15_b" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_15_c" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_04_a" time="0.008" /><testcase classname="tests.test_order_other" name="test_oro_04_d" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_05_a" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_05_c" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_06_a" time="0.003" /><testcase classname="tests.test_order_other" name="test_oro_06_c" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_07_a" time="0.005" /><testcase classname="tests.test_order_other" name="test_oro_07_b" time="0.005" /><testcase classname="tests.test_order_other" name="test_oro_07_d" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_08_a" time="0.003" /><testcase classname="tests.test_order_other" name="test_oro_08_e" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_09_a" time="0.004" /><testcase classname="tests.test_order_other" name="test_oro_09_e" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_10_a" time="0.010" /><testcase classname="tests.test_order_other" name="test_oro_10_b" time="0.007" /><testcase classname="tests.test_order_other" name="test_oro_10_d" time="0.006" /><testcase classname="tests.test_order_other" name="test_oro_10_f" time="0.004" /><testcase classname="tests.test_order_other" name="test_oro_11_a" time="0.005" /><testcase classname="tests.test_order_other" name="test_oro_11_b" time="0.004" /><testcase classname="tests.test_order_other" name="test_oro_11_d" time="0.004" /><testcase classname="tests.test_order_other" name="test_oro_11_f" time="0.004" /><testcase classname="tests.test_order_other" name="test_oro_12_a" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_12_c" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_13_a" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_13_e" time="0.001" /><testcase classname="tests.test_payment" name="test_pay_01_a" time="0.005" /><testcase classname="tests.test_payment" name="test_pay_02_a" time="0.002" /><testcase classname="tests.test_payment" name="test_pay_02_b" time="0.002" /><testcase classname="tests.test_payment" name="test_pay_02_f" time="0.003" /><testcase classname="tests.test_payment" name="test_pay_03_a" time="0.002" /><testcase classname="tests.test_payment" name="test_pay_03_b" time="0.002" /><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.016"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066352,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_a&gt;&gt;
+
+    def test_prs_01_a(mongo, request):
+        t = tag("PRS-01-A")
+&gt;       net = Network(request, mongo, t)
+
+tests/test_preserve.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066352,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_preserve" name="test_prs_01_c" time="0.008"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066378,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_c&gt;&gt;
+
+    def test_prs_01_c(mongo, request):
+        t = tag("PRS-01-C")
+&gt;       net = Network(request, mongo, t)
+
+tests/test_preserve.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066378,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_preserve" name="test_prs_01_d" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066390,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_d&gt;&gt;
+
+    def test_prs_01_d(mongo, request):
+        t = tag("PRS-01-D")
+&gt;       net = Network(request, mongo, t)
+
+tests/test_preserve.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066390,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_preserve" name="test_prs_01_e" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066402,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_e&gt;&gt;
+
+    def test_prs_01_e(mongo, request):
+        t = tag("PRS-01-E")
+&gt;       net = Network(request, mongo, t)
+
+tests/test_preserve.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066402,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_preserve" name="test_prs_01_f" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066414,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_f&gt;&gt;
+
+    def test_prs_01_f(mongo, request):
+        t = tag("PRS-01-F")
+&gt;       net = Network(request, mongo, t)
+
+tests/test_preserve.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066414,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_price" name="test_prc_01_a" time="0.003" /><testcase classname="tests.test_price" name="test_prc_02_a" time="0.003" /><testcase classname="tests.test_price" name="test_prc_02_b" time="0.002" /><testcase classname="tests.test_price" name="test_prc_02_c" time="0.001" /><testcase classname="tests.test_price" name="test_prc_02_d" time="0.002" /><testcase classname="tests.test_price" name="test_prc_03_a" time="0.002" /><testcase classname="tests.test_price" name="test_prc_03_b" time="0.001" /><testcase classname="tests.test_price" name="test_prc_03_c" time="0.002" /><testcase classname="tests.test_price" name="test_prc_03_d" time="0.002" /><testcase classname="tests.test_price" name="test_prc_03_e" time="0.002" /><testcase classname="tests.test_price" name="test_prc_04_a" time="0.003" /><testcase classname="tests.test_price" name="test_prc_04_b" time="0.002" /><testcase classname="tests.test_price" name="test_prc_04_c" time="0.001" /><testcase classname="tests.test_price" name="test_prc_05_a" time="0.001" /><testcase classname="tests.test_price" name="test_prc_05_c" time="0.001" /><testcase classname="tests.test_route" name="test_rte_01_a" time="0.002" /><testcase classname="tests.test_route" name="test_rte_02_a" time="0.002" /><testcase classname="tests.test_route" name="test_rte_02_b" time="0.001" /><testcase classname="tests.test_route" name="test_rte_02_c" time="0.002" /><testcase classname="tests.test_route" name="test_rte_02_e" time="0.002" /><testcase classname="tests.test_route" name="test_rte_02_f" time="0.001" /><testcase classname="tests.test_route" name="test_rte_03_a" time="0.003" /><testcase classname="tests.test_route" name="test_rte_03_d" time="0.004" /><testcase classname="tests.test_route" name="test_rte_04_a" time="0.001" /><testcase classname="tests.test_route" name="test_rte_04_c" time="0.001" /><testcase classname="tests.test_route" name="test_rte_05_a" time="0.002" /><testcase classname="tests.test_route" name="test_rte_05_c" time="0.001" /><testcase classname="tests.test_seat" name="test_sea_01_a" time="0.008"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066483,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_01_a&gt;&gt;
+
+    def test_sea_01_a(mongo, request):
+        prefix = tag("SEA-01-A")
+&gt;       net = Network(request, mongo, prefix)   # economy capacity 11
+
+tests/test_seat.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066483,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_seat" name="test_sea_01_c" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066496,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_01_c&gt;&gt;
+
+    def test_sea_01_c(mongo, request):
+        prefix = tag("SEA-01-C")
+&gt;       net = Network(request, mongo, prefix, stations=4)   # x, y, z, w; confort capacity 7
+
+tests/test_seat.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066496,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_seat" name="test_sea_02_a" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066507,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_02_a&gt;&gt;
+
+    def test_sea_02_a(mongo, request):
+        prefix = tag("SEA-02-A")
+&gt;       net = Network(request, mongo, prefix)
+
+tests/test_seat.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066507,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_seat" name="test_sea_02_c" time="0.008"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066519,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_02_c&gt;&gt;
+
+    def test_sea_02_c(mongo, request):
+&gt;       net = Network(request, mongo, tag("SEA-02-C"))
+
+tests/test_seat.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066519,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_security" name="test_sec_01_a" time="0.003" /><testcase classname="tests.test_security" name="test_sec_02_a" time="0.005" /><testcase classname="tests.test_security" name="test_sec_02_b" time="0.003" /><testcase classname="tests.test_security" name="test_sec_02_c" time="0.002" /><testcase classname="tests.test_security" name="test_sec_03_a" time="0.002" /><testcase classname="tests.test_security" name="test_sec_03_b" time="0.002" /><testcase classname="tests.test_security" name="test_sec_03_c" time="0.003" /><testcase classname="tests.test_security" name="test_sec_04_a" time="0.004" /><testcase classname="tests.test_security" name="test_sec_04_c" time="0.002" /><testcase classname="tests.test_security" name="test_sec_05_a" time="0.016" /><testcase classname="tests.test_security" name="test_sec_05_c1" time="0.009" /><testcase classname="tests.test_security" name="test_sec_05_c2" time="0.010" /><testcase classname="tests.test_station" name="test_sta_01_a" time="0.002" /><testcase classname="tests.test_station" name="test_sta_02_a" time="0.002" /><testcase classname="tests.test_station" name="test_sta_02_b" time="0.002" /><testcase classname="tests.test_station" name="test_sta_02_c" time="0.001" /><testcase classname="tests.test_station" name="test_sta_03_a" time="0.001" /><testcase classname="tests.test_station" name="test_sta_03_b" time="0.001" /><testcase classname="tests.test_station" name="test_sta_03_c" time="0.002" /><testcase classname="tests.test_station" name="test_sta_04_a" time="0.002" /><testcase classname="tests.test_station" name="test_sta_04_b" time="0.002" /><testcase classname="tests.test_station" name="test_sta_04_c" time="0.001" /><testcase classname="tests.test_station" name="test_sta_05_a" time="0.001" /><testcase classname="tests.test_station" name="test_sta_05_d" time="0.001" /><testcase classname="tests.test_station" name="test_sta_06_a" time="0.001" /><testcase classname="tests.test_station" name="test_sta_06_c" time="0.001" /><testcase classname="tests.test_station" name="test_sta_07_a" time="0.001" /><testcase classname="tests.test_station" name="test_sta_07_d" time="0.001" /><testcase classname="tests.test_station" name="test_sta_08_a" time="0.001" /><testcase classname="tests.test_station" name="test_sta_08_c" time="0.001" /><testcase classname="tests.test_ticketinfo" name="test_tki_01_a" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066617,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_tki_01_a&gt;&gt;
+
+    def test_tki_01_a(mongo, request):
+&gt;       net = Network(request, mongo, tag("TKI-01-A"))
+
+tests/test_ticketinfo.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066617,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_ticketinfo" name="test_tki_01_b" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066630,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_tki_01_b&gt;&gt;
+
+    def test_tki_01_b(mongo, request):
+&gt;       net = Network(request, mongo, tag("TKI-01-B"), trip=False)
+
+tests/test_ticketinfo.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066630,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_ticketinfo" name="test_tki_01_e" time="0.006"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066640,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_tki_01_e&gt;&gt;
+
+    def test_tki_01_e(mongo, request):
+        prefix = tag("TKI-01-E")
+&gt;       net = Network(request, mongo, prefix, trip=False)
+
+tests/test_ticketinfo.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066640,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_ticketinfo" name="test_tki_01_f" time="0.004" /><testcase classname="tests.test_ticketinfo" name="test_tki_02_a" time="0.007" /><testcase classname="tests.test_ticketinfo" name="test_tki_02_c" time="0.003" /><testcase classname="tests.test_train" name="test_trn_01_a" time="0.003" /><testcase classname="tests.test_train" name="test_trn_02_a" time="0.003"><failure message="AssertionError: {&quot;timestamp&quot;:1798235066666,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.manufacturer&quot;,&quot;manufacturer&quot;],&quot;arguments&quot;:null,&quot;defaultMessage&quot;:&quot;manufacturer&quot;,&quot;code&quot;:&quot;manufacturer&quot;}],&quot;defaultMessage&quot;:&quot;may not be null&quot;,&quot;objectName&quot;:&quot;trainTypeRequest&quot;,&quot;field&quot;:&quot;manufacturer&quot;,&quot;rejectedValue&quot;:null,&quot;bindingFailure&quot;:false,&quot;code&quot;:&quot;NotNull&quot;}],&quot;message&quot;:&quot;Validation failed for object='trainTypeRequest'. Error count: 1&quot;,&quot;path&quot;:&quot;/api/v1/trainservice/trains&quot;}&#10;assert 400 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trn_02_a&gt;&gt;
+
+    def test_trn_02_a(mongo, request):
+&gt;       train = own_train(request, mongo, tag("TRN-02-A") + "tt")
+
+tests/test_train.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;FixtureRequest for &lt;Function test_trn_02_a&gt;&gt;
+mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+train_id = 't4trn02af6ee48tt', create = True
+
+    def own_train(request, mongo, train_id, create=True):
+        """Own train type 300/60/180; deleted after the test."""
+        train = {"id": train_id, "economyClass": 300, "confortClass": 60, "averageSpeed": 180}
+        request.addfinalizer(lambda: mongo("train").trainType.delete_many({"_id": train_id}))
+        if create:
+            setup = api(S, "POST", TRN, train)
+&gt;           assert setup.json()["status"] == 1, setup.text
+E           AssertionError: {"timestamp":1798235066666,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.manufacturer","manufacturer"],"arguments":null,"defaultMessage":"manufacturer","code":"manufacturer"}],"defaultMessage":"may not be null","objectName":"trainTypeRequest","field":"manufacturer","rejectedValue":null,"bindingFailure":false,"code":"NotNull"}],"message":"Validation failed for object='trainTypeRequest'. Error count: 1","path":"/api/v1/trainservice/trains"}
+E           assert 400 == 1
+
+tests/test_train.py:17: AssertionError</failure></testcase><testcase classname="tests.test_train" name="test_trn_02_b" time="0.002"><failure message="AssertionError: {&quot;timestamp&quot;:1798235066671,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.manufacturer&quot;,&quot;manufacturer&quot;],&quot;arguments&quot;:null,&quot;defaultMessage&quot;:&quot;manufacturer&quot;,&quot;code&quot;:&quot;manufacturer&quot;}],&quot;defaultMessage&quot;:&quot;may not be null&quot;,&quot;objectName&quot;:&quot;trainTypeRequest&quot;,&quot;field&quot;:&quot;manufacturer&quot;,&quot;rejectedValue&quot;:null,&quot;bindingFailure&quot;:false,&quot;code&quot;:&quot;NotNull&quot;}],&quot;message&quot;:&quot;Validation failed for object='trainTypeRequest'. Error count: 1&quot;,&quot;path&quot;:&quot;/api/v1/trainservice/trains&quot;}&#10;assert 400 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trn_02_b&gt;&gt;
+
+    def test_trn_02_b(mongo, request):
+&gt;       train = own_train(request, mongo, tag("TRN-02-B") + "tt")
+
+tests/test_train.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;FixtureRequest for &lt;Function test_trn_02_b&gt;&gt;
+mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+train_id = 't4trn02b5411fett', create = True
+
+    def own_train(request, mongo, train_id, create=True):
+        """Own train type 300/60/180; deleted after the test."""
+        train = {"id": train_id, "economyClass": 300, "confortClass": 60, "averageSpeed": 180}
+        request.addfinalizer(lambda: mongo("train").trainType.delete_many({"_id": train_id}))
+        if create:
+            setup = api(S, "POST", TRN, train)
+&gt;           assert setup.json()["status"] == 1, setup.text
+E           AssertionError: {"timestamp":1798235066671,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.manufacturer","manufacturer"],"arguments":null,"defaultMessage":"manufacturer","code":"manufacturer"}],"defaultMessage":"may not be null","objectName":"trainTypeRequest","field":"manufacturer","rejectedValue":null,"bindingFailure":false,"code":"NotNull"}],"message":"Validation failed for object='trainTypeRequest'. Error count: 1","path":"/api/v1/trainservice/trains"}
+E           assert 400 == 1
+
+tests/test_train.py:17: AssertionError</failure></testcase><testcase classname="tests.test_train" name="test_trn_02_c" time="0.003" /><testcase classname="tests.test_train" name="test_trn_03_a" time="0.002"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trn_03_a&gt;&gt;
+
+    def test_trn_03_a(mongo, request):
+        train = own_train(request, mongo, tag("TRN-03-A") + "tt", create=False)
+    
+        response = api(S, "POST", TRN, train)
+    
+&gt;       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400]&gt;.status_code
+
+tests/test_train.py:103: AssertionError</failure></testcase><testcase classname="tests.test_train" name="test_trn_03_b" time="0.002"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trn_03_b&gt;&gt;
+
+    def test_trn_03_b(mongo, request):
+        train = own_train(request, mongo, tag("TRN-03-B") + "tt", create=False)
+    
+        response = api(S, "POST", TRN, {"id": train["id"]})
+    
+&gt;       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400]&gt;.status_code
+
+tests/test_train.py:116: AssertionError</failure></testcase><testcase classname="tests.test_train" name="test_trn_03_c" time="0.002"><failure message="AssertionError: {&quot;timestamp&quot;:1798235066686,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.manufacturer&quot;,&quot;manufacturer&quot;],&quot;arguments&quot;:null,&quot;defaultMessage&quot;:&quot;manufacturer&quot;,&quot;code&quot;:&quot;manufacturer&quot;}],&quot;defaultMessage&quot;:&quot;may not be null&quot;,&quot;objectName&quot;:&quot;trainTypeRequest&quot;,&quot;field&quot;:&quot;manufacturer&quot;,&quot;rejectedValue&quot;:null,&quot;bindingFailure&quot;:false,&quot;code&quot;:&quot;NotNull&quot;}],&quot;message&quot;:&quot;Validation failed for object='trainTypeRequest'. Error count: 1&quot;,&quot;path&quot;:&quot;/api/v1/trainservice/trains&quot;}&#10;assert 400 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trn_03_c&gt;&gt;
+
+    def test_trn_03_c(mongo, request):
+&gt;       train = own_train(request, mongo, tag("TRN-03-C") + "tt")
+
+tests/test_train.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;FixtureRequest for &lt;Function test_trn_03_c&gt;&gt;
+mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+train_id = 't4trn03cc9b1bctt', create = True
+
+    def own_train(request, mongo, train_id, create=True):
+        """Own train type 300/60/180; deleted after the test."""
+        train = {"id": train_id, "economyClass": 300, "confortClass": 60, "averageSpeed": 180}
+        request.addfinalizer(lambda: mongo("train").trainType.delete_many({"_id": train_id}))
+        if create:
+            setup = api(S, "POST", TRN, train)
+&gt;           assert setup.json()["status"] == 1, setup.text
+E           AssertionError: {"timestamp":1798235066686,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.manufacturer","manufacturer"],"arguments":null,"defaultMessage":"manufacturer","code":"manufacturer"}],"defaultMessage":"may not be null","objectName":"trainTypeRequest","field":"manufacturer","rejectedValue":null,"bindingFailure":false,"code":"NotNull"}],"message":"Validation failed for object='trainTypeRequest'. Error count: 1","path":"/api/v1/trainservice/trains"}
+E           assert 400 == 1
+
+tests/test_train.py:17: AssertionError</failure></testcase><testcase classname="tests.test_train" name="test_trn_03_d" time="0.003" /><testcase classname="tests.test_train" name="test_trn_04_a" time="0.002" /><testcase classname="tests.test_train" name="test_trn_04_c" time="0.002" /><testcase classname="tests.test_train" name="test_trn_05_a" time="0.002"><failure message="AssertionError: {&quot;timestamp&quot;:1798235066698,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.manufacturer&quot;,&quot;manufacturer&quot;],&quot;arguments&quot;:null,&quot;defaultMessage&quot;:&quot;manufacturer&quot;,&quot;code&quot;:&quot;manufacturer&quot;}],&quot;defaultMessage&quot;:&quot;may not be null&quot;,&quot;objectName&quot;:&quot;trainTypeRequest&quot;,&quot;field&quot;:&quot;manufacturer&quot;,&quot;rejectedValue&quot;:null,&quot;bindingFailure&quot;:false,&quot;code&quot;:&quot;NotNull&quot;}],&quot;message&quot;:&quot;Validation failed for object='trainTypeRequest'. Error count: 1&quot;,&quot;path&quot;:&quot;/api/v1/trainservice/trains&quot;}&#10;assert 400 == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trn_05_a&gt;&gt;
+
+    def test_trn_05_a(mongo, request):
+&gt;       train = own_train(request, mongo, tag("TRN-05-A") + "tt")
+
+tests/test_train.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;FixtureRequest for &lt;Function test_trn_05_a&gt;&gt;
+mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+train_id = 't4trn05a90c2f9tt', create = True
+
+    def own_train(request, mongo, train_id, create=True):
+        """Own train type 300/60/180; deleted after the test."""
+        train = {"id": train_id, "economyClass": 300, "confortClass": 60, "averageSpeed": 180}
+        request.addfinalizer(lambda: mongo("train").trainType.delete_many({"_id": train_id}))
+        if create:
+            setup = api(S, "POST", TRN, train)
+&gt;           assert setup.json()["status"] == 1, setup.text
+E           AssertionError: {"timestamp":1798235066698,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.manufacturer","manufacturer"],"arguments":null,"defaultMessage":"manufacturer","code":"manufacturer"}],"defaultMessage":"may not be null","objectName":"trainTypeRequest","field":"manufacturer","rejectedValue":null,"bindingFailure":false,"code":"NotNull"}],"message":"Validation failed for object='trainTypeRequest'. Error count: 1","path":"/api/v1/trainservice/trains"}
+E           assert 400 == 1
+
+tests/test_train.py:17: AssertionError</failure></testcase><testcase classname="tests.test_train" name="test_trn_05_c" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_01_a" time="0.003" /><testcase classname="tests.test_travel" name="test_trv_02_a" time="0.008"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066713,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_02_a&gt;&gt;
+
+    def test_trv_02_a(mongo, request):
+&gt;       net = Network(request, mongo, tag("TRV-02-A"))
+
+tests/test_travel.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066713,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_02_c" time="0.008"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066728,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_02_c&gt;&gt;
+
+    def test_trv_02_c(mongo, request):
+&gt;       net = Network(request, mongo, tag("TRV-02-C"), trip=False)
+
+tests/test_travel.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066728,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_02_d" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066742,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_02_d&gt;&gt;
+
+    def test_trv_02_d(mongo, request):
+&gt;       net = Network(request, mongo, tag("TRV-02-D"))
+
+tests/test_travel.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066742,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_03_a" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066756,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_03_a&gt;&gt;
+
+    def test_trv_03_a(mongo, request):
+&gt;       net = Network(request, mongo, tag("TRV-03-A"), trip=False)
+
+tests/test_travel.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066756,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_03_c" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066770,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_03_c&gt;&gt;
+
+    def test_trv_03_c(mongo, request):
+&gt;       net = Network(request, mongo, tag("TRV-03-C"))
+
+tests/test_travel.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066770,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_03_d" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066792,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_03_d&gt;&gt;
+
+    def test_trv_03_d(mongo, request):
+&gt;       net = Network(request, mongo, tag("TRV-03-D"), trip=False)
+
+tests/test_travel.py:157: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066792,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_04_a" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_04_c" time="0.001" /><testcase classname="tests.test_travel" name="test_trv_05_a" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066809,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_05_a&gt;&gt;
+
+    def test_trv_05_a(mongo, request):
+&gt;       net = Network(request, mongo, tag("TRV-05-A"))
+
+tests/test_travel.py:197: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066809,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_05_c" time="0.004" /><testcase classname="tests.test_travel" name="test_trv_06_a" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066827,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_06_a&gt;&gt;
+
+    def test_trv_06_a(mongo, request):
+        prefix = tag("TRV-06-A")
+&gt;       a = Network(request, mongo, prefix)
+
+tests/test_travel.py:228: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066827,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_06_d" time="0.001" /><testcase classname="tests.test_travel" name="test_trv_07_a" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066842,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_a&gt;&gt;
+
+    def test_trv_07_a(mongo, request):
+        prefix = tag("TRV-07-A")
+&gt;       net = Network(request, mongo, prefix)
+
+tests/test_travel.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066842,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_b" time="0.006"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066855,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_b&gt;&gt;
+
+    def test_trv_07_b(mongo, request):
+&gt;       net = Network(request, mongo, tag("TRV-07-B"))
+
+tests/test_travel.py:293: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066855,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_d" time="0.006"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066868,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_d&gt;&gt;
+
+    def test_trv_07_d(mongo, request):
+&gt;       net = Network(request, mongo, tag("TRV-07-D"))
+
+tests/test_travel.py:313: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066868,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_e" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066882,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_e&gt;&gt;
+
+    def test_trv_07_e(mongo, request):
+&gt;       net = Network(request, mongo, tag("TRV-07-E"))
+
+tests/test_travel.py:327: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066882,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_f" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_08_a" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066898,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_08_a&gt;&gt;
+
+    def test_trv_08_a(mongo, request):
+&gt;       net = Network(request, mongo, tag("TRV-08-A"))
+
+tests/test_travel.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066898,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_08_d" time="0.007"><failure message="AssertionError: fixture creation failed: HTTP 400: {&quot;timestamp&quot;:1798235066913,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;exception&quot;:&quot;org.springframework.web.bind.MethodArgumentNotValidException&quot;,&quot;errors&quot;:[{&quot;codes&quot;:[&quot;NotNull.trainTypeRequest.manufacturer&quot;,&quot;NotNull.manufacturer&quot;,&quot;NotNull.java.lang.String&quot;,&quot;NotNull&quot;],&quot;arguments&quot;:[{&quot;codes&quot;:[&quot;trainTypeRequest.m">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9e9a7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_08_d&gt;&gt;
+
+    def test_trv_08_d(mongo, request):
+&gt;       net = Network(request, mongo, tag("TRV-08-D"))
+
+tests/test_travel.py:380: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/fixtures.py:107: in __init__
+    _created(api("train", "POST", TRN, {"id": tt, "economyClass": self.ECONOMY,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [400]&gt;
+
+    def _created(response):
+        """Precondition of a fixture creation call: Response.status 1. Returns $.data."""
+&gt;       assert response.json()["status"] == 1, \
+            f"fixture creation failed: HTTP {response.status_code}: {response.text[:300]}"
+E       AssertionError: fixture creation failed: HTTP 400: {"timestamp":1798235066913,"status":400,"error":"Bad Request","exception":"org.springframework.web.bind.MethodArgumentNotValidException","errors":[{"codes":["NotNull.trainTypeRequest.manufacturer","NotNull.manufacturer","NotNull.java.lang.String","NotNull"],"arguments":[{"codes":["trainTypeRequest.m
+
+tests/fixtures.py:42: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_08_e" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_08_f" time="0.001" /><testcase classname="tests.test_travel" name="test_trv_09_a" time="0.006" /><testcase classname="tests.test_travel" name="test_trv_09_c" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_10_a" time="0.004" /><testcase classname="tests.test_travel" name="test_trv_10_c" time="0.001" /><testcase classname="tests.test_travel" name="test_trv_10_d" time="0.001" /><testcase classname="tests.test_travel" name="test_trv_11_a" time="0.019" /><testcase classname="tests.test_user" name="test_usr_01_a" time="0.003" /><testcase classname="tests.test_user" name="test_usr_02_a" time="0.003" /><testcase classname="tests.test_user" name="test_usr_02_b" time="0.002" /><testcase classname="tests.test_user" name="test_usr_02_c" time="0.002" /><testcase classname="tests.test_user" name="test_usr_03_a" time="0.001" /><testcase classname="tests.test_user" name="test_usr_03_c" time="0.001" /><testcase classname="tests.test_user" name="test_usr_04_a" time="0.001" /><testcase classname="tests.test_user" name="test_usr_04_c" time="0.005" /></testsuite></testsuites>

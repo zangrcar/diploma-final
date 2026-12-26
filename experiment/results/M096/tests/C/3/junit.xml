@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.111" timestamp="2026-12-26T00:36:03.246155+00:00" hostname="eac432514f39"><testcase classname="tests.test_inside_payment" name="test_ipy_07_a" time="0.039" /></testsuite></testsuites>

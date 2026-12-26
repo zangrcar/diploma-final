@@ -1,0 +1,25 @@
+{
+  "change": "M048",
+  "strategy": "C",
+  "repetition": 3,
+  "duration": 0.9861117500113323,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_config.py::test_cfg_02_a",
+    "tests/test_config.py::test_cfg_02_b",
+    "tests/test_config.py::test_cfg_03_a",
+    "tests/test_config.py::test_cfg_03_b",
+    "tests/test_config.py::test_cfg_03_c",
+    "tests/test_config.py::test_cfg_03_d",
+    "tests/test_config.py::test_cfg_05_a"
+  ],
+  "results": {
+    "tests/test_config.py::test_cfg_02_a": "passed",
+    "tests/test_config.py::test_cfg_02_b": "passed",
+    "tests/test_config.py::test_cfg_03_a": "passed",
+    "tests/test_config.py::test_cfg_03_b": "passed",
+    "tests/test_config.py::test_cfg_03_c": "passed",
+    "tests/test_config.py::test_cfg_03_d": "passed",
+    "tests/test_config.py::test_cfg_05_a": "passed"
+  }
+}

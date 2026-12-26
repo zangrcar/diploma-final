@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.097" timestamp="2026-12-25T21:13:12.052109+00:00" hostname="d28d49d2e2b6"><testcase classname="tests.test_assurance" name="test_asr_05_a" time="0.014"><failure message="assert 405 == 200&#10; +  where 405 = &lt;Response [405]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb260f880&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_05_a&gt;&gt;
+
+    def test_asr_05_a(mongo, request):
+        _, order_id = own_assurance(request, mongo)
+    
+        response = api(S, "DELETE", f"{AS}/assurances/orderid/{order_id}")
+    
+&gt;       assert response.status_code == 200
+E       assert 405 == 200
+E        +  where 405 = &lt;Response [405]&gt;.status_code
+
+tests/test_assurance.py:188: AssertionError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_05_c" time="0.004"><failure message="assert 405 == 200&#10; +  where 405 = &lt;Response [405]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb260f880&gt;
+
+    def test_asr_05_c(mongo):
+        before = mongo("assurance").assurance.count_documents({})
+    
+        response = api(S, "DELETE", f"{AS}/assurances/orderid/{uuid.uuid4()}")
+    
+&gt;       assert response.status_code == 200
+E       assert 405 == 200
+E        +  where 405 = &lt;Response [405]&gt;.status_code
+
+tests/test_assurance.py:201: AssertionError</failure></testcase></testsuite></testsuites>

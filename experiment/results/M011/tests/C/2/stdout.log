@@ -1,0 +1,36 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________________________________ test_asr_05_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff8697b880>
+request = <FixtureRequest for <Function test_asr_05_a>>
+
+    def test_asr_05_a(mongo, request):
+        _, order_id = own_assurance(request, mongo)
+    
+        response = api(S, "DELETE", f"{AS}/assurances/orderid/{order_id}")
+    
+>       assert response.status_code == 200
+E       assert 405 == 200
+E        +  where 405 = <Response [405]>.status_code
+
+tests/test_assurance.py:188: AssertionError
+________________________________ test_asr_05_c _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff8697b880>
+
+    def test_asr_05_c(mongo):
+        before = mongo("assurance").assurance.count_documents({})
+    
+        response = api(S, "DELETE", f"{AS}/assurances/orderid/{uuid.uuid4()}")
+    
+>       assert response.status_code == 200
+E       assert 405 == 200
+E        +  where 405 = <Response [405]>.status_code
+
+tests/test_assurance.py:201: AssertionError
+------- generated xml file: /experiment/results/M011/tests/C/2/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_assurance.py::test_asr_05_a - assert 405 == 200
+FAILED tests/test_assurance.py::test_asr_05_c - assert 405 == 200
+2 failed in 0.09s

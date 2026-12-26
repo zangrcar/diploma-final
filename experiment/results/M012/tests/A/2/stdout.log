@@ -1,0 +1,35 @@
+........................................................................ [ 25%]
+..................................................FF.................... [ 50%]
+........................................................................ [ 75%]
+........................................................................ [100%]
+=================================== FAILURES ===================================
+________________________________ test_ord_12_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffb4997f60>
+request = <FixtureRequest for <Function test_ord_12_a>>
+
+    def test_ord_12_a(mongo, request):
+        created, _ = own_order(request, mongo, tag("ORD-12-A"), price="123.45")
+    
+        response = api(S, "GET", f"{BASE}/price/{created['id']}")
+    
+>       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = <Response [400]>.status_code
+
+tests/test_order.py:660: AssertionError
+________________________________ test_ord_12_c _________________________________
+
+    def test_ord_12_c():
+        response = api(S, "GET", f"{BASE}/price/{uuid.uuid4()}")
+    
+>       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = <Response [400]>.status_code
+
+tests/test_order.py:671: AssertionError
+------- generated xml file: /experiment/results/M012/tests/A/2/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_order.py::test_ord_12_a - assert 400 == 200
+FAILED tests/test_order.py::test_ord_12_c - assert 400 == 200
+2 failed, 286 passed in 19.84s

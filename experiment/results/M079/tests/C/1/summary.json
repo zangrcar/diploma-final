@@ -1,0 +1,19 @@
+{
+  "change": "M079",
+  "strategy": "C",
+  "repetition": 1,
+  "duration": 1.16396504198201,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_preserve.py::test_prs_01_a",
+    "tests/test_preserve.py::test_prs_01_c",
+    "tests/test_seat.py::test_sea_01_a",
+    "tests/test_seat.py::test_sea_01_c"
+  ],
+  "results": {
+    "tests/test_preserve.py::test_prs_01_a": "passed",
+    "tests/test_preserve.py::test_prs_01_c": "passed",
+    "tests/test_seat.py::test_sea_01_a": "passed",
+    "tests/test_seat.py::test_sea_01_c": "passed"
+  }
+}

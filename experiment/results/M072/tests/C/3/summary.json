@@ -1,0 +1,15 @@
+{
+  "change": "M072",
+  "strategy": "C",
+  "repetition": 3,
+  "duration": 1.0153753749327734,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_order.py::test_ord_06_a",
+    "tests/test_order.py::test_ord_06_c"
+  ],
+  "results": {
+    "tests/test_order.py::test_ord_06_a": "passed",
+    "tests/test_order.py::test_ord_06_c": "passed"
+  }
+}

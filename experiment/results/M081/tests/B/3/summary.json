@@ -1,0 +1,39 @@
+{
+  "change": "M081",
+  "strategy": "B",
+  "repetition": 3,
+  "duration": 1.6888895409647375,
+  "exit_code": 1,
+  "selected": [
+    "tests/test_preserve.py::test_prs_01_a",
+    "tests/test_preserve.py::test_prs_01_c",
+    "tests/test_ticketinfo.py::test_tki_01_a",
+    "tests/test_ticketinfo.py::test_tki_01_b",
+    "tests/test_ticketinfo.py::test_tki_01_e",
+    "tests/test_ticketinfo.py::test_tki_01_f",
+    "tests/test_ticketinfo.py::test_tki_02_a",
+    "tests/test_ticketinfo.py::test_tki_02_c",
+    "tests/test_travel.py::test_trv_07_a",
+    "tests/test_travel.py::test_trv_07_b",
+    "tests/test_travel.py::test_trv_07_d",
+    "tests/test_travel.py::test_trv_07_e",
+    "tests/test_travel.py::test_trv_08_a",
+    "tests/test_travel.py::test_trv_08_d"
+  ],
+  "results": {
+    "tests/test_preserve.py::test_prs_01_a": "failed",
+    "tests/test_preserve.py::test_prs_01_c": "failed",
+    "tests/test_ticketinfo.py::test_tki_01_a": "passed",
+    "tests/test_ticketinfo.py::test_tki_01_b": "passed",
+    "tests/test_ticketinfo.py::test_tki_01_e": "passed",
+    "tests/test_ticketinfo.py::test_tki_01_f": "passed",
+    "tests/test_ticketinfo.py::test_tki_02_a": "passed",
+    "tests/test_ticketinfo.py::test_tki_02_c": "passed",
+    "tests/test_travel.py::test_trv_07_a": "failed",
+    "tests/test_travel.py::test_trv_07_b": "failed",
+    "tests/test_travel.py::test_trv_07_d": "passed",
+    "tests/test_travel.py::test_trv_07_e": "passed",
+    "tests/test_travel.py::test_trv_08_a": "failed",
+    "tests/test_travel.py::test_trv_08_d": "passed"
+  }
+}

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="20" time="0.734" timestamp="2026-12-25T21:37:38.439120+00:00" hostname="8666b6b58efd"><testcase classname="tests.test_config" name="test_cfg_01_a" time="0.004" /><testcase classname="tests.test_config" name="test_cfg_02_a" time="0.008" /><testcase classname="tests.test_config" name="test_cfg_02_b" time="0.004"><failure message="jsonschema.exceptions.ValidationError: {'name': 't4cfg02b15dc2ccfg', 'description': None} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Config'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'name': 't4cfg02b15dc2ccfg', 'description': None}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb6611e40&gt;
+request = &lt;FixtureRequest for &lt;Function test_cfg_02_b&gt;&gt;
+
+    def test_cfg_02_b(mongo, request):
+        config = own_config(request, mongo, tag("CFG-02-B"))
+    
+        # value omitted: default "".
+        response = api(S, "PUT", CF, {"name": config["name"]})
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_config.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...esponseConfig', 'components': {'schemas': {'Config': {'properties': {'descri...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'description': None, 'name': 't4cfg02b15dc2ccfg'}, 'msg': 'Update success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'name': 't4cfg02b15dc2ccfg', 'description': None} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'name': 't4cfg02b15dc2ccfg', 'description': None} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Config'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'name': 't4cfg02b15dc2ccfg', 'description': None}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_config" name="test_cfg_02_c" time="0.003" /><testcase classname="tests.test_config" name="test_cfg_02_d" time="0.003" /><testcase classname="tests.test_config" name="test_cfg_03_a" time="0.003" /><testcase classname="tests.test_config" name="test_cfg_03_b" time="0.003"><failure message="jsonschema.exceptions.ValidationError: {'name': 't4cfg03be6e6d1cfg', 'description': None} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Config'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'name': 't4cfg03be6e6d1cfg', 'description': None}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb6611e40&gt;
+request = &lt;FixtureRequest for &lt;Function test_cfg_03_b&gt;&gt;
+
+    def test_cfg_03_b(mongo, request):
+        config = own_config(request, mongo, tag("CFG-03-B"), create=False)
+    
+        response = api(S, "POST", CF, {"name": config["name"]})
+    
+        assert response.status_code == 201
+&gt;       validate_response(S, response)
+
+tests/test_config.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...esponseConfig', 'components': {'schemas': {'Config': {'properties': {'descri...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'description': None, 'name': 't4cfg03be6e6d1cfg'}, 'msg': 'Create success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'name': 't4cfg03be6e6d1cfg', 'description': None} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'name': 't4cfg03be6e6d1cfg', 'description': None} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Config'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'name': 't4cfg03be6e6d1cfg', 'description': None}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_config" name="test_cfg_03_c" time="0.004" /><testcase classname="tests.test_config" name="test_cfg_03_d" time="0.003" /><testcase classname="tests.test_config" name="test_cfg_04_a" time="0.002" /><testcase classname="tests.test_config" name="test_cfg_04_c" time="0.002" /><testcase classname="tests.test_config" name="test_cfg_05_a" time="0.004" /><testcase classname="tests.test_config" name="test_cfg_05_c" time="0.002" /><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.176" /><testcase classname="tests.test_preserve" name="test_prs_01_c" time="0.121" /><testcase classname="tests.test_seat" name="test_sea_02_a" time="0.027" /><testcase classname="tests.test_seat" name="test_sea_02_c" time="0.021" /><testcase classname="tests.test_travel" name="test_trv_07_a" time="0.079" /><testcase classname="tests.test_travel" name="test_trv_07_b" time="0.068" /><testcase classname="tests.test_travel" name="test_trv_08_a" time="0.066" /></testsuite></testsuites>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="0.143" timestamp="2026-12-25T23:13:15.203494+00:00" hostname="be7e10ae1b4d"><testcase classname="tests.test_inside_payment" name="test_ipy_01_c" time="0.034" /><testcase classname="tests.test_payment" name="test_pay_01_a" time="0.007" /><testcase classname="tests.test_payment" name="test_pay_02_a" time="0.004" /><testcase classname="tests.test_payment" name="test_pay_02_b" time="0.004" /><testcase classname="tests.test_payment" name="test_pay_02_f" time="0.009"><failure message="assert 409 == 200&#10; +  where 409 = &lt;Response [409]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9757c2c0&gt;
+request = &lt;FixtureRequest for &lt;Function test_pay_02_f&gt;&gt;
+
+    def test_pay_02_f(mongo, request):
+        user_id, order_id = new_user(request, mongo), str(uuid.uuid4())
+        setup = api(S, "POST", PAY, {"orderId": order_id, "userId": user_id, "price": "64.0"})
+        assert setup.json()["status"] == 1, setup.text
+    
+        # Repeated payment for the same orderId.
+        response = api(S, "POST", PAY, {"orderId": order_id, "userId": user_id, "price": "64.0"})
+    
+&gt;       assert response.status_code == 200
+E       assert 409 == 200
+E        +  where 409 = &lt;Response [409]&gt;.status_code
+
+tests/test_payment.py:83: AssertionError</failure></testcase></testsuite></testsuites>

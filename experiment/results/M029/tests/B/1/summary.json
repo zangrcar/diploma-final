@@ -1,0 +1,43 @@
+{
+  "change": "M029",
+  "strategy": "B",
+  "repetition": 1,
+  "duration": 1.3450537499738857,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_preserve.py::test_prs_01_a",
+    "tests/test_preserve.py::test_prs_01_c",
+    "tests/test_preserve.py::test_prs_01_d",
+    "tests/test_preserve.py::test_prs_01_e",
+    "tests/test_security.py::test_sec_01_a",
+    "tests/test_security.py::test_sec_02_a",
+    "tests/test_security.py::test_sec_02_b",
+    "tests/test_security.py::test_sec_02_c",
+    "tests/test_security.py::test_sec_03_a",
+    "tests/test_security.py::test_sec_03_b",
+    "tests/test_security.py::test_sec_03_c",
+    "tests/test_security.py::test_sec_04_a",
+    "tests/test_security.py::test_sec_04_c",
+    "tests/test_security.py::test_sec_05_a",
+    "tests/test_security.py::test_sec_05_c1",
+    "tests/test_security.py::test_sec_05_c2"
+  ],
+  "results": {
+    "tests/test_preserve.py::test_prs_01_a": "passed",
+    "tests/test_preserve.py::test_prs_01_c": "passed",
+    "tests/test_preserve.py::test_prs_01_d": "passed",
+    "tests/test_preserve.py::test_prs_01_e": "passed",
+    "tests/test_security.py::test_sec_01_a": "passed",
+    "tests/test_security.py::test_sec_02_a": "passed",
+    "tests/test_security.py::test_sec_02_b": "passed",
+    "tests/test_security.py::test_sec_02_c": "passed",
+    "tests/test_security.py::test_sec_03_a": "passed",
+    "tests/test_security.py::test_sec_03_b": "passed",
+    "tests/test_security.py::test_sec_03_c": "passed",
+    "tests/test_security.py::test_sec_04_a": "passed",
+    "tests/test_security.py::test_sec_04_c": "passed",
+    "tests/test_security.py::test_sec_05_a": "passed",
+    "tests/test_security.py::test_sec_05_c1": "passed",
+    "tests/test_security.py::test_sec_05_c2": "passed"
+  }
+}

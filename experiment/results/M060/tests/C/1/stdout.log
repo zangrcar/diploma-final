@@ -1,0 +1,16 @@
+..............F.....                                                     [100%]
+=================================== FAILURES ===================================
+________________________________ test_trn_04_c _________________________________
+
+    def test_trn_04_c():
+        response = api(S, "GET", f"{TRN}/{tag('TRN-04-C')}unknown")
+    
+>       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+tests/test_train.py:169: AssertionError
+------- generated xml file: /experiment/results/M060/tests/C/1/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_train.py::test_trn_04_c - assert 404 == 200
+1 failed, 19 passed in 1.06s

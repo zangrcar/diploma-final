@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="20" time="0.390" timestamp="2026-12-25T21:05:54.621441+00:00" hostname="6ec198e71093"><testcase classname="tests.test_cancel" name="test_can_01_a" time="0.052" /><testcase classname="tests.test_cancel" name="test_can_01_c1" time="0.023" /><testcase classname="tests.test_cancel" name="test_can_01_c2" time="0.025" /><testcase classname="tests.test_cancel" name="test_can_01_d" time="0.014" /><testcase classname="tests.test_cancel" name="test_can_01_e" time="0.012" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_a" time="0.023" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_c" time="0.022" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_e" time="0.011" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_f" time="0.019" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_g" time="0.007" /><testcase classname="tests.test_inside_payment" name="test_ipy_02_a" time="0.009" /><testcase classname="tests.test_inside_payment" name="test_ipy_03_a" time="0.011"><failure message="AssertionError: assert [('eef625e3-4... '12.5', 'D')] == [('eef625e3-4... '12.5', 'E')]&#10;  &#10;  At index 0 diff: ('eef625e3-444d-4502-b31b-fb741d4bf6e8', '12.5', 'D') != ('eef625e3-444d-4502-b31b-fb741d4bf6e8', '12.5', 'E')&#10;  Use -v to get more diff">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffa8876700&gt;
+request = &lt;FixtureRequest for &lt;Function test_ipy_03_a&gt;&gt;
+
+    def test_ipy_03_a(mongo, request):
+        person = Person(request, mongo, tag("IPY-03-A"), contact=False)
+        person.wallet(100)
+        order_id = str(uuid.uuid4())
+        setup = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": order_id, "tripId": "G1234",
+                                                    "price": "12.5"})
+        assert setup.json()["status"] == 1, setup.text
+    
+        response = api(S, "GET", IP + "/payment")
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        mine = [(x.get("userId"), x.get("price"), x.get("type"))
+                for x in response.json()["data"] if x.get("orderId") == order_id]
+&gt;       assert mine == [(person.id, "12.5", "E")]
+E       AssertionError: assert [('eef625e3-4... '12.5', 'D')] == [('eef625e3-4... '12.5', 'E')]
+E         
+E         At index 0 diff: ('eef625e3-444d-4502-b31b-fb741d4bf6e8', '12.5', 'D') != ('eef625e3-444d-4502-b31b-fb741d4bf6e8', '12.5', 'E')
+E         Use -v to get more diff
+
+tests/test_inside_payment.py:163: AssertionError</failure></testcase><testcase classname="tests.test_inside_payment" name="test_ipy_04_a" time="0.002" /><testcase classname="tests.test_inside_payment" name="test_ipy_05_a" time="0.008" /><testcase classname="tests.test_inside_payment" name="test_ipy_06_a" time="0.010" /><testcase classname="tests.test_inside_payment" name="test_ipy_06_b" time="0.008" /><testcase classname="tests.test_inside_payment" name="test_ipy_06_g" time="0.007" /><testcase classname="tests.test_inside_payment" name="test_ipy_07_a" time="0.014" /><testcase classname="tests.test_inside_payment" name="test_ipy_08_a" time="0.005" /><testcase classname="tests.test_inside_payment" name="test_ipy_08_c" time="0.012" /></testsuite></testsuites>

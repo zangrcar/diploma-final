@@ -1,0 +1,15 @@
+{
+  "change": "M009",
+  "strategy": "C",
+  "repetition": 1,
+  "duration": 0.4811100419610739,
+  "exit_code": 1,
+  "selected": [
+    "tests/test_station.py::test_sta_06_a",
+    "tests/test_station.py::test_sta_06_c"
+  ],
+  "results": {
+    "tests/test_station.py::test_sta_06_a": "failed",
+    "tests/test_station.py::test_sta_06_c": "failed"
+  }
+}

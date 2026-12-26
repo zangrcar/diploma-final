@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="14" time="0.810" timestamp="2026-12-26T00:00:53.308328+00:00" hostname="fc31c67fc2bb"><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.156"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff82e280e0&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_a&gt;&gt;
+
+    def test_prs_01_a(mongo, request):
+        t = tag("PRS-01-A")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t)
+    
+        response = api(S, "POST", PRS, {**reservation(person, net), "seatType": 2, "assurance": 1, **NEUTRAL})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_preserve.py:61: AssertionError</failure></testcase><testcase classname="tests.test_preserve" name="test_prs_01_c" time="0.098"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff82e280e0&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_c&gt;&gt;
+
+    def test_prs_01_c(mongo, request):
+        t = tag("PRS-01-C")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t)
+    
+        # seatType and assurance omitted: defaults 0 (second-class branch) and no assurance.
+        response = api(S, "POST", PRS, reservation(person, net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_preserve.py:93: AssertionError</failure></testcase><testcase classname="tests.test_ticketinfo" name="test_tki_01_a" time="0.026" /><testcase classname="tests.test_ticketinfo" name="test_tki_01_b" time="0.023" /><testcase classname="tests.test_ticketinfo" name="test_tki_01_e" time="0.022" /><testcase classname="tests.test_ticketinfo" name="test_tki_01_f" time="0.002" /><testcase classname="tests.test_ticketinfo" name="test_tki_02_a" time="0.005" /><testcase classname="tests.test_ticketinfo" name="test_tki_02_c" time="0.004" /><testcase classname="tests.test_travel" name="test_trv_07_a" time="0.082"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff82e280e0&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_a&gt;&gt;
+
+    def test_trv_07_a(mongo, request):
+        prefix = tag("TRV-07-A")
+        net = Network(request, mongo, prefix)
+        # A consistent trip on the reverse route Z -&gt; Y -&gt; X over the same stations must be excluded.
+        reverse_route = "t4-" + prefix + "rev"
+        reverse_trip = trip_number()
+        request.addfinalizer(lambda: mongo("route").routes.delete_many({"_id": reverse_route}))
+        request.addfinalizer(lambda: mongo("price").price_config.delete_many({"routeId": reverse_route}))
+        own_trip_cleanup(request, mongo, reverse_trip)
+        setup = api("route", "POST", RT, {"id": reverse_route, "startStation": net.ids[2], "endStation": net.ids[0],
+                                          "stationList": ",".join(reversed(net.ids)), "distanceList": "0,180,300"})
+        assert setup.json()["status"] == 1, setup.text
+        setup = api("price", "POST", PR, {"routeId": reverse_route, "trainType": net.train_type,
+                                          "basicPriceRate": Network.BASIC, "firstClassPriceRate": Network.FIRST})
+        assert setup.json()["status"] == 1, setup.text
+        setup = api("travel", "POST", TR + "/trips", {
+            "tripId": reverse_trip, "trainTypeId": net.train_type, "routeId": reverse_route,
+            "startingStationId": net.ids[2], "stationsId": net.ids[1], "terminalStationId": net.ids[0],
+            "startingTime": TRIP_START_MS, "endTime": TRIP_START_MS + 300 * 60 * 1000})
+        assert setup.json()["status"] == 1, setup.text
+    
+        response = api(S, "POST", TR + "/trips/left", search(net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:281: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_b" time="0.088"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff82e280e0&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_b&gt;&gt;
+
+    def test_trv_07_b(mongo, request):
+        net = Network(request, mongo, tag("TRV-07-B"))
+        query = search(net)
+        # departureTime omitted: default "now" (an explicit null would yield the bare [] branch).
+        query.pop("departureTime")
+    
+        response = api(S, "POST", TR + "/trips/left", query)
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:302: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_d" time="0.027" /><testcase classname="tests.test_travel" name="test_trv_07_e" time="0.025" /><testcase classname="tests.test_travel" name="test_trv_08_a" time="0.104"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff82e280e0&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_08_a&gt;&gt;
+
+    def test_trv_08_a(mongo, request):
+        net = Network(request, mongo, tag("TRV-08-A"))
+    
+        response = api(S, "POST", TR + "/trip_detail", detail(net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:362: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_08_d" time="0.028" /></testsuite></testsuites>

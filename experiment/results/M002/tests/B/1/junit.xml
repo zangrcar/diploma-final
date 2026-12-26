@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="9" time="0.948" timestamp="2026-12-25T20:51:40.285183+00:00" hostname="ba988b02e1d6"><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.224" /><testcase classname="tests.test_preserve" name="test_prs_01_c" time="0.158" /><testcase classname="tests.test_seat" name="test_sea_01_a" time="0.045"><failure message="jsonschema.exceptions.ValidationError: {'seatNo': '10', 'startStation': 't4sea01a273973x', 'destStation': 't4sea01a273973z'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Ticket'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'seatNo': '10',&#10;     'startStation': 't4sea01a273973x',&#10;     'destStation': 't4sea01a273973z'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9a1045e0&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_01_a&gt;&gt;
+
+    def test_sea_01_a(mongo, request):
+        prefix = tag("SEA-01-A")
+        net = Network(request, mongo, prefix)   # economy capacity 11
+        account = str(uuid.uuid4())
+        for seat in (3, 4):
+            sell(request, mongo, prefix, net, account, seat, net.ids[0], net.ids[2])
+        orders_before = mongo("order").orders.count_documents({"trainNumber": net.trip_id})
+    
+        response = api(S, "POST", SE, {"travelDate": TRAVEL_MS, "trainNumber": net.trip_id,
+                                       "startStation": net.ids[0], "destStation": net.ids[2], "seatType": 3})
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_seat.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...esponseTicket', 'components': {'schemas': {'ResponseInteger': {'properties':...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'destStation': 't4sea01a273973z', 'seatNo': '10', 'startStation': 't4sea01a273973x'}, 'msg': 'Use a new seat number!', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'seatNo': '10', 'startStation': 't4sea01a273973x', 'destStation': 't4sea01a273973z'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'seatNo': '10', 'startStation': 't4sea01a273973x', 'destStation': 't4sea01a273973z'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Ticket'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'seatNo': '10',
+E                'startStation': 't4sea01a273973x',
+E                'destStation': 't4sea01a273973z'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_seat" name="test_sea_01_c" time="0.036"><failure message="jsonschema.exceptions.ValidationError: {'seatNo': '5', 'startStation': 't4sea01c959898z', 'destStation': 't4sea01c959898w'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Ticket'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'seatNo': '5',&#10;     'startStation': 't4sea01c959898z',&#10;     'destStation': 't4sea01c959898w'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9a1045e0&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_01_c&gt;&gt;
+
+    def test_sea_01_c(mongo, request):
+        prefix = tag("SEA-01-C")
+        net = Network(request, mongo, prefix, stations=4)   # x, y, z, w; confort capacity 7
+        # Sold first-class seat 5 on x-&gt;y ends before the requested start z.
+        sell(request, mongo, prefix, net, str(uuid.uuid4()), 5, net.ids[0], net.ids[1], seat_class=2)
+    
+        response = api(S, "POST", SE, {"travelDate": TRAVEL_MS, "trainNumber": net.trip_id,
+                                       "startStation": net.ids[2], "destStation": net.ids[3], "seatType": 2})
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_seat.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...esponseTicket', 'components': {'schemas': {'ResponseInteger': {'properties':...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'destStation': 't4sea01c959898w', 'seatNo': '5', 'startStation': 't4sea01c959898z'}, 'msg': 'Use the previous distributed seat number!', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'seatNo': '5', 'startStation': 't4sea01c959898z', 'destStation': 't4sea01c959898w'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'seatNo': '5', 'startStation': 't4sea01c959898z', 'destStation': 't4sea01c959898w'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Ticket'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'seatNo': '5',
+E                'startStation': 't4sea01c959898z',
+E                'destStation': 't4sea01c959898w'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_seat" name="test_sea_02_a" time="0.034" /><testcase classname="tests.test_seat" name="test_sea_02_c" time="0.031" /><testcase classname="tests.test_travel" name="test_trv_07_a" time="0.112" /><testcase classname="tests.test_travel" name="test_trv_07_b" time="0.098" /><testcase classname="tests.test_travel" name="test_trv_08_a" time="0.090" /></testsuite></testsuites>

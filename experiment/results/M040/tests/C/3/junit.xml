@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="21" time="0.536" timestamp="2026-12-25T22:21:39.241828+00:00" hostname="371ba6bb3975"><testcase classname="tests.test_contacts" name="test_con_01_a" time="0.007" /><testcase classname="tests.test_contacts" name="test_con_02_a" time="0.005"><failure message="AssertionError: assert ('c94a2d0d-85...3a2f0B', None) == ('c94a2d0d-85... '9876543210')&#10;  &#10;  At index 5 diff: None != '9876543210'&#10;  Use -v to get more diff">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff9b106480&gt;
+request = &lt;FixtureRequest for &lt;Function test_con_02_a&gt;&gt;
+
+    def test_con_02_a(mongo, request):
+        created, contact = own_contact(request, mongo, tag("CON-02-A"))
+        new = {"id": created["id"], "accountId": contact["accountId"], "name": contact["name"] + " v2",
+               "documentType": 2, "documentNumber": contact["documentNumber"] + "B", "phoneNumber": "9876543210"}
+    
+        response = api(S, "PUT", CON, new)
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+&gt;       assert fields(response.json()["data"]) == tuple(new[k] for k in FIELDS)
+E       AssertionError: assert ('c94a2d0d-85...3a2f0B', None) == ('c94a2d0d-85... '9876543210')
+E         
+E         At index 5 diff: None != '9876543210'
+E         Use -v to get more diff
+
+tests/test_contacts.py:94: AssertionError</failure></testcase><testcase classname="tests.test_contacts" name="test_con_02_b" time="0.005" /><testcase classname="tests.test_contacts" name="test_con_02_c" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_02_d" time="0.004" /><testcase classname="tests.test_contacts" name="test_con_03_a" time="0.005" /><testcase classname="tests.test_contacts" name="test_con_03_b" time="0.003" /><testcase classname="tests.test_contacts" name="test_con_03_c" time="0.005" /><testcase classname="tests.test_contacts" name="test_con_03_d" time="0.003" /><testcase classname="tests.test_contacts" name="test_con_04_a" time="0.003" /><testcase classname="tests.test_contacts" name="test_con_04_c" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_05_a" time="0.005" /><testcase classname="tests.test_contacts" name="test_con_06_a" time="0.003" /><testcase classname="tests.test_contacts" name="test_con_06_b" time="0.003" /><testcase classname="tests.test_contacts" name="test_con_06_d" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_07_a" time="0.009" /><testcase classname="tests.test_contacts" name="test_con_07_d" time="0.002" /><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.186" /><testcase classname="tests.test_preserve" name="test_prs_01_c" time="0.118" /><testcase classname="tests.test_preserve" name="test_prs_01_d" time="0.035" /><testcase classname="tests.test_preserve" name="test_prs_01_e" time="0.028" /></testsuite></testsuites>

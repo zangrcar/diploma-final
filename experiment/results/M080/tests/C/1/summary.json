@@ -1,0 +1,13 @@
+{
+  "change": "M080",
+  "strategy": "C",
+  "repetition": 1,
+  "duration": 0.4589182500494644,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_security.py::test_sec_01_a"
+  ],
+  "results": {
+    "tests/test_security.py::test_sec_01_a": "passed"
+  }
+}

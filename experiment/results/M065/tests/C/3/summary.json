@@ -1,0 +1,13 @@
+{
+  "change": "M065",
+  "strategy": "C",
+  "repetition": 3,
+  "duration": 0.48582983401138335,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_route.py::test_rte_01_a"
+  ],
+  "results": {
+    "tests/test_route.py::test_rte_01_a": "passed"
+  }
+}

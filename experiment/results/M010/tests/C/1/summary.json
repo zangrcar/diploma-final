@@ -1,0 +1,15 @@
+{
+  "change": "M010",
+  "strategy": "C",
+  "repetition": 1,
+  "duration": 1.0237547080032527,
+  "exit_code": 1,
+  "selected": [
+    "tests/test_travel.py::test_trv_06_a",
+    "tests/test_travel.py::test_trv_06_d"
+  ],
+  "results": {
+    "tests/test_travel.py::test_trv_06_a": "failed",
+    "tests/test_travel.py::test_trv_06_d": "failed"
+  }
+}

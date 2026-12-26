@@ -1,0 +1,1 @@
+[{"id":"api-path-removed-without-deprecation","text":"API path removed without deprecation","level":3,"operation":"GET","operationId":"queryById","path":"/api/v1/stationservice/stations/name/{stationIdForName}","section":"paths","baseSource":{"file":"/experiment/openapi/ts-station-service.json","line":1,"column":1945,"endLine":1,"endColumn":4522},"fingerprint":"c07953bd1424"}]

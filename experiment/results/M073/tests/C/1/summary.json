@@ -1,0 +1,15 @@
+{
+  "change": "M073",
+  "strategy": "C",
+  "repetition": 1,
+  "duration": 1.00336645799689,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_order_other.py::test_oro_14_a",
+    "tests/test_order_other.py::test_oro_14_c"
+  ],
+  "results": {
+    "tests/test_order_other.py::test_oro_14_a": "passed",
+    "tests/test_order_other.py::test_oro_14_c": "passed"
+  }
+}

@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="14" time="0.977" timestamp="2026-12-25T20:56:22.202497+00:00" hostname="a229cd38daa2"><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.171"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff890b4d60&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_a&gt;&gt;
+
+    def test_prs_01_a(mongo, request):
+        t = tag("PRS-01-A")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t)
+    
+        response = api(S, "POST", PRS, {**reservation(person, net), "seatType": 2, "assurance": 1, **NEUTRAL})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_preserve.py:61: AssertionError</failure></testcase><testcase classname="tests.test_preserve" name="test_prs_01_c" time="0.121"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff890b4d60&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_c&gt;&gt;
+
+    def test_prs_01_c(mongo, request):
+        t = tag("PRS-01-C")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t)
+    
+        # seatType and assurance omitted: defaults 0 (second-class branch) and no assurance.
+        response = api(S, "POST", PRS, reservation(person, net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_preserve.py:93: AssertionError</failure></testcase><testcase classname="tests.test_ticketinfo" name="test_tki_01_a" time="0.029"><failure message="jsonschema.exceptions.ValidationError: {'status': True, 'percent': 1.0, 'trainType': {'id': 't4tki01a7a2399tt', 'economyClass': 11, 'confortClass': 7, 'averageSpeed': 60}, 'prices': [{'travelClass': 'confortClass', 'price': '225.0'}, {'travelClass': 'economyClass', 'price': '62.99999999999999'}], 'message': None} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TravelResult'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'status': True,&#10;     'percent': 1.0,&#10;     'trainType': {'id': 't4tki01a7a2399tt',&#10;                   'economyClass': 11,&#10;                   'confortClass': 7,&#10;                   'averageSpeed': 60},&#10;     'prices': [{'travelClass': 'confortClass', 'price': '225.0'},&#10;                {'travelClass': 'economyClass',&#10;                 'price': '62.99999999999999'}],&#10;     'message': None}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff890b4d60&gt;
+request = &lt;FixtureRequest for &lt;Function test_tki_01_a&gt;&gt;
+
+    def test_tki_01_a(mongo, request):
+        net = Network(request, mongo, tag("TKI-01-A"))
+        trip = net.trip_body(net.trip_id)
+        travel = {"trip": {"tripId": {"type": net.trip_id[0], "number": net.trip_id[1:]},
+                           "trainTypeId": trip["trainTypeId"], "routeId": trip["routeId"],
+                           "startingStationId": trip["startingStationId"], "stationsId": trip["stationsId"],
+                           "terminalStationId": trip["terminalStationId"], "startingTime": trip["startingTime"],
+                           "endTime": trip["endTime"]},
+                  "startingPlace": net.names[1], "endPlace": net.names[2], "departureTime": TRAVEL_MS}
+    
+        response = api(S, "POST", TI, travel)
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_ticketinfo.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...eTravelResult', 'components': {'schemas': {'ResponseString': {'properties': ...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'message': None, 'percent': 1.0, 'prices': [{'price': '225.0', 'travelClass': 'confortClass'}, {'price': '62.99999999999999', 'travelClass': 'economyClass'}], 'status': True, ...}, 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'status': True, 'percent': 1.0, 'trainType': {'id': 't4tki01a7a2399tt', 'economyClass': 11, 'confo...lClass': 'economyClass', 'price': '62.99999999999999'}], 'message': None} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'status': True, 'percent': 1.0, 'trainType': {'id': 't4tki01a7a2399tt', 'economyClass': 11, 'confortClass': 7, 'averageSpeed': 60}, 'prices': [{'travelClass': 'confortClass', 'price': '225.0'}, {'travelClass': 'economyClass', 'price': '62.99999999999999'}], 'message': None} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TravelResult'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'status': True,
+E                'percent': 1.0,
+E                'trainType': {'id': 't4tki01a7a2399tt',
+E                              'economyClass': 11,
+E                              'confortClass': 7,
+E                              'averageSpeed': 60},
+E                'prices': [{'travelClass': 'confortClass', 'price': '225.0'},
+E                           {'travelClass': 'economyClass',
+E                            'price': '62.99999999999999'}],
+E                'message': None}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_ticketinfo" name="test_tki_01_b" time="0.029"><failure message="jsonschema.exceptions.ValidationError: {'status': True, 'percent': 1.0, 'trainType': {'id': 't4tki01b35e179tt', 'economyClass': 11, 'confortClass': 7, 'averageSpeed': 60}, 'prices': [{'travelClass': 'confortClass', 'price': '375.0'}, {'travelClass': 'economyClass', 'price': '105.0'}], 'message': None} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TravelResult'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'status': True,&#10;     'percent': 1.0,&#10;     'trainType': {'id': 't4tki01b35e179tt',&#10;                   'economyClass': 11,&#10;                   'confortClass': 7,&#10;                   'averageSpeed': 60},&#10;     'prices': [{'travelClass': 'confortClass', 'price': '375.0'},&#10;                {'travelClass': 'economyClass', 'price': '105.0'}],&#10;     'message': None}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff890b4d60&gt;
+request = &lt;FixtureRequest for &lt;Function test_tki_01_b&gt;&gt;
+
+    def test_tki_01_b(mongo, request):
+        net = Network(request, mongo, tag("TKI-01-B"), trip=False)
+    
+        response = api(S, "POST", TI, minimal_travel(net))
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_ticketinfo.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...eTravelResult', 'components': {'schemas': {'ResponseString': {'properties': ...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'message': None, 'percent': 1.0, 'prices': [{'price': '375.0', 'travelClass': 'confortClass'}, {'price': '105.0', 'travelClass': 'economyClass'}], 'status': True, ...}, 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'status': True, 'percent': 1.0, 'trainType': {'id': 't4tki01b35e179tt', 'economyClass': 11, 'confo...0'}, {'travelClass': 'economyClass', 'price': '105.0'}], 'message': None} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'status': True, 'percent': 1.0, 'trainType': {'id': 't4tki01b35e179tt', 'economyClass': 11, 'confortClass': 7, 'averageSpeed': 60}, 'prices': [{'travelClass': 'confortClass', 'price': '375.0'}, {'travelClass': 'economyClass', 'price': '105.0'}], 'message': None} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TravelResult'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'status': True,
+E                'percent': 1.0,
+E                'trainType': {'id': 't4tki01b35e179tt',
+E                              'economyClass': 11,
+E                              'confortClass': 7,
+E                              'averageSpeed': 60},
+E                'prices': [{'travelClass': 'confortClass', 'price': '375.0'},
+E                           {'travelClass': 'economyClass', 'price': '105.0'}],
+E                'message': None}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_ticketinfo" name="test_tki_01_e" time="0.035"><failure message="jsonschema.exceptions.ValidationError: {'status': False, 'percent': 1.0, 'trainType': {'id': 't4tki01e116904tt', 'economyClass': 11, 'confortClass': 7, 'averageSpeed': 60}, 'prices': [{'travelClass': 'confortClass', 'price': '120.0'}, {'travelClass': 'economyClass', 'price': '95.0'}], 'message': None} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TravelResult'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'status': False,&#10;     'percent': 1.0,&#10;     'trainType': {'id': 't4tki01e116904tt',&#10;                   'economyClass': 11,&#10;                   'confortClass': 7,&#10;                   'averageSpeed': 60},&#10;     'prices': [{'travelClass': 'confortClass', 'price': '120.0'},&#10;                {'travelClass': 'economyClass', 'price': '95.0'}],&#10;     'message': None}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff890b4d60&gt;
+request = &lt;FixtureRequest for &lt;Function test_tki_01_e&gt;&gt;
+
+    def test_tki_01_e(mongo, request):
+        prefix = tag("TKI-01-E")
+        net = Network(request, mongo, prefix, trip=False)
+        travel = minimal_travel(net)
+        travel["endPlace"] = prefix + "Unknown"
+    
+        response = api(S, "POST", TI, travel)
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_ticketinfo.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...eTravelResult', 'components': {'schemas': {'ResponseString': {'properties': ...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'message': None, 'percent': 1.0, 'prices': [{'price': '120.0', 'travelClass': 'confortClass'}, {'price': '95.0', 'travelClass': 'economyClass'}], 'status': False, ...}, 'msg': 'Start place or end place not exist!', 'status': 0},)
+kwargs = {}
+error = &lt;ValidationError: "{'status': False, 'percent': 1.0, 'trainType': {'id': 't4tki01e116904tt', 'economyClass': 11, 'conf....0'}, {'travelClass': 'economyClass', 'price': '95.0'}], 'message': None} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'status': False, 'percent': 1.0, 'trainType': {'id': 't4tki01e116904tt', 'economyClass': 11, 'confortClass': 7, 'averageSpeed': 60}, 'prices': [{'travelClass': 'confortClass', 'price': '120.0'}, {'travelClass': 'economyClass', 'price': '95.0'}], 'message': None} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TravelResult'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'status': False,
+E                'percent': 1.0,
+E                'trainType': {'id': 't4tki01e116904tt',
+E                              'economyClass': 11,
+E                              'confortClass': 7,
+E                              'averageSpeed': 60},
+E                'prices': [{'travelClass': 'confortClass', 'price': '120.0'},
+E                           {'travelClass': 'economyClass', 'price': '95.0'}],
+E                'message': None}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_ticketinfo" name="test_tki_01_f" time="0.003" /><testcase classname="tests.test_ticketinfo" name="test_tki_02_a" time="0.009" /><testcase classname="tests.test_ticketinfo" name="test_tki_02_c" time="0.007" /><testcase classname="tests.test_travel" name="test_trv_07_a" time="0.113"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff890b4d60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_a&gt;&gt;
+
+    def test_trv_07_a(mongo, request):
+        prefix = tag("TRV-07-A")
+        net = Network(request, mongo, prefix)
+        # A consistent trip on the reverse route Z -&gt; Y -&gt; X over the same stations must be excluded.
+        reverse_route = "t4-" + prefix + "rev"
+        reverse_trip = trip_number()
+        request.addfinalizer(lambda: mongo("route").routes.delete_many({"_id": reverse_route}))
+        request.addfinalizer(lambda: mongo("price").price_config.delete_many({"routeId": reverse_route}))
+        own_trip_cleanup(request, mongo, reverse_trip)
+        setup = api("route", "POST", RT, {"id": reverse_route, "startStation": net.ids[2], "endStation": net.ids[0],
+                                          "stationList": ",".join(reversed(net.ids)), "distanceList": "0,180,300"})
+        assert setup.json()["status"] == 1, setup.text
+        setup = api("price", "POST", PR, {"routeId": reverse_route, "trainType": net.train_type,
+                                          "basicPriceRate": Network.BASIC, "firstClassPriceRate": Network.FIRST})
+        assert setup.json()["status"] == 1, setup.text
+        setup = api("travel", "POST", TR + "/trips", {
+            "tripId": reverse_trip, "trainTypeId": net.train_type, "routeId": reverse_route,
+            "startingStationId": net.ids[2], "stationsId": net.ids[1], "terminalStationId": net.ids[0],
+            "startingTime": TRIP_START_MS, "endTime": TRIP_START_MS + 300 * 60 * 1000})
+        assert setup.json()["status"] == 1, setup.text
+    
+        response = api(S, "POST", TR + "/trips/left", search(net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:281: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_b" time="0.102"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff890b4d60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_b&gt;&gt;
+
+    def test_trv_07_b(mongo, request):
+        net = Network(request, mongo, tag("TRV-07-B"))
+        query = search(net)
+        # departureTime omitted: default "now" (an explicit null would yield the bare [] branch).
+        query.pop("departureTime")
+    
+        response = api(S, "POST", TR + "/trips/left", query)
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:302: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_d" time="0.033" /><testcase classname="tests.test_travel" name="test_trv_07_e" time="0.035" /><testcase classname="tests.test_travel" name="test_trv_08_a" time="0.106"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff890b4d60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_08_a&gt;&gt;
+
+    def test_trv_08_a(mongo, request):
+        net = Network(request, mongo, tag("TRV-08-A"))
+    
+        response = api(S, "POST", TR + "/trip_detail", detail(net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:362: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_08_d" time="0.035" /></testsuite></testsuites>

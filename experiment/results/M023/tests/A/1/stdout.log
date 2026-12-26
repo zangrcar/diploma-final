@@ -1,0 +1,81 @@
+.....................................................................F.. [ 25%]
+FF.F.................................................................... [ 50%]
+........................................................................ [ 75%]
+........................................................................ [100%]
+=================================== FAILURES ===================================
+________________________________ test_ipy_03_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff8a2c7f60>
+request = <FixtureRequest for <Function test_ipy_03_a>>
+
+    def test_ipy_03_a(mongo, request):
+        person = Person(request, mongo, tag("IPY-03-A"), contact=False)
+        person.wallet(100)
+        order_id = str(uuid.uuid4())
+        setup = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": order_id, "tripId": "G1234",
+                                                    "price": "12.5"})
+>       assert setup.json()["status"] == 1, setup.text
+E       AssertionError: {"timestamp":1798234871797,"status":400,"error":"Bad Request","exception":"org.springframework.http.converter.HttpMessageNotReadableException","message":"JSON parse error: Expected a JSON number; nested exception is com.fasterxml.jackson.databind.JsonMappingException: Expected a JSON number\n at [Source: java.io.PushbackInputStream@22a8f9df; line: 1, column: 131] (through reference chain: inside_payment.entity.PaymentDifferenceInfo[\"price\"])","path":"/api/v1/inside_pay_service/inside_payment/difference"}
+E       assert 400 == 1
+
+tests/test_inside_payment.py:154: AssertionError
+________________________________ test_ipy_06_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff8a2c7f60>
+request = <FixtureRequest for <Function test_ipy_06_a>>
+
+    def test_ipy_06_a(mongo, request):
+        person = Person(request, mongo, tag("IPY-06-A"), contact=False)
+        person.wallet(100)
+        order_id = str(uuid.uuid4())
+    
+        response = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": order_id, "tripId": "G1234",
+                                                       "price": "30"})
+    
+>       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = <Response [400]>.status_code
+
+tests/test_inside_payment.py:209: AssertionError
+________________________________ test_ipy_06_b _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff8a2c7f60>
+request = <FixtureRequest for <Function test_ipy_06_b>>
+
+    def test_ipy_06_b(mongo, request):
+        person = Person(request, mongo, tag("IPY-06-B"), contact=False)
+        person.wallet(100)
+        order_id = str(uuid.uuid4())
+    
+        # tripId is not used by payDifference().
+        response = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": order_id, "price": "30"})
+    
+>       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = <Response [400]>.status_code
+
+tests/test_inside_payment.py:226: AssertionError
+________________________________ test_ipy_07_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff8a2c7f60>
+request = <FixtureRequest for <Function test_ipy_07_a>>
+
+    def test_ipy_07_a(mongo, request):
+        person = Person(request, mongo, tag("IPY-07-A"), contact=False)
+        person.wallet(500)
+        deposit = api(S, "GET", f"{IP}/{person.id}/250")
+        assert deposit.json()["status"] == 1, deposit.text
+        difference = api(S, "POST", IP + "/difference", {"userId": person.id, "orderId": str(uuid.uuid4()),
+                                                         "price": "100"})
+>       assert difference.json()["status"] == 1, difference.text
+E       AssertionError: {"timestamp":1798234871870,"status":400,"error":"Bad Request","exception":"org.springframework.http.converter.HttpMessageNotReadableException","message":"JSON parse error: Expected a JSON number; nested exception is com.fasterxml.jackson.databind.JsonMappingException: Expected a JSON number\n at [Source: java.io.PushbackInputStream@52618b3b; line: 1, column: 112] (through reference chain: inside_payment.entity.PaymentDifferenceInfo[\"price\"])","path":"/api/v1/inside_pay_service/inside_payment/difference"}
+E       assert 400 == 1
+
+tests/test_inside_payment.py:258: AssertionError
+------- generated xml file: /experiment/results/M023/tests/A/1/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_inside_payment.py::test_ipy_03_a - AssertionError: {"timest...
+FAILED tests/test_inside_payment.py::test_ipy_06_a - assert 400 == 200
+FAILED tests/test_inside_payment.py::test_ipy_06_b - assert 400 == 200
+FAILED tests/test_inside_payment.py::test_ipy_07_a - AssertionError: {"timest...
+4 failed, 284 passed in 20.06s

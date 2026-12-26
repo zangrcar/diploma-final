@@ -1,0 +1,1 @@
+[{"id":"request-property-enum-value-added","text":"added the new `C` enum value to the request property `trip/tripId/type`","level":1,"operation":"POST","operationId":"queryForTravel","path":"/api/v1/basicservice/basic/travel","section":"paths","revisionSource":{"file":"/experiment/results/M056/openapi/ts-basic-service.json","line":1,"column":2883},"fingerprint":"a1e13119f7fc"}]

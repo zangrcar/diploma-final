@@ -1,0 +1,21 @@
+{
+  "change": "M020",
+  "strategy": "C",
+  "repetition": 1,
+  "duration": 0.999182540923357,
+  "exit_code": 1,
+  "selected": [
+    "tests/test_cancel.py::test_can_01_a",
+    "tests/test_cancel.py::test_can_01_c1",
+    "tests/test_cancel.py::test_can_01_c2",
+    "tests/test_cancel.py::test_can_01_d",
+    "tests/test_cancel.py::test_can_01_e"
+  ],
+  "results": {
+    "tests/test_cancel.py::test_can_01_a": "failed",
+    "tests/test_cancel.py::test_can_01_c1": "failed",
+    "tests/test_cancel.py::test_can_01_c2": "failed",
+    "tests/test_cancel.py::test_can_01_d": "failed",
+    "tests/test_cancel.py::test_can_01_e": "failed"
+  }
+}

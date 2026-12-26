@@ -1,0 +1,252 @@
+FF.........FFF..                                                         [100%]
+=================================== FAILURES ===================================
+________________________________ test_can_01_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffab322340>
+request = <FixtureRequest for <Function test_can_01_a>>
+
+    def test_can_01_a(mongo, request):
+        person = Person(request, mongo, tag("CAN-01-A"), contact=False)
+        person.wallet(0)
+        order = person.order("order", "G1234", status=1, price="100.0")
+    
+        response = api(S, "GET", f"{CAN}/{order['id']}/{person.id}")
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_cancel.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+service = 'cancel', response = <Response [200]>
+
+    def validate_response(service, response):
+        # Find the OpenAPI operation corresponding to the HTTP request.
+        spec = specification(service)
+        method = response.request.method.lower()
+        path = urlsplit(response.request.url).path
+        operation = find_operation(spec, method, path)
+    
+        # Check whether the returned HTTP status code is documented.
+        status = str(response.status_code)
+        assert status in operation["responses"], f"Undocumented status: {status}"
+    
+        # If no response body is documented, expect an empty body.
+        content = operation["responses"][status].get("content", {})
+    
+        if not content:
+            assert not response.content
+            return
+    
+        # Remove Content-Type parameters, such as charset=UTF-8.
+        media = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+    
+        # Find the matching media type, including wildcards.
+        for candidate in (media, media.split("/")[0] + "/*", "*/*"):
+            if candidate in content:
+                break
+        else:
+            raise AssertionError(f"Undocumented content type: {media}")
+    
+>       assert response.content, "Empty response"
+E       AssertionError: Empty response
+
+contract.py:94: AssertionError
+________________________________ test_can_01_c2 ________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffab322340>
+request = <FixtureRequest for <Function test_can_01_c2>>
+
+    def test_can_01_c2(mongo, request):
+        person = Person(request, mongo, tag("CAN-01-C2"), contact=False)
+        person.wallet(0)
+        order = person.order("order", "G1234", status=0, price="100.0")
+    
+        response = api(S, "GET", f"{CAN}/{order['id']}/{person.id}")
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_cancel.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+service = 'cancel', response = <Response [200]>
+
+    def validate_response(service, response):
+        # Find the OpenAPI operation corresponding to the HTTP request.
+        spec = specification(service)
+        method = response.request.method.lower()
+        path = urlsplit(response.request.url).path
+        operation = find_operation(spec, method, path)
+    
+        # Check whether the returned HTTP status code is documented.
+        status = str(response.status_code)
+        assert status in operation["responses"], f"Undocumented status: {status}"
+    
+        # If no response body is documented, expect an empty body.
+        content = operation["responses"][status].get("content", {})
+    
+        if not content:
+            assert not response.content
+            return
+    
+        # Remove Content-Type parameters, such as charset=UTF-8.
+        media = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+    
+        # Find the matching media type, including wildcards.
+        for candidate in (media, media.split("/")[0] + "/*", "*/*"):
+            if candidate in content:
+                break
+        else:
+            raise AssertionError(f"Undocumented content type: {media}")
+    
+>       assert response.content, "Empty response"
+E       AssertionError: Empty response
+
+contract.py:94: AssertionError
+________________________________ test_not_04_a _________________________________
+
+request = <FixtureRequest for <Function test_not_04_a>>
+
+    def test_not_04_a(request):
+        info = notify_info(mailbox(request, "NOT-04-A"))
+    
+        response = api(S, "POST", NO + "/order_cancel_success", info)
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_notification.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'components': {'schemas': {'NotifyInfo': {'properties': {'date': {'type': 'string'}, 'email': {'type...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'message': 'Email sent', 'success': True},), kwargs = {}
+error = <ValidationError: "{'success': True, 'message': 'Email sent'} is not of type 'boolean'">
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: {'success': True, 'message': 'Email sent'} is not of type 'boolean'
+E           
+E           Failed validating 'type' in schema:
+E               {'type': 'boolean',
+E                'components': {'schemas': {'NotifyInfo': {'type': 'object',
+E                                                          'properties': {'email': {'type': 'string'},
+E                                                                         'orderNumber': {'type': 'string'},
+E                                                                         'username': {'type': 'string'},
+E                                                                         'startingPlace': {'type': 'string'},
+E                                                                         'endPlace': {'type': 'string'},
+E                                                                         'startingTime': {'type': 'string'},
+E                                                                         'date': {'type': 'string'},
+E                                                                         'seatClass': {'type': 'string'},
+E                                                                         'seatNumber': {'type': 'string'},
+E                                                                         'price': {'type': 'string'}}}}}}
+E           
+E           On instance:
+E               {'success': True, 'message': 'Email sent'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+________________________________ test_not_04_b _________________________________
+
+request = <FixtureRequest for <Function test_not_04_b>>
+
+    def test_not_04_b(request):
+        email = mailbox(request, "NOT-04-B")
+        # Only the data used by the template.
+        info = {"email": email, "username": "TCL4 User", "price": "122.5"}
+    
+        response = api(S, "POST", NO + "/order_cancel_success", info)
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_notification.py:226: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'components': {'schemas': {'NotifyInfo': {'properties': {'date': {'type': 'string'}, 'email': {'type...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'message': 'Email sent', 'success': True},), kwargs = {}
+error = <ValidationError: "{'success': True, 'message': 'Email sent'} is not of type 'boolean'">
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: {'success': True, 'message': 'Email sent'} is not of type 'boolean'
+E           
+E           Failed validating 'type' in schema:
+E               {'type': 'boolean',
+E                'components': {'schemas': {'NotifyInfo': {'type': 'object',
+E                                                          'properties': {'email': {'type': 'string'},
+E                                                                         'orderNumber': {'type': 'string'},
+E                                                                         'username': {'type': 'string'},
+E                                                                         'startingPlace': {'type': 'string'},
+E                                                                         'endPlace': {'type': 'string'},
+E                                                                         'startingTime': {'type': 'string'},
+E                                                                         'date': {'type': 'string'},
+E                                                                         'seatClass': {'type': 'string'},
+E                                                                         'seatNumber': {'type': 'string'},
+E                                                                         'price': {'type': 'string'}}}}}}
+E           
+E           On instance:
+E               {'success': True, 'message': 'Email sent'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+________________________________ test_not_04_d _________________________________
+
+request = <FixtureRequest for <Function test_not_04_d>>
+
+    def test_not_04_d(request):
+        before = {m["ID"] for m in mail_messages()}
+        info = notify_info(malformed_recipient(request, "NOT-04-D"))
+    
+        response = api(S, "POST", NO + "/order_cancel_success", info)
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_notification.py:242: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'components': {'schemas': {'NotifyInfo': {'properties': {'date': {'type': 'string'}, 'email': {'type...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'message': 'Email sending failed', 'success': False},), kwargs = {}
+error = <ValidationError: "{'success': False, 'message': 'Email sending failed'} is not of type 'boolean'">
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: {'success': False, 'message': 'Email sending failed'} is not of type 'boolean'
+E           
+E           Failed validating 'type' in schema:
+E               {'type': 'boolean',
+E                'components': {'schemas': {'NotifyInfo': {'type': 'object',
+E                                                          'properties': {'email': {'type': 'string'},
+E                                                                         'orderNumber': {'type': 'string'},
+E                                                                         'username': {'type': 'string'},
+E                                                                         'startingPlace': {'type': 'string'},
+E                                                                         'endPlace': {'type': 'string'},
+E                                                                         'startingTime': {'type': 'string'},
+E                                                                         'date': {'type': 'string'},
+E                                                                         'seatClass': {'type': 'string'},
+E                                                                         'seatNumber': {'type': 'string'},
+E                                                                         'price': {'type': 'string'}}}}}}
+E           
+E           On instance:
+E               {'success': False, 'message': 'Email sending failed'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+------- generated xml file: /experiment/results/M022/tests/B/1/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_cancel.py::test_can_01_a - AssertionError: Empty response
+FAILED tests/test_cancel.py::test_can_01_c2 - AssertionError: Empty response
+FAILED tests/test_notification.py::test_not_04_a - jsonschema.exceptions.Vali...
+FAILED tests/test_notification.py::test_not_04_b - jsonschema.exceptions.Vali...
+FAILED tests/test_notification.py::test_not_04_d - jsonschema.exceptions.Vali...
+5 failed, 11 passed in 13.45s

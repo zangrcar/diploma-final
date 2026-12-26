@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="24" skipped="0" tests="288" time="19.314" timestamp="2026-12-25T20:59:00.842845+00:00" hostname="0c441710a9e7"><testcase classname="tests.test_assurance" name="test_asr_01_a" time="0.009" /><testcase classname="tests.test_assurance" name="test_asr_01_c" time="0.002" /><testcase classname="tests.test_assurance" name="test_asr_02_a" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_02_c" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_02_d" time="0.002" /><testcase classname="tests.test_assurance" name="test_asr_03_a" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_03_c" time="0.002" /><testcase classname="tests.test_assurance" name="test_asr_03_d" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_04_a" time="0.001" /><testcase classname="tests.test_assurance" name="test_asr_05_a" time="0.004" /><testcase classname="tests.test_assurance" name="test_asr_05_c" time="0.002" /><testcase classname="tests.test_assurance" name="test_asr_06_a" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_06_c" time="0.001" /><testcase classname="tests.test_assurance" name="test_asr_07_a" time="0.006" /><testcase classname="tests.test_assurance" name="test_asr_07_c" time="0.002" /><testcase classname="tests.test_assurance" name="test_asr_08_a" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_08_c" time="0.001" /><testcase classname="tests.test_basic" name="test_bas_01_a" time="0.006" /><testcase classname="tests.test_basic" name="test_bas_01_c" time="0.003" /><testcase classname="tests.test_basic" name="test_bas_02_a" time="0.017"><failure message="AssertionError: assert False&#10; +  where False = &lt;built-in function isclose&gt;(0.0, ((1300 - 350) * 0.35), abs_tol=0.005)&#10; +    where &lt;built-in function isclose&gt; = math.isclose&#10; +    and   0.0 = float('0.0')&#10; +      where '0.0' = &lt;built-in method get of dict object at 0xffff8c0e3540&gt;('economyClass')&#10; +        where &lt;built-in method get of dict object at 0xffff8c0e3540&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get">def test_bas_02_a():
+        travel = {"trip": {"tripId": {"type": "G", "number": "9002"}, "trainTypeId": "ZhiDa", "routeId": SEED_ROUTE,
+                           "startingStationId": "shanghai", "stationsId": "nanjing", "terminalStationId": "taiyuan",
+                           "startingTime": TRAVEL_MS + 9 * 3600 * 1000, "endTime": TRAVEL_MS + 20 * 3600 * 1000},
+                  "startingPlace": "Nan Jing", "endPlace": "Tai Yuan", "departureTime": TRAVEL_MS}
+    
+        response = api(S, "POST", BA + "/travel", travel)
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        data = response.json()["data"]
+        assert data.get("status") is True
+        assert (data.get("trainType") or {}).get("id") == "ZhiDa"
+        # Nan Jing (350) -&gt; Tai Yuan (1300): non-zero origin.
+        prices = data.get("prices") or {}
+&gt;       assert math.isclose(float(prices.get("economyClass")), (1300 - 350) * 0.35, abs_tol=TOL)
+E       AssertionError: assert False
+E        +  where False = &lt;built-in function isclose&gt;(0.0, ((1300 - 350) * 0.35), abs_tol=0.005)
+E        +    where &lt;built-in function isclose&gt; = math.isclose
+E        +    and   0.0 = float('0.0')
+E        +      where '0.0' = &lt;built-in method get of dict object at 0xffff8c0e3540&gt;('economyClass')
+E        +        where &lt;built-in method get of dict object at 0xffff8c0e3540&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get
+
+tests/test_basic.py:72: AssertionError</failure></testcase><testcase classname="tests.test_basic" name="test_bas_02_b" time="0.012"><failure message="AssertionError: assert False&#10; +  where False = &lt;built-in function isclose&gt;(0.0, (350 * 0.35), abs_tol=0.005)&#10; +    where &lt;built-in function isclose&gt; = math.isclose&#10; +    and   0.0 = float('0.0')&#10; +      where '0.0' = &lt;built-in method get of dict object at 0xffff8b4c3600&gt;('economyClass')&#10; +        where &lt;built-in method get of dict object at 0xffff8b4c3600&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get">def test_bas_02_b():
+        response = api(S, "POST", BA + "/travel", minimal_travel())
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        # Shang Hai (0) -&gt; Nan Jing (350).
+        prices = (response.json()["data"] or {}).get("prices") or {}
+&gt;       assert math.isclose(float(prices.get("economyClass")), 350 * 0.35, abs_tol=TOL)
+E       AssertionError: assert False
+E        +  where False = &lt;built-in function isclose&gt;(0.0, (350 * 0.35), abs_tol=0.005)
+E        +    where &lt;built-in function isclose&gt; = math.isclose
+E        +    and   0.0 = float('0.0')
+E        +      where '0.0' = &lt;built-in method get of dict object at 0xffff8b4c3600&gt;('economyClass')
+E        +        where &lt;built-in method get of dict object at 0xffff8b4c3600&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get
+
+tests/test_basic.py:86: AssertionError</failure></testcase><testcase classname="tests.test_basic" name="test_bas_02_e" time="0.013" /><testcase classname="tests.test_basic" name="test_bas_02_f" time="0.002" /><testcase classname="tests.test_cancel" name="test_can_01_a" time="0.039" /><testcase classname="tests.test_cancel" name="test_can_01_c1" time="0.017" /><testcase classname="tests.test_cancel" name="test_can_01_c2" time="0.021" /><testcase classname="tests.test_cancel" name="test_can_01_d" time="0.010" /><testcase classname="tests.test_cancel" name="test_can_01_e" time="0.010" /><testcase classname="tests.test_cancel" name="test_can_02_a" time="0.009" /><testcase classname="tests.test_cancel" name="test_can_02_c" time="0.007" /><testcase classname="tests.test_cancel" name="test_can_02_d" time="0.007" /><testcase classname="tests.test_cancel" name="test_can_02_e" time="0.004" /><testcase classname="tests.test_config" name="test_cfg_01_a" time="0.003" /><testcase classname="tests.test_config" name="test_cfg_02_a" time="0.005" /><testcase classname="tests.test_config" name="test_cfg_02_b" time="0.003" /><testcase classname="tests.test_config" name="test_cfg_02_c" time="0.002" /><testcase classname="tests.test_config" name="test_cfg_02_d" time="0.002" /><testcase classname="tests.test_config" name="test_cfg_03_a" time="0.002" /><testcase classname="tests.test_config" name="test_cfg_03_b" time="0.002" /><testcase classname="tests.test_config" name="test_cfg_03_c" time="0.002" /><testcase classname="tests.test_config" name="test_cfg_03_d" time="0.002" /><testcase classname="tests.test_config" name="test_cfg_04_a" time="0.002" /><testcase classname="tests.test_config" name="test_cfg_04_c" time="0.001" /><testcase classname="tests.test_config" name="test_cfg_05_a" time="0.003" /><testcase classname="tests.test_config" name="test_cfg_05_c" time="0.001" /><testcase classname="tests.test_contacts" name="test_con_01_a" time="0.003" /><testcase classname="tests.test_contacts" name="test_con_02_a" time="0.003" /><testcase classname="tests.test_contacts" name="test_con_02_b" time="0.003" /><testcase classname="tests.test_contacts" name="test_con_02_c" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_02_d" time="0.003" /><testcase classname="tests.test_contacts" name="test_con_03_a" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_03_b" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_03_c" time="0.003" /><testcase classname="tests.test_contacts" name="test_con_03_d" time="0.001" /><testcase classname="tests.test_contacts" name="test_con_04_a" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_04_c" time="0.001" /><testcase classname="tests.test_contacts" name="test_con_05_a" time="0.003" /><testcase classname="tests.test_contacts" name="test_con_05_c" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_06_a" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_06_b" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_06_d" time="0.002" /><testcase classname="tests.test_contacts" name="test_con_07_a" time="0.006" /><testcase classname="tests.test_contacts" name="test_con_07_d" time="0.001" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_a" time="0.014" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_c" time="0.016" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_e" time="0.007" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_f" time="0.014" /><testcase classname="tests.test_inside_payment" name="test_ipy_01_g" time="0.006" /><testcase classname="tests.test_inside_payment" name="test_ipy_02_a" time="0.007" /><testcase classname="tests.test_inside_payment" name="test_ipy_03_a" time="0.007" /><testcase classname="tests.test_inside_payment" name="test_ipy_04_a" time="0.001" /><testcase classname="tests.test_inside_payment" name="test_ipy_05_a" time="0.006" /><testcase classname="tests.test_inside_payment" name="test_ipy_06_a" time="0.006" /><testcase classname="tests.test_inside_payment" name="test_ipy_06_b" time="0.006" /><testcase classname="tests.test_inside_payment" name="test_ipy_06_g" time="0.005" /><testcase classname="tests.test_inside_payment" name="test_ipy_07_a" time="0.009" /><testcase classname="tests.test_inside_payment" name="test_ipy_08_a" time="0.004" /><testcase classname="tests.test_inside_payment" name="test_ipy_08_c" time="0.005" /><testcase classname="tests.test_notification" name="test_not_01_a" time="0.007" /><testcase classname="tests.test_notification" name="test_not_01_b" time="0.006" /><testcase classname="tests.test_notification" name="test_not_01_d" time="4.289" /><testcase classname="tests.test_notification" name="test_not_02_a" time="0.013" /><testcase classname="tests.test_notification" name="test_not_02_b" time="0.008" /><testcase classname="tests.test_notification" name="test_not_02_d" time="4.269" /><testcase classname="tests.test_notification" name="test_not_03_a" time="0.015" /><testcase classname="tests.test_notification" name="test_not_03_b" time="0.007" /><testcase classname="tests.test_notification" name="test_not_03_d" time="4.274" /><testcase classname="tests.test_notification" name="test_not_04_a" time="0.011" /><testcase classname="tests.test_notification" name="test_not_04_b" time="0.008" /><testcase classname="tests.test_notification" name="test_not_04_d" time="4.291" /><testcase classname="tests.test_order" name="test_ord_01_a" time="0.009" /><testcase classname="tests.test_order" name="test_ord_02_a" time="0.004" /><testcase classname="tests.test_order" name="test_ord_02_c" time="0.002" /><testcase classname="tests.test_order" name="test_ord_14_a" time="0.003" /><testcase classname="tests.test_order" name="test_ord_14_c" time="0.002" /><testcase classname="tests.test_order" name="test_ord_03_a" time="0.002" /><testcase classname="tests.test_order" name="test_ord_03_b" time="0.002" /><testcase classname="tests.test_order" name="test_ord_03_c" time="0.003" /><testcase classname="tests.test_order" name="test_ord_15_a" time="0.002" /><testcase classname="tests.test_order" name="test_ord_15_b" time="0.002" /><testcase classname="tests.test_order" name="test_ord_15_c" time="0.003" /><testcase classname="tests.test_order" name="test_ord_04_a" time="0.007" /><testcase classname="tests.test_order" name="test_ord_04_d" time="0.001" /><testcase classname="tests.test_order" name="test_ord_05_a" time="0.003" /><testcase classname="tests.test_order" name="test_ord_05_c" time="0.001" /><testcase classname="tests.test_order" name="test_ord_06_a" time="0.004" /><testcase classname="tests.test_order" name="test_ord_06_c" time="0.001" /><testcase classname="tests.test_order" name="test_ord_07_a" time="0.005" /><testcase classname="tests.test_order" name="test_ord_07_b" time="0.005" /><testcase classname="tests.test_order" name="test_ord_07_d" time="0.001" /><testcase classname="tests.test_order" name="test_ord_08_a" time="0.003" /><testcase classname="tests.test_order" name="test_ord_08_e" time="0.001" /><testcase classname="tests.test_order" name="test_ord_09_a" time="0.005" /><testcase classname="tests.test_order" name="test_ord_09_e" time="0.001" /><testcase classname="tests.test_order" name="test_ord_10_a" time="0.008" /><testcase classname="tests.test_order" name="test_ord_10_b" time="0.007" /><testcase classname="tests.test_order" name="test_ord_10_d" time="0.007" /><testcase classname="tests.test_order" name="test_ord_10_f" time="0.005" /><testcase classname="tests.test_order" name="test_ord_11_a" time="0.006" /><testcase classname="tests.test_order" name="test_ord_11_b" time="0.005" /><testcase classname="tests.test_order" name="test_ord_11_d" time="0.007" /><testcase classname="tests.test_order" name="test_ord_11_f" time="0.006" /><testcase classname="tests.test_order" name="test_ord_12_a" time="0.003" /><testcase classname="tests.test_order" name="test_ord_12_c" time="0.001" /><testcase classname="tests.test_order" name="test_ord_13_a" time="0.003" /><testcase classname="tests.test_order" name="test_ord_13_e" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_01_a" time="0.004" /><testcase classname="tests.test_order_other" name="test_oro_02_a" time="0.003" /><testcase classname="tests.test_order_other" name="test_oro_02_c" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_14_a" time="0.003" /><testcase classname="tests.test_order_other" name="test_oro_14_c" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_03_a" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_03_b" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_03_c" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_15_a" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_15_b" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_15_c" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_04_a" time="0.006" /><testcase classname="tests.test_order_other" name="test_oro_04_d" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_05_a" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_05_c" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_06_a" time="0.004" /><testcase classname="tests.test_order_other" name="test_oro_06_c" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_07_a" time="0.006" /><testcase classname="tests.test_order_other" name="test_oro_07_b" time="0.005" /><testcase classname="tests.test_order_other" name="test_oro_07_d" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_08_a" time="0.005" /><testcase classname="tests.test_order_other" name="test_oro_08_e" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_09_a" time="0.006" /><testcase classname="tests.test_order_other" name="test_oro_09_e" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_10_a" time="0.010" /><testcase classname="tests.test_order_other" name="test_oro_10_b" time="0.008" /><testcase classname="tests.test_order_other" name="test_oro_10_d" time="0.007" /><testcase classname="tests.test_order_other" name="test_oro_10_f" time="0.006" /><testcase classname="tests.test_order_other" name="test_oro_11_a" time="0.006" /><testcase classname="tests.test_order_other" name="test_oro_11_b" time="0.008" /><testcase classname="tests.test_order_other" name="test_oro_11_d" time="0.005" /><testcase classname="tests.test_order_other" name="test_oro_11_f" time="0.005" /><testcase classname="tests.test_order_other" name="test_oro_12_a" time="0.003" /><testcase classname="tests.test_order_other" name="test_oro_12_c" time="0.001" /><testcase classname="tests.test_order_other" name="test_oro_13_a" time="0.002" /><testcase classname="tests.test_order_other" name="test_oro_13_e" time="0.001" /><testcase classname="tests.test_payment" name="test_pay_01_a" time="0.006" /><testcase classname="tests.test_payment" name="test_pay_02_a" time="0.003" /><testcase classname="tests.test_payment" name="test_pay_02_b" time="0.003" /><testcase classname="tests.test_payment" name="test_pay_02_f" time="0.004" /><testcase classname="tests.test_payment" name="test_pay_03_a" time="0.002" /><testcase classname="tests.test_payment" name="test_pay_03_b" time="0.002" /><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.068"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_a&gt;&gt;
+
+    def test_prs_01_a(mongo, request):
+        t = tag("PRS-01-A")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t)
+    
+        response = api(S, "POST", PRS, {**reservation(person, net), "seatType": 2, "assurance": 1, **NEUTRAL})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_preserve.py:61: AssertionError</failure></testcase><testcase classname="tests.test_preserve" name="test_prs_01_c" time="0.046"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_c&gt;&gt;
+
+    def test_prs_01_c(mongo, request):
+        t = tag("PRS-01-C")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t)
+    
+        # seatType and assurance omitted: defaults 0 (second-class branch) and no assurance.
+        response = api(S, "POST", PRS, reservation(person, net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_preserve.py:93: AssertionError</failure></testcase><testcase classname="tests.test_preserve" name="test_prs_01_d" time="0.034" /><testcase classname="tests.test_preserve" name="test_prs_01_e" time="0.028" /><testcase classname="tests.test_preserve" name="test_prs_01_f" time="0.019" /><testcase classname="tests.test_price" name="test_prc_01_a" time="0.002" /><testcase classname="tests.test_price" name="test_prc_02_a" time="0.004" /><testcase classname="tests.test_price" name="test_prc_02_b" time="0.003" /><testcase classname="tests.test_price" name="test_prc_02_c" time="0.001" /><testcase classname="tests.test_price" name="test_prc_02_d" time="0.002" /><testcase classname="tests.test_price" name="test_prc_03_a" time="0.002" /><testcase classname="tests.test_price" name="test_prc_03_b" time="0.002" /><testcase classname="tests.test_price" name="test_prc_03_c" time="0.003" /><testcase classname="tests.test_price" name="test_prc_03_d" time="0.003" /><testcase classname="tests.test_price" name="test_prc_03_e" time="0.002" /><testcase classname="tests.test_price" name="test_prc_04_a" time="0.003" /><testcase classname="tests.test_price" name="test_prc_04_b" time="0.002" /><testcase classname="tests.test_price" name="test_prc_04_c" time="0.001" /><testcase classname="tests.test_price" name="test_prc_05_a" time="0.001" /><testcase classname="tests.test_price" name="test_prc_05_c" time="0.001" /><testcase classname="tests.test_route" name="test_rte_01_a" time="0.004"><failure message="jsonschema.exceptions.ValidationError: {'values': [0, 350, 1000, 1300]} is not of type 'array'&#10;&#10;Failed validating 'type' in schema['properties']['data']['items']['properties']['distances']:&#10;    {'type': 'array', 'items': {'type': 'integer', 'format': 'int32'}}&#10;&#10;On instance['data'][0]['distances']:&#10;    {'values': [0, 350, 1000, 1300]}">def test_rte_01_a():
+        response = api(S, "GET", RT)
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_route.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...onseListRoute', 'components': {'schemas': {'ResponseListRoute': {'properties...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': [{'distances': {'values': [0, 350, 1000, 1300]}, 'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'startStation...jing', 'stations': ['nanjing', 'zhenjiang', 'wuxi', 'suzhou', 'shanghai'], ...}, ...], 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'values': [0, 350, 1000, 1300]} is not of type 'array'"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'values': [0, 350, 1000, 1300]} is not of type 'array'
+E           
+E           Failed validating 'type' in schema['properties']['data']['items']['properties']['distances']:
+E               {'type': 'array', 'items': {'type': 'integer', 'format': 'int32'}}
+E           
+E           On instance['data'][0]['distances']:
+E               {'values': [0, 350, 1000, 1300]}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_route" name="test_rte_02_a" time="0.004"><failure message="jsonschema.exceptions.ValidationError: {'id': 't4-883dcce1-b63d-487f-9178-f60f122b8d6f', 'stations': ['shanghai', 'nanjing', 'taiyuan'], 'distances': {'values': [0, 300, 1200]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'id': 't4-883dcce1-b63d-487f-9178-f60f122b8d6f',&#10;     'stations': ['shanghai', 'nanjing', 'taiyuan'],&#10;     'distances': {'values': [0, 300, 1200]},&#10;     'startStationId': 'shanghai',&#10;     'terminalStationId': 'taiyuan'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_rte_02_a&gt;&gt;
+
+    def test_rte_02_a(mongo, request):
+        rid = route_id(request, mongo)
+    
+        response = api(S, "POST", RT, {"id": rid, "startStation": "shanghai", "endStation": "taiyuan",
+                                       "stationList": "shanghai,nanjing,taiyuan", "distanceList": "0,300,1200"})
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_route.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...ResponseRoute', 'components': {'schemas': {'ResponseListRoute': {'properties...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'distances': {'values': [0, 300, 1200]}, 'id': 't4-883dcce1-b63d-487f-9178-f60f122b8d6f', 'startStationId': 'shanghai', 'stations': ['shanghai', 'nanjing', 'taiyuan'], ...}, 'msg': 'Modify success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'id': 't4-883dcce1-b63d-487f-9178-f60f122b8d6f', 'stations': ['shanghai', 'nanjing', 'taiyuan'], '...00, 1200]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'id': 't4-883dcce1-b63d-487f-9178-f60f122b8d6f', 'stations': ['shanghai', 'nanjing', 'taiyuan'], 'distances': {'values': [0, 300, 1200]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': 't4-883dcce1-b63d-487f-9178-f60f122b8d6f',
+E                'stations': ['shanghai', 'nanjing', 'taiyuan'],
+E                'distances': {'values': [0, 300, 1200]},
+E                'startStationId': 'shanghai',
+E                'terminalStationId': 'taiyuan'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_route" name="test_rte_02_b" time="0.002"><failure message="jsonschema.exceptions.ValidationError: {'id': '07ddd243-9e94-4b16-8bf9-f83a528bfdae', 'stations': ['t4rte02b165167a', 't4rte02b165167b'], 'distances': {'values': [0, 120]}, 'startStationId': 't4rte02b165167a', 'terminalStationId': 't4rte02b165167b'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'id': '07ddd243-9e94-4b16-8bf9-f83a528bfdae',&#10;     'stations': ['t4rte02b165167a', 't4rte02b165167b'],&#10;     'distances': {'values': [0, 120]},&#10;     'startStationId': 't4rte02b165167a',&#10;     'terminalStationId': 't4rte02b165167b'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_rte_02_b&gt;&gt;
+
+    def test_rte_02_b(mongo, request):
+        prefix = tag("RTE-02-B")
+        stations = [prefix + "a", prefix + "b"]
+        # The id is generated: delete routes with the fixture-only station list.
+        request.addfinalizer(lambda: mongo("route").routes.delete_many({"stations": stations}))
+    
+        response = api(S, "POST", RT, {"startStation": stations[0], "endStation": stations[1],
+                                       "stationList": ",".join(stations), "distanceList": "0,120"})
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_route.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...ResponseRoute', 'components': {'schemas': {'ResponseListRoute': {'properties...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'distances': {'values': [0, 120]}, 'id': '07ddd243-9e94-4b16-8bf9-f83a528bfdae', 'startStationId': 't4rte02b165167a', 'stations': ['t4rte02b165167a', 't4rte02b165167b'], ...}, 'msg': 'Save Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'id': '07ddd243-9e94-4b16-8bf9-f83a528bfdae', 'stations': ['t4rte02b165167a', 't4rte02b165167b'], ...artStationId': 't4rte02b165167a', 'terminalStationId': 't4rte02b165167b'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'id': '07ddd243-9e94-4b16-8bf9-f83a528bfdae', 'stations': ['t4rte02b165167a', 't4rte02b165167b'], 'distances': {'values': [0, 120]}, 'startStationId': 't4rte02b165167a', 'terminalStationId': 't4rte02b165167b'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': '07ddd243-9e94-4b16-8bf9-f83a528bfdae',
+E                'stations': ['t4rte02b165167a', 't4rte02b165167b'],
+E                'distances': {'values': [0, 120]},
+E                'startStationId': 't4rte02b165167a',
+E                'terminalStationId': 't4rte02b165167b'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_route" name="test_rte_02_c" time="0.004"><failure message="jsonschema.exceptions.ValidationError: {'id': 't4-d68b496a-e763-4024-9d9c-acf6d2ef2f3f', 'stations': ['shanghai', 'nanjing', 'taiyuan'], 'distances': {'values': [0, 320, 1250]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'id': 't4-d68b496a-e763-4024-9d9c-acf6d2ef2f3f',&#10;     'stations': ['shanghai', 'nanjing', 'taiyuan'],&#10;     'distances': {'values': [0, 320, 1250]},&#10;     'startStationId': 'shanghai',&#10;     'terminalStationId': 'taiyuan'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_rte_02_c&gt;&gt;
+
+    def test_rte_02_c(mongo, request):
+        route = own_route(request, mongo, ["shanghai", "nanjing", "taiyuan"], [0, 300, 1200])
+    
+        # Existing id: the distances are modified.
+        response = api(S, "POST", RT, {**route, "distanceList": "0,320,1250"})
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_route.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...ResponseRoute', 'components': {'schemas': {'ResponseListRoute': {'properties...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'distances': {'values': [0, 320, 1250]}, 'id': 't4-d68b496a-e763-4024-9d9c-acf6d2ef2f3f', 'startStationId': 'shanghai', 'stations': ['shanghai', 'nanjing', 'taiyuan'], ...}, 'msg': 'Modify success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'id': 't4-d68b496a-e763-4024-9d9c-acf6d2ef2f3f', 'stations': ['shanghai', 'nanjing', 'taiyuan'], '...20, 1250]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'id': 't4-d68b496a-e763-4024-9d9c-acf6d2ef2f3f', 'stations': ['shanghai', 'nanjing', 'taiyuan'], 'distances': {'values': [0, 320, 1250]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': 't4-d68b496a-e763-4024-9d9c-acf6d2ef2f3f',
+E                'stations': ['shanghai', 'nanjing', 'taiyuan'],
+E                'distances': {'values': [0, 320, 1250]},
+E                'startStationId': 'shanghai',
+E                'terminalStationId': 'taiyuan'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_route" name="test_rte_02_e" time="0.002" /><testcase classname="tests.test_route" name="test_rte_02_f" time="0.002" /><testcase classname="tests.test_route" name="test_rte_03_a" time="0.007"><failure message="jsonschema.exceptions.ValidationError: {'values': [0, 10, 30]} is not of type 'array'&#10;&#10;Failed validating 'type' in schema['properties']['data']['items']['properties']['distances']:&#10;    {'type': 'array', 'items': {'type': 'integer', 'format': 'int32'}}&#10;&#10;On instance['data'][0]['distances']:&#10;    {'values': [0, 10, 30]}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_rte_03_a&gt;&gt;
+
+    def test_rte_03_a(mongo, request):
+        prefix = tag("RTE-03-A")
+        x, y, z = prefix + "x", prefix + "y", prefix + "z"
+        forward = own_route(request, mongo, [x, y, z], [0, 10, 30])
+        reversed_route = own_route(request, mongo, [z, y, x], [0, 20, 30])
+    
+        response = api(S, "GET", f"{RT}/{x}/{z}")
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_route.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...onseListRoute', 'components': {'schemas': {'ResponseListRoute': {'properties...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': [{'distances': {'values': [0, 10, 30]}, 'id': 't4-d3f3cfaa-ac5b-421c-a8bc-d455b3773524', 'startStationId': '...5d4d7x', 'stations': ['t4rte03a05d4d7x', 't4rte03a05d4d7y', 't4rte03a05d4d7z'], ...}], 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'values': [0, 10, 30]} is not of type 'array'"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'values': [0, 10, 30]} is not of type 'array'
+E           
+E           Failed validating 'type' in schema['properties']['data']['items']['properties']['distances']:
+E               {'type': 'array', 'items': {'type': 'integer', 'format': 'int32'}}
+E           
+E           On instance['data'][0]['distances']:
+E               {'values': [0, 10, 30]}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_route" name="test_rte_03_d" time="0.008" /><testcase classname="tests.test_route" name="test_rte_04_a" time="0.004"><failure message="jsonschema.exceptions.ValidationError: {'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'stations': ['shanghai', 'nanjing', 'shijiazhuang', 'taiyuan'], 'distances': {'values': [0, 350, 1000, 1300]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04',&#10;     'stations': ['shanghai', 'nanjing', 'shijiazhuang', 'taiyuan'],&#10;     'distances': {'values': [0, 350, 1000, 1300]},&#10;     'startStationId': 'shanghai',&#10;     'terminalStationId': 'taiyuan'}">def test_rte_04_a():
+        response = api(S, "GET", f"{RT}/{SEED_ROUTE}")
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_route.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...ResponseRoute', 'components': {'schemas': {'ResponseListRoute': {'properties...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'distances': {'values': [0, 350, 1000, 1300]}, 'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'startStationId': 'shanghai', 'stations': ['shanghai', 'nanjing', 'shijiazhuang', 'taiyuan'], ...}, 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'stations': ['shanghai', 'nanjing', 'shijiazhuang', ...00, 1300]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'stations': ['shanghai', 'nanjing', 'shijiazhuang', 'taiyuan'], 'distances': {'values': [0, 350, 1000, 1300]}, 'startStationId': 'shanghai', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': '0b23bd3e-876a-4af3-b920-c50a90c90b04',
+E                'stations': ['shanghai', 'nanjing', 'shijiazhuang', 'taiyuan'],
+E                'distances': {'values': [0, 350, 1000, 1300]},
+E                'startStationId': 'shanghai',
+E                'terminalStationId': 'taiyuan'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_route" name="test_rte_04_c" time="0.003" /><testcase classname="tests.test_route" name="test_rte_05_a" time="0.008" /><testcase classname="tests.test_route" name="test_rte_05_c" time="0.003" /><testcase classname="tests.test_seat" name="test_sea_01_a" time="0.033"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_01_a&gt;&gt;
+
+    def test_sea_01_a(mongo, request):
+        prefix = tag("SEA-01-A")
+        net = Network(request, mongo, prefix)   # economy capacity 11
+        account = str(uuid.uuid4())
+        for seat in (3, 4):
+            sell(request, mongo, prefix, net, account, seat, net.ids[0], net.ids[2])
+        orders_before = mongo("order").orders.count_documents({"trainNumber": net.trip_id})
+    
+        response = api(S, "POST", SE, {"travelDate": TRAVEL_MS, "trainNumber": net.trip_id,
+                                       "startStation": net.ids[0], "destStation": net.ids[2], "seatType": 3})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_seat.py:40: AssertionError</failure></testcase><testcase classname="tests.test_seat" name="test_sea_01_c" time="0.027"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_01_c&gt;&gt;
+
+    def test_sea_01_c(mongo, request):
+        prefix = tag("SEA-01-C")
+        net = Network(request, mongo, prefix, stations=4)   # x, y, z, w; confort capacity 7
+        # Sold first-class seat 5 on x-&gt;y ends before the requested start z.
+        sell(request, mongo, prefix, net, str(uuid.uuid4()), 5, net.ids[0], net.ids[1], seat_class=2)
+    
+        response = api(S, "POST", SE, {"travelDate": TRAVEL_MS, "trainNumber": net.trip_id,
+                                       "startStation": net.ids[2], "destStation": net.ids[3], "seatType": 2})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_seat.py:65: AssertionError</failure></testcase><testcase classname="tests.test_seat" name="test_sea_02_a" time="0.028"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_02_a&gt;&gt;
+
+    def test_sea_02_a(mongo, request):
+        prefix = tag("SEA-02-A")
+        net = Network(request, mongo, prefix)
+        account = str(uuid.uuid4())
+        for seat in (3, 4):
+            sell(request, mongo, prefix, net, account, seat, net.ids[0], net.ids[2])
+    
+        response = api(S, "POST", SE + "/left_tickets", {"travelDate": TRAVEL_MS, "trainNumber": net.trip_id,
+                                                         "startStation": net.ids[0], "destStation": net.ids[2],
+                                                         "seatType": 3})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_seat.py:88: AssertionError</failure></testcase><testcase classname="tests.test_seat" name="test_sea_02_c" time="0.023"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_sea_02_c&gt;&gt;
+
+    def test_sea_02_c(mongo, request):
+        net = Network(request, mongo, tag("SEA-02-C"))
+    
+        response = api(S, "POST", SE + "/left_tickets", {"travelDate": TRAVEL_MS, "trainNumber": net.trip_id,
+                                                         "startStation": net.ids[0], "destStation": net.ids[1],
+                                                         "seatType": 2})
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_seat.py:104: AssertionError</failure></testcase><testcase classname="tests.test_security" name="test_sec_01_a" time="0.003" /><testcase classname="tests.test_security" name="test_sec_02_a" time="0.004" /><testcase classname="tests.test_security" name="test_sec_02_b" time="0.003" /><testcase classname="tests.test_security" name="test_sec_02_c" time="0.001" /><testcase classname="tests.test_security" name="test_sec_03_a" time="0.002" /><testcase classname="tests.test_security" name="test_sec_03_b" time="0.002" /><testcase classname="tests.test_security" name="test_sec_03_c" time="0.003" /><testcase classname="tests.test_security" name="test_sec_04_a" time="0.004" /><testcase classname="tests.test_security" name="test_sec_04_c" time="0.002" /><testcase classname="tests.test_security" name="test_sec_05_a" time="0.014" /><testcase classname="tests.test_security" name="test_sec_05_c1" time="0.012" /><testcase classname="tests.test_security" name="test_sec_05_c2" time="0.013" /><testcase classname="tests.test_station" name="test_sta_01_a" time="0.002" /><testcase classname="tests.test_station" name="test_sta_02_a" time="0.003" /><testcase classname="tests.test_station" name="test_sta_02_b" time="0.002" /><testcase classname="tests.test_station" name="test_sta_02_c" time="0.002" /><testcase classname="tests.test_station" name="test_sta_03_a" time="0.001" /><testcase classname="tests.test_station" name="test_sta_03_b" time="0.001" /><testcase classname="tests.test_station" name="test_sta_03_c" time="0.002" /><testcase classname="tests.test_station" name="test_sta_04_a" time="0.002" /><testcase classname="tests.test_station" name="test_sta_04_b" time="0.002" /><testcase classname="tests.test_station" name="test_sta_04_c" time="0.001" /><testcase classname="tests.test_station" name="test_sta_05_a" time="0.001" /><testcase classname="tests.test_station" name="test_sta_05_d" time="0.001" /><testcase classname="tests.test_station" name="test_sta_06_a" time="0.001" /><testcase classname="tests.test_station" name="test_sta_06_c" time="0.001" /><testcase classname="tests.test_station" name="test_sta_07_a" time="0.001" /><testcase classname="tests.test_station" name="test_sta_07_d" time="0.001" /><testcase classname="tests.test_station" name="test_sta_08_a" time="0.001" /><testcase classname="tests.test_station" name="test_sta_08_c" time="0.001" /><testcase classname="tests.test_ticketinfo" name="test_tki_01_a" time="0.034"><failure message="AssertionError: assert False&#10; +  where False = &lt;built-in function isclose&gt;(0.0, ((300 - 120) * 0.35), abs_tol=0.005)&#10; +    where &lt;built-in function isclose&gt; = math.isclose&#10; +    and   0.0 = float('0.0')&#10; +      where '0.0' = &lt;built-in method get of dict object at 0xffff8b1bf740&gt;('economyClass')&#10; +        where &lt;built-in method get of dict object at 0xffff8b1bf740&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get&#10; +    and   0.35 = Network.BASIC">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_tki_01_a&gt;&gt;
+
+    def test_tki_01_a(mongo, request):
+        net = Network(request, mongo, tag("TKI-01-A"))
+        trip = net.trip_body(net.trip_id)
+        travel = {"trip": {"tripId": {"type": net.trip_id[0], "number": net.trip_id[1:]},
+                           "trainTypeId": trip["trainTypeId"], "routeId": trip["routeId"],
+                           "startingStationId": trip["startingStationId"], "stationsId": trip["stationsId"],
+                           "terminalStationId": trip["terminalStationId"], "startingTime": trip["startingTime"],
+                           "endTime": trip["endTime"]},
+                  "startingPlace": net.names[1], "endPlace": net.names[2], "departureTime": TRAVEL_MS}
+    
+        response = api(S, "POST", TI, travel)
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        data = response.json()["data"]
+        assert (data.get("trainType") or {}).get("id") == net.train_type
+        # Y (120) -&gt; Z (300): non-zero origin.
+        prices = data.get("prices") or {}
+&gt;       assert math.isclose(float(prices.get("economyClass")), (300 - 120) * Network.BASIC, abs_tol=TOL)
+E       AssertionError: assert False
+E        +  where False = &lt;built-in function isclose&gt;(0.0, ((300 - 120) * 0.35), abs_tol=0.005)
+E        +    where &lt;built-in function isclose&gt; = math.isclose
+E        +    and   0.0 = float('0.0')
+E        +      where '0.0' = &lt;built-in method get of dict object at 0xffff8b1bf740&gt;('economyClass')
+E        +        where &lt;built-in method get of dict object at 0xffff8b1bf740&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get
+E        +    and   0.35 = Network.BASIC
+
+tests/test_ticketinfo.py:48: AssertionError</failure></testcase><testcase classname="tests.test_ticketinfo" name="test_tki_01_b" time="0.026"><failure message="AssertionError: assert False&#10; +  where False = &lt;built-in function isclose&gt;(0.0, (300 * 0.35), abs_tol=0.005)&#10; +    where &lt;built-in function isclose&gt; = math.isclose&#10; +    and   0.0 = float('0.0')&#10; +      where '0.0' = &lt;built-in method get of dict object at 0xffff8b1b3680&gt;('economyClass')&#10; +        where &lt;built-in method get of dict object at 0xffff8b1b3680&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get&#10; +    and   0.35 = Network.BASIC">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_tki_01_b&gt;&gt;
+
+    def test_tki_01_b(mongo, request):
+        net = Network(request, mongo, tag("TKI-01-B"), trip=False)
+    
+        response = api(S, "POST", TI, minimal_travel(net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+        # X (0) -&gt; Z (300).
+        prices = (response.json()["data"] or {}).get("prices") or {}
+&gt;       assert math.isclose(float(prices.get("economyClass")), 300 * Network.BASIC, abs_tol=TOL)
+E       AssertionError: assert False
+E        +  where False = &lt;built-in function isclose&gt;(0.0, (300 * 0.35), abs_tol=0.005)
+E        +    where &lt;built-in function isclose&gt; = math.isclose
+E        +    and   0.0 = float('0.0')
+E        +      where '0.0' = &lt;built-in method get of dict object at 0xffff8b1b3680&gt;('economyClass')
+E        +        where &lt;built-in method get of dict object at 0xffff8b1b3680&gt; = {'confortClass': '0.0', 'economyClass': '0.0'}.get
+E        +    and   0.35 = Network.BASIC
+
+tests/test_ticketinfo.py:64: AssertionError</failure></testcase><testcase classname="tests.test_ticketinfo" name="test_tki_01_e" time="0.026" /><testcase classname="tests.test_ticketinfo" name="test_tki_01_f" time="0.003" /><testcase classname="tests.test_ticketinfo" name="test_tki_02_a" time="0.005" /><testcase classname="tests.test_ticketinfo" name="test_tki_02_c" time="0.004" /><testcase classname="tests.test_train" name="test_trn_01_a" time="0.002" /><testcase classname="tests.test_train" name="test_trn_02_a" time="0.004" /><testcase classname="tests.test_train" name="test_trn_02_b" time="0.004" /><testcase classname="tests.test_train" name="test_trn_02_c" time="0.002" /><testcase classname="tests.test_train" name="test_trn_03_a" time="0.003" /><testcase classname="tests.test_train" name="test_trn_03_b" time="0.003" /><testcase classname="tests.test_train" name="test_trn_03_c" time="0.002" /><testcase classname="tests.test_train" name="test_trn_03_d" time="0.002" /><testcase classname="tests.test_train" name="test_trn_04_a" time="0.001" /><testcase classname="tests.test_train" name="test_trn_04_c" time="0.001" /><testcase classname="tests.test_train" name="test_trn_05_a" time="0.003" /><testcase classname="tests.test_train" name="test_trn_05_c" time="0.001" /><testcase classname="tests.test_travel" name="test_trv_01_a" time="0.003" /><testcase classname="tests.test_travel" name="test_trv_02_a" time="0.013" /><testcase classname="tests.test_travel" name="test_trv_02_c" time="0.011" /><testcase classname="tests.test_travel" name="test_trv_02_d" time="0.013" /><testcase classname="tests.test_travel" name="test_trv_03_a" time="0.011" /><testcase classname="tests.test_travel" name="test_trv_03_c" time="0.013" /><testcase classname="tests.test_travel" name="test_trv_03_d" time="0.011" /><testcase classname="tests.test_travel" name="test_trv_04_a" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_04_c" time="0.001" /><testcase classname="tests.test_travel" name="test_trv_05_a" time="0.013" /><testcase classname="tests.test_travel" name="test_trv_05_c" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_06_a" time="0.025" /><testcase classname="tests.test_travel" name="test_trv_06_d" time="0.001" /><testcase classname="tests.test_travel" name="test_trv_07_a" time="0.032"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_a&gt;&gt;
+
+    def test_trv_07_a(mongo, request):
+        prefix = tag("TRV-07-A")
+        net = Network(request, mongo, prefix)
+        # A consistent trip on the reverse route Z -&gt; Y -&gt; X over the same stations must be excluded.
+        reverse_route = "t4-" + prefix + "rev"
+        reverse_trip = trip_number()
+        request.addfinalizer(lambda: mongo("route").routes.delete_many({"_id": reverse_route}))
+        request.addfinalizer(lambda: mongo("price").price_config.delete_many({"routeId": reverse_route}))
+        own_trip_cleanup(request, mongo, reverse_trip)
+        setup = api("route", "POST", RT, {"id": reverse_route, "startStation": net.ids[2], "endStation": net.ids[0],
+                                          "stationList": ",".join(reversed(net.ids)), "distanceList": "0,180,300"})
+        assert setup.json()["status"] == 1, setup.text
+        setup = api("price", "POST", PR, {"routeId": reverse_route, "trainType": net.train_type,
+                                          "basicPriceRate": Network.BASIC, "firstClassPriceRate": Network.FIRST})
+        assert setup.json()["status"] == 1, setup.text
+        setup = api("travel", "POST", TR + "/trips", {
+            "tripId": reverse_trip, "trainTypeId": net.train_type, "routeId": reverse_route,
+            "startingStationId": net.ids[2], "stationsId": net.ids[1], "terminalStationId": net.ids[0],
+            "startingTime": TRIP_START_MS, "endTime": TRIP_START_MS + 300 * 60 * 1000})
+        assert setup.json()["status"] == 1, setup.text
+    
+        response = api(S, "POST", TR + "/trips/left", search(net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:281: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_b" time="0.026"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_b&gt;&gt;
+
+    def test_trv_07_b(mongo, request):
+        net = Network(request, mongo, tag("TRV-07-B"))
+        query = search(net)
+        # departureTime omitted: default "now" (an explicit null would yield the bare [] branch).
+        query.pop("departureTime")
+    
+        response = api(S, "POST", TR + "/trips/left", query)
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:302: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_d" time="0.028"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_d&gt;&gt;
+
+    def test_trv_07_d(mongo, request):
+        net = Network(request, mongo, tag("TRV-07-D"))
+    
+        # Reversed pair: no matching route.
+        response = api(S, "POST", TR + "/trips/left", search(net, startingPlace=net.names[-1], endPlace=net.names[0]))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:320: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_e" time="0.027"><failure message="assert None == 0">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_07_e&gt;&gt;
+
+    def test_trv_07_e(mongo, request):
+        net = Network(request, mongo, tag("TRV-07-E"))
+    
+        # Yesterday noon in the service time zone (Asia/Shanghai).
+        response = api(S, "POST", TR + "/trips/left", search(net, departureTime=service_today_noon(-1)))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 0
+E       assert None == 0
+
+tests/test_travel.py:334: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_07_f" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_08_a" time="0.028"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_08_a&gt;&gt;
+
+    def test_trv_08_a(mongo, request):
+        net = Network(request, mongo, tag("TRV-08-A"))
+    
+        response = api(S, "POST", TR + "/trip_detail", detail(net))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:362: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_08_d" time="0.030"><failure message="assert None == 1">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff8b1d7f60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_08_d&gt;&gt;
+
+    def test_trv_08_d(mongo, request):
+        net = Network(request, mongo, tag("TRV-08-D"))
+    
+        response = api(S, "POST", TR + "/trip_detail", detail(net, travelDate=service_today_noon(-1)))
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:386: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_08_e" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_08_f" time="0.001" /><testcase classname="tests.test_travel" name="test_trv_09_a" time="0.004" /><testcase classname="tests.test_travel" name="test_trv_09_c" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_10_a" time="0.004"><failure message="assert None == 1">def test_trv_10_a():
+        response = api(S, "GET", TR + "/routes/G9002")
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:449: AssertionError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_10_c" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_10_d" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_11_a" time="0.004"><failure message="assert None == 1">def test_trv_11_a():
+        response = api(S, "GET", TR + "/admin_trip")
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+&gt;       assert response.json()["status"] == 1
+E       assert None == 1
+
+tests/test_travel.py:486: AssertionError</failure></testcase><testcase classname="tests.test_user" name="test_usr_01_a" time="0.003" /><testcase classname="tests.test_user" name="test_usr_02_a" time="0.004" /><testcase classname="tests.test_user" name="test_usr_02_b" time="0.003" /><testcase classname="tests.test_user" name="test_usr_02_c" time="0.002" /><testcase classname="tests.test_user" name="test_usr_03_a" time="0.002" /><testcase classname="tests.test_user" name="test_usr_03_c" time="0.001" /><testcase classname="tests.test_user" name="test_usr_04_a" time="0.001" /><testcase classname="tests.test_user" name="test_usr_04_c" time="0.005" /></testsuite></testsuites>

@@ -1,0 +1,13 @@
+{
+  "change": "M088",
+  "strategy": "C",
+  "repetition": 2,
+  "duration": 1.0009785839356482,
+  "exit_code": 1,
+  "selected": [
+    "tests/test_inside_payment.py::test_ipy_03_a"
+  ],
+  "results": {
+    "tests/test_inside_payment.py::test_ipy_03_a": "failed"
+  }
+}

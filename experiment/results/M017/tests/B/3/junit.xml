@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="5" time="0.347" timestamp="2026-12-25T21:28:21.235281+00:00" hostname="d3f6e7ee1125"><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.048"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb40a7740&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_a&gt;&gt;
+
+    def test_prs_01_a(mongo, request):
+        t = tag("PRS-01-A")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t)
+    
+        response = api(S, "POST", PRS, {**reservation(person, net), "seatType": 2, "assurance": 1, **NEUTRAL})
+    
+&gt;       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400]&gt;.status_code
+
+tests/test_preserve.py:59: AssertionError</failure></testcase><testcase classname="tests.test_preserve" name="test_prs_01_c" time="0.158" /><testcase classname="tests.test_preserve" name="test_prs_01_d" time="0.028"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb40a7740&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_d&gt;&gt;
+
+    def test_prs_01_d(mongo, request):
+        t = tag("PRS-01-D")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t)
+        # The account already holds 2 valid orders bought hours ago; the valid-order limit is lowered to 1.
+        old = ms(dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5))
+        for seat in ("1", "2"):
+            person.order("order", "G1234", status=0, seatNumber=seat, boughtDate=old)
+        security_limits(request, mongo, valid=1)
+    
+        response = api(S, "POST", PRS, {**reservation(person, net), "seatType": 2, "assurance": 1, **NEUTRAL})
+    
+&gt;       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400]&gt;.status_code
+
+tests/test_preserve.py:126: AssertionError</failure></testcase><testcase classname="tests.test_preserve" name="test_prs_01_e" time="0.019"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb40a7740&gt;
+request = &lt;FixtureRequest for &lt;Function test_prs_01_e&gt;&gt;
+
+    def test_prs_01_e(mongo, request):
+        t = tag("PRS-01-E")
+        net = Network(request, mongo, t)
+        person = Person(request, mongo, t, contact=False)
+        reservation_body = {"accountId": person.id, "contactsId": str(uuid.uuid4()), "tripId": net.trip_id,
+                            "date": TRAVEL_MS, "from": net.names[0], "to": net.names[-1], "seatType": 2,
+                            "assurance": 1, **NEUTRAL}
+    
+        response = api(S, "POST", PRS, reservation_body)
+    
+&gt;       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400]&gt;.status_code
+
+tests/test_preserve.py:147: AssertionError</failure></testcase><testcase classname="tests.test_preserve" name="test_prs_01_f" time="0.021" /></testsuite></testsuites>

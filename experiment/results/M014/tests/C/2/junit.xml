@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="14" time="0.365" timestamp="2026-12-25T21:20:21.477248+00:00" hostname="c7aa3f10f6c5"><testcase classname="tests.test_assurance" name="test_asr_01_a" time="0.011" /><testcase classname="tests.test_assurance" name="test_asr_02_a" time="0.004"><failure message="jsonschema.exceptions.ValidationError: {'id': 'e469fe20-9a04-4e72-bece-45a86502b66d', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Assurance'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'id': 'e469fe20-9a04-4e72-bece-45a86502b66d',&#10;     'type': 'TRAFFIC_ACCIDENT'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb36034c0&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_02_a&gt;&gt;
+
+    def test_asr_02_a(mongo, request):
+        order_id = str(uuid.uuid4())
+        assurance_cleanup(request, mongo, order_id)
+    
+        response = api(S, "GET", f"{AS}/assurances/1/{order_id}")
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_assurance.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...onseAssurance', 'components': {'schemas': {'Assurance': {'properties': {'id'...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'id': 'e469fe20-9a04-4e72-bece-45a86502b66d', 'type': 'TRAFFIC_ACCIDENT'}, 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'id': 'e469fe20-9a04-4e72-bece-45a86502b66d', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'id': 'e469fe20-9a04-4e72-bece-45a86502b66d', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Assurance'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': 'e469fe20-9a04-4e72-bece-45a86502b66d',
+E                'type': 'TRAFFIC_ACCIDENT'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_02_c" time="0.006" /><testcase classname="tests.test_assurance" name="test_asr_02_d" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_03_a" time="0.005"><failure message="jsonschema.exceptions.ValidationError: {'id': 'aa7b22a0-ac37-4021-aeab-31305a1a7b95', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Assurance'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'id': 'aa7b22a0-ac37-4021-aeab-31305a1a7b95',&#10;     'type': 'TRAFFIC_ACCIDENT'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb36034c0&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_03_a&gt;&gt;
+
+    def test_asr_03_a(mongo, request):
+        created, order_id = own_assurance(request, mongo)
+    
+        # Only one type exists, so an actual type change is not observable.
+        response = api(S, "PATCH", f"{AS}/assurances/{created['id']}/{order_id}/1")
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_assurance.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...onseAssurance', 'components': {'schemas': {'Assurance': {'properties': {'id'...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'id': 'aa7b22a0-ac37-4021-aeab-31305a1a7b95', 'type': 'TRAFFIC_ACCIDENT'}, 'msg': 'Modify Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'id': 'aa7b22a0-ac37-4021-aeab-31305a1a7b95', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'id': 'aa7b22a0-ac37-4021-aeab-31305a1a7b95', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Assurance'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': 'aa7b22a0-ac37-4021-aeab-31305a1a7b95',
+E                'type': 'TRAFFIC_ACCIDENT'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_03_c" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_03_d" time="0.005" /><testcase classname="tests.test_assurance" name="test_asr_05_a" time="0.005" /><testcase classname="tests.test_assurance" name="test_asr_06_a" time="0.004"><failure message="jsonschema.exceptions.ValidationError: {'id': '0b568137-9441-436b-bf0e-31382479a8bf', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Assurance'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'id': '0b568137-9441-436b-bf0e-31382479a8bf',&#10;     'type': 'TRAFFIC_ACCIDENT'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb36034c0&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_06_a&gt;&gt;
+
+    def test_asr_06_a(mongo, request):
+        created, order_id = own_assurance(request, mongo)
+    
+        response = api(S, "GET", f"{AS}/assurances/assuranceid/{created['id']}")
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_assurance.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...onseAssurance', 'components': {'schemas': {'Assurance': {'properties': {'id'...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'id': '0b568137-9441-436b-bf0e-31382479a8bf', 'type': 'TRAFFIC_ACCIDENT'}, 'msg': 'Find Assurace Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'id': '0b568137-9441-436b-bf0e-31382479a8bf', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'id': '0b568137-9441-436b-bf0e-31382479a8bf', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Assurance'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': '0b568137-9441-436b-bf0e-31382479a8bf',
+E                'type': 'TRAFFIC_ACCIDENT'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_06_c" time="0.002" /><testcase classname="tests.test_assurance" name="test_asr_07_a" time="0.005" /><testcase classname="tests.test_assurance" name="test_asr_08_a" time="0.005"><failure message="jsonschema.exceptions.ValidationError: {'id': '9ded0129-870d-48da-a90f-520cde34fa83', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Assurance'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'id': '9ded0129-870d-48da-a90f-520cde34fa83',&#10;     'type': 'TRAFFIC_ACCIDENT'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb36034c0&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_08_a&gt;&gt;
+
+    def test_asr_08_a(mongo, request):
+        created, order_id = own_assurance(request, mongo)
+    
+        response = api(S, "GET", f"{AS}/assurance/orderid/{order_id}")
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_assurance.py:272: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...onseAssurance', 'components': {'schemas': {'Assurance': {'properties': {'id'...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'id': '9ded0129-870d-48da-a90f-520cde34fa83', 'type': 'TRAFFIC_ACCIDENT'}, 'msg': 'Find Assurace Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'id': '9ded0129-870d-48da-a90f-520cde34fa83', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'id': '9ded0129-870d-48da-a90f-520cde34fa83', 'type': 'TRAFFIC_ACCIDENT'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Assurance'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'id': '9ded0129-870d-48da-a90f-520cde34fa83',
+E                'type': 'TRAFFIC_ACCIDENT'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_08_c" time="0.002" /><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.182" /></testsuite></testsuites>

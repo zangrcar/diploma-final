@@ -1,0 +1,37 @@
+..............FF.................                                        [100%]
+=================================== FAILURES ===================================
+________________________________ test_trn_03_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffa2f7ff60>
+request = <FixtureRequest for <Function test_trn_03_a>>
+
+    def test_trn_03_a(mongo, request):
+        train = own_train(request, mongo, tag("TRN-03-A") + "tt", create=False)
+    
+        response = api(S, "POST", TRN, train)
+    
+>       assert response.status_code == 200
+E       assert 201 == 200
+E        +  where 201 = <Response [201]>.status_code
+
+tests/test_train.py:103: AssertionError
+________________________________ test_trn_03_b _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffa2f7ff60>
+request = <FixtureRequest for <Function test_trn_03_b>>
+
+    def test_trn_03_b(mongo, request):
+        train = own_train(request, mongo, tag("TRN-03-B") + "tt", create=False)
+    
+        response = api(S, "POST", TRN, {"id": train["id"]})
+    
+>       assert response.status_code == 200
+E       assert 201 == 200
+E        +  where 201 = <Response [201]>.status_code
+
+tests/test_train.py:116: AssertionError
+------- generated xml file: /experiment/results/M066/tests/C/1/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_train.py::test_trn_03_a - assert 201 == 200
+FAILED tests/test_train.py::test_trn_03_b - assert 201 == 200
+2 failed, 31 passed in 1.26s

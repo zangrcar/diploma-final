@@ -1,0 +1,1 @@
+[{"id":"request-property-removed","text":"removed the request property `trip/stationsId`","level":2,"operation":"POST","operationId":"queryForTravel","path":"/api/v1/basicservice/basic/travel","section":"paths","baseSource":{"file":"/experiment/openapi/ts-basic-service.json","line":1,"column":2313,"endLine":1,"endColumn":5100},"fingerprint":"4783f18676c4"}]

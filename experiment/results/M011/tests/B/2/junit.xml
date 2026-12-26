@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="18" time="0.377" timestamp="2026-12-25T21:13:16.003307+00:00" hostname="28ef856e4e41"><testcase classname="tests.test_assurance" name="test_asr_01_a" time="0.012" /><testcase classname="tests.test_assurance" name="test_asr_01_c" time="0.004" /><testcase classname="tests.test_assurance" name="test_asr_02_a" time="0.004" /><testcase classname="tests.test_assurance" name="test_asr_02_c" time="0.007" /><testcase classname="tests.test_assurance" name="test_asr_02_d" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_03_a" time="0.006" /><testcase classname="tests.test_assurance" name="test_asr_03_c" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_03_d" time="0.006" /><testcase classname="tests.test_assurance" name="test_asr_04_a" time="0.002" /><testcase classname="tests.test_assurance" name="test_asr_05_a" time="0.005"><failure message="assert 405 == 200&#10; +  where 405 = &lt;Response [405]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb59c8e00&gt;
+request = &lt;FixtureRequest for &lt;Function test_asr_05_a&gt;&gt;
+
+    def test_asr_05_a(mongo, request):
+        _, order_id = own_assurance(request, mongo)
+    
+        response = api(S, "DELETE", f"{AS}/assurances/orderid/{order_id}")
+    
+&gt;       assert response.status_code == 200
+E       assert 405 == 200
+E        +  where 405 = &lt;Response [405]&gt;.status_code
+
+tests/test_assurance.py:188: AssertionError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_05_c" time="0.002"><failure message="assert 405 == 200&#10; +  where 405 = &lt;Response [405]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb59c8e00&gt;
+
+    def test_asr_05_c(mongo):
+        before = mongo("assurance").assurance.count_documents({})
+    
+        response = api(S, "DELETE", f"{AS}/assurances/orderid/{uuid.uuid4()}")
+    
+&gt;       assert response.status_code == 200
+E       assert 405 == 200
+E        +  where 405 = &lt;Response [405]&gt;.status_code
+
+tests/test_assurance.py:201: AssertionError</failure></testcase><testcase classname="tests.test_assurance" name="test_asr_06_a" time="0.005" /><testcase classname="tests.test_assurance" name="test_asr_06_c" time="0.002" /><testcase classname="tests.test_assurance" name="test_asr_07_a" time="0.006" /><testcase classname="tests.test_assurance" name="test_asr_07_c" time="0.003" /><testcase classname="tests.test_assurance" name="test_asr_08_a" time="0.005" /><testcase classname="tests.test_assurance" name="test_asr_08_c" time="0.002" /><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.208" /></testsuite></testsuites>

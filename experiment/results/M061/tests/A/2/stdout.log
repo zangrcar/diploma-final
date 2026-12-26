@@ -1,0 +1,27 @@
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+.....................F.................................................. [ 75%]
+........................................................................ [100%]
+=================================== FAILURES ===================================
+________________________________ test_pay_02_f _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff9b0c7f60>
+request = <FixtureRequest for <Function test_pay_02_f>>
+
+    def test_pay_02_f(mongo, request):
+        user_id, order_id = new_user(request, mongo), str(uuid.uuid4())
+        setup = api(S, "POST", PAY, {"orderId": order_id, "userId": user_id, "price": "64.0"})
+        assert setup.json()["status"] == 1, setup.text
+    
+        # Repeated payment for the same orderId.
+        response = api(S, "POST", PAY, {"orderId": order_id, "userId": user_id, "price": "64.0"})
+    
+>       assert response.status_code == 200
+E       assert 409 == 200
+E        +  where 409 = <Response [409]>.status_code
+
+tests/test_payment.py:83: AssertionError
+------- generated xml file: /experiment/results/M061/tests/A/2/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_payment.py::test_pay_02_f - assert 409 == 200
+1 failed, 287 passed in 19.72s

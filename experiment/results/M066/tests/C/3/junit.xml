@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="33" time="1.270" timestamp="2026-12-25T23:24:59.951717+00:00" hostname="333dbc687709"><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.219" /><testcase classname="tests.test_preserve" name="test_prs_01_c" time="0.129" /><testcase classname="tests.test_preserve" name="test_prs_01_d" time="0.038" /><testcase classname="tests.test_preserve" name="test_prs_01_e" time="0.028" /><testcase classname="tests.test_preserve" name="test_prs_01_f" time="0.020" /><testcase classname="tests.test_seat" name="test_sea_01_a" time="0.031" /><testcase classname="tests.test_seat" name="test_sea_01_c" time="0.025" /><testcase classname="tests.test_seat" name="test_sea_02_a" time="0.029" /><testcase classname="tests.test_seat" name="test_sea_02_c" time="0.026" /><testcase classname="tests.test_ticketinfo" name="test_tki_01_a" time="0.032" /><testcase classname="tests.test_ticketinfo" name="test_tki_01_b" time="0.023" /><testcase classname="tests.test_ticketinfo" name="test_tki_01_e" time="0.024" /><testcase classname="tests.test_train" name="test_trn_02_a" time="0.007" /><testcase classname="tests.test_train" name="test_trn_02_b" time="0.006" /><testcase classname="tests.test_train" name="test_trn_03_a" time="0.002"><failure message="assert 201 == 200&#10; +  where 201 = &lt;Response [201]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffab4cff60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trn_03_a&gt;&gt;
+
+    def test_trn_03_a(mongo, request):
+        train = own_train(request, mongo, tag("TRN-03-A") + "tt", create=False)
+    
+        response = api(S, "POST", TRN, train)
+    
+&gt;       assert response.status_code == 200
+E       assert 201 == 200
+E        +  where 201 = &lt;Response [201]&gt;.status_code
+
+tests/test_train.py:103: AssertionError</failure></testcase><testcase classname="tests.test_train" name="test_trn_03_b" time="0.002"><failure message="assert 201 == 200&#10; +  where 201 = &lt;Response [201]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffab4cff60&gt;
+request = &lt;FixtureRequest for &lt;Function test_trn_03_b&gt;&gt;
+
+    def test_trn_03_b(mongo, request):
+        train = own_train(request, mongo, tag("TRN-03-B") + "tt", create=False)
+    
+        response = api(S, "POST", TRN, {"id": train["id"]})
+    
+&gt;       assert response.status_code == 200
+E       assert 201 == 200
+E        +  where 201 = &lt;Response [201]&gt;.status_code
+
+tests/test_train.py:116: AssertionError</failure></testcase><testcase classname="tests.test_train" name="test_trn_03_c" time="0.004" /><testcase classname="tests.test_train" name="test_trn_03_d" time="0.003" /><testcase classname="tests.test_train" name="test_trn_05_a" time="0.004" /><testcase classname="tests.test_travel" name="test_trv_02_a" time="0.015" /><testcase classname="tests.test_travel" name="test_trv_02_c" time="0.012" /><testcase classname="tests.test_travel" name="test_trv_02_d" time="0.014" /><testcase classname="tests.test_travel" name="test_trv_03_a" time="0.013" /><testcase classname="tests.test_travel" name="test_trv_03_c" time="0.014" /><testcase classname="tests.test_travel" name="test_trv_03_d" time="0.013" /><testcase classname="tests.test_travel" name="test_trv_05_a" time="0.015" /><testcase classname="tests.test_travel" name="test_trv_06_a" time="0.028" /><testcase classname="tests.test_travel" name="test_trv_07_a" time="0.100" /><testcase classname="tests.test_travel" name="test_trv_07_b" time="0.083" /><testcase classname="tests.test_travel" name="test_trv_07_d" time="0.029" /><testcase classname="tests.test_travel" name="test_trv_07_e" time="0.038" /><testcase classname="tests.test_travel" name="test_trv_08_a" time="0.070" /><testcase classname="tests.test_travel" name="test_trv_08_d" time="0.026" /></testsuite></testsuites>

@@ -1,0 +1,31 @@
+..............................................F......................... [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+........................................................................ [100%]
+=================================== FAILURES ===================================
+________________________________ test_con_02_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffff87b87f60>
+request = <FixtureRequest for <Function test_con_02_a>>
+
+    def test_con_02_a(mongo, request):
+        created, contact = own_contact(request, mongo, tag("CON-02-A"))
+        new = {"id": created["id"], "accountId": contact["accountId"], "name": contact["name"] + " v2",
+               "documentType": 2, "documentNumber": contact["documentNumber"] + "B", "phoneNumber": "9876543210"}
+    
+        response = api(S, "PUT", CON, new)
+    
+        assert response.status_code == 200
+        validate_response(S, response)
+        assert response.json()["status"] == 1
+>       assert fields(response.json()["data"]) == tuple(new[k] for k in FIELDS)
+E       AssertionError: assert ('2ecf69ad-b4...03fb1B', None) == ('2ecf69ad-b4... '9876543210')
+E         
+E         At index 5 diff: None != '9876543210'
+E         Use -v to get more diff
+
+tests/test_contacts.py:94: AssertionError
+------- generated xml file: /experiment/results/M040/tests/A/3/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_contacts.py::test_con_02_a - AssertionError: assert ('2ecf6...
+1 failed, 287 passed in 19.50s

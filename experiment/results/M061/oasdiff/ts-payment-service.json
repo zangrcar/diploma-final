@@ -1,0 +1,1 @@
+[{"id":"response-non-success-status-added","text":"added the non-success response with the status `409`","level":1,"operation":"POST","operationId":"pay","path":"/api/v1/paymentservice/payment","section":"paths","revisionSource":{"file":"/experiment/results/M061/openapi/ts-payment-service.json","line":1,"column":848,"endLine":1,"endColumn":2517},"fingerprint":"8144caa809b8"}]

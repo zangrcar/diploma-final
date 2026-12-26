@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="38" time="1.147" timestamp="2026-12-25T21:23:40.320183+00:00" hostname="ec5cadea3b2e"><testcase classname="tests.test_preserve" name="test_prs_01_a" time="0.191" /><testcase classname="tests.test_preserve" name="test_prs_01_c" time="0.127" /><testcase classname="tests.test_preserve" name="test_prs_01_d" time="0.032" /><testcase classname="tests.test_preserve" name="test_prs_01_e" time="0.024" /><testcase classname="tests.test_preserve" name="test_prs_01_f" time="0.016" /><testcase classname="tests.test_seat" name="test_sea_01_a" time="0.028" /><testcase classname="tests.test_seat" name="test_sea_01_c" time="0.024" /><testcase classname="tests.test_seat" name="test_sea_02_a" time="0.027" /><testcase classname="tests.test_seat" name="test_sea_02_c" time="0.023" /><testcase classname="tests.test_ticketinfo" name="test_tki_01_a" time="0.022" /><testcase classname="tests.test_travel" name="test_trv_01_a" time="0.002"><failure message="jsonschema.exceptions.ValidationError: 'endTime' is a required property&#10;&#10;Failed validating 'required' in schema['properties']['data']['items']:&#10;    {'required': ['endTime',&#10;                  'startingStationId',&#10;                  'terminalStationId',&#10;                  'trainTypeId'],&#10;     'type': 'object',&#10;     'properties': {'tripId': {'$ref': '#/components/schemas/TripId'},&#10;                    'trainTypeId': {'type': 'string'},&#10;                    'routeId': {'type': 'string'},&#10;                    'startingTime': {'type': 'integer', 'format': 'int64'},&#10;                    'startingStationId': {'type': 'string'},&#10;                    'stationsId': {'type': 'string'},&#10;                    'terminalStationId': {'type': 'string'},&#10;                    'endTime': {'type': 'integer', 'format': 'int64'}}}&#10;&#10;On instance['data'][0]:&#10;    {'tripId': {'type': 'G', 'number': '1234'},&#10;     'trainTypeId': 'GaoTieOne',&#10;     'routeId': '92708982-77af-4318-be25-57ccb0ff69ad',&#10;     'startingTime': 1367629200000,&#10;     'startingStationId': 'shanghai',&#10;     'stationsId': 'suzhou',&#10;     'terminalStationId': 'taiyuan'}">def test_trv_01_a():
+        response = api(S, "GET", TR + "/trips")
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_travel.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...ponseListTrip', 'components': {'schemas': {'AdminTrip': {'properties': {'rou...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': [{'routeId': '92708982-77af-4318-be25-57ccb0ff69ad', 'startingStationId': 'shanghai', 'startingTime': 136762...StationId': 'shanghai', 'startingTime': 1894698000000, 'stationsId': 'nanjing', ...}], 'msg': 'Success', 'status': 1},)
+kwargs = {}, error = &lt;ValidationError: "'endTime' is a required property"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: 'endTime' is a required property
+E           
+E           Failed validating 'required' in schema['properties']['data']['items']:
+E               {'required': ['endTime',
+E                             'startingStationId',
+E                             'terminalStationId',
+E                             'trainTypeId'],
+E                'type': 'object',
+E                'properties': {'tripId': {'$ref': '#/components/schemas/TripId'},
+E                               'trainTypeId': {'type': 'string'},
+E                               'routeId': {'type': 'string'},
+E                               'startingTime': {'type': 'integer', 'format': 'int64'},
+E                               'startingStationId': {'type': 'string'},
+E                               'stationsId': {'type': 'string'},
+E                               'terminalStationId': {'type': 'string'},
+E                               'endTime': {'type': 'integer', 'format': 'int64'}}}
+E           
+E           On instance['data'][0]:
+E               {'tripId': {'type': 'G', 'number': '1234'},
+E                'trainTypeId': 'GaoTieOne',
+E                'routeId': '92708982-77af-4318-be25-57ccb0ff69ad',
+E                'startingTime': 1367629200000,
+E                'startingStationId': 'shanghai',
+E                'stationsId': 'suzhou',
+E                'terminalStationId': 'taiyuan'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_02_a" time="0.013"><failure message="jsonschema.exceptions.ValidationError: {'tripId': {'type': 'G', 'number': '78107127'}, 'trainTypeId': 't4trv02a400343tt', 'routeId': 't4-c9059247-8cb7-4612-8fd6-ef77305c75ff', 'startingTime': 1894672800000, 'startingStationId': 't4trv02a400343x', 'stationsId': 't4trv02a400343x', 'terminalStationId': 't4trv02a400343z'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Trip'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'tripId': {'type': 'G', 'number': '78107127'},&#10;     'trainTypeId': 't4trv02a400343tt',&#10;     'routeId': 't4-c9059247-8cb7-4612-8fd6-ef77305c75ff',&#10;     'startingTime': 1894672800000,&#10;     'startingStationId': 't4trv02a400343x',&#10;     'stationsId': 't4trv02a400343x',&#10;     'terminalStationId': 't4trv02a400343z'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb3882ac0&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_02_a&gt;&gt;
+
+    def test_trv_02_a(mongo, request):
+        net = Network(request, mongo, tag("TRV-02-A"))
+        old = net.trip_body(net.trip_id)
+        new = {**old, "stationsId": net.ids[0], "startingTime": TRIP_START_MS + 3600000,
+               "endTime": TRIP_START_MS + 7200000}
+        changed = ("stationsId", "startingTime", "endTime")
+        kept = ("trainTypeId", "routeId", "startingStationId", "terminalStationId")
+    
+        response = api(S, "PUT", TR + "/trips", new)
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_travel.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components.../ResponseTrip', 'components': {'schemas': {'AdminTrip': {'properties': {'rou...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'routeId': 't4-c9059247-8cb7-4612-8fd6-ef77305c75ff', 'startingStationId': 't4trv02a400343x', 'startingTime': 1894672800000, 'stationsId': 't4trv02a400343x', ...}, 'msg': 'Update trip:G78107127', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'tripId': {'type': 'G', 'number': '78107127'}, 'trainTypeId': 't4trv02a400343tt', 'routeId': 't4-c... 'stationsId': 't4trv02a400343x', 'terminalStationId': 't4trv02a400343z'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'tripId': {'type': 'G', 'number': '78107127'}, 'trainTypeId': 't4trv02a400343tt', 'routeId': 't4-c9059247-8cb7-4612-8fd6-ef77305c75ff', 'startingTime': 1894672800000, 'startingStationId': 't4trv02a400343x', 'stationsId': 't4trv02a400343x', 'terminalStationId': 't4trv02a400343z'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Trip'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'tripId': {'type': 'G', 'number': '78107127'},
+E                'trainTypeId': 't4trv02a400343tt',
+E                'routeId': 't4-c9059247-8cb7-4612-8fd6-ef77305c75ff',
+E                'startingTime': 1894672800000,
+E                'startingStationId': 't4trv02a400343x',
+E                'stationsId': 't4trv02a400343x',
+E                'terminalStationId': 't4trv02a400343z'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_02_c" time="0.011" /><testcase classname="tests.test_travel" name="test_trv_02_d" time="0.011" /><testcase classname="tests.test_travel" name="test_trv_03_a" time="0.012" /><testcase classname="tests.test_travel" name="test_trv_03_c" time="0.012" /><testcase classname="tests.test_travel" name="test_trv_03_d" time="0.011" /><testcase classname="tests.test_travel" name="test_trv_04_a" time="0.002"><failure message="jsonschema.exceptions.ValidationError: {'tripId': {'type': 'G', 'number': '9002'}, 'trainTypeId': 'ZhiDa', 'routeId': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'startingTime': 1894698000000, 'startingStationId': 'shanghai', 'stationsId': 'nanjing', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Trip'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'tripId': {'type': 'G', 'number': '9002'},&#10;     'trainTypeId': 'ZhiDa',&#10;     'routeId': '0b23bd3e-876a-4af3-b920-c50a90c90b04',&#10;     'startingTime': 1894698000000,&#10;     'startingStationId': 'shanghai',&#10;     'stationsId': 'nanjing',&#10;     'terminalStationId': 'taiyuan'}">def test_trv_04_a():
+        response = api(S, "GET", TR + "/trips/G9002")
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_travel.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components.../ResponseTrip', 'components': {'schemas': {'AdminTrip': {'properties': {'rou...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'routeId': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'startingStationId': 'shanghai', 'startingTime': 1894698000000, 'stationsId': 'nanjing', ...}, 'msg': 'Search Trip Success by Trip Id G9002', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'tripId': {'type': 'G', 'number': '9002'}, 'trainTypeId': 'ZhiDa', 'routeId': '0b23bd3e-876a-4af3-...Id': 'shanghai', 'stationsId': 'nanjing', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'tripId': {'type': 'G', 'number': '9002'}, 'trainTypeId': 'ZhiDa', 'routeId': '0b23bd3e-876a-4af3-b920-c50a90c90b04', 'startingTime': 1894698000000, 'startingStationId': 'shanghai', 'stationsId': 'nanjing', 'terminalStationId': 'taiyuan'} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Trip'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'tripId': {'type': 'G', 'number': '9002'},
+E                'trainTypeId': 'ZhiDa',
+E                'routeId': '0b23bd3e-876a-4af3-b920-c50a90c90b04',
+E                'startingTime': 1894698000000,
+E                'startingStationId': 'shanghai',
+E                'stationsId': 'nanjing',
+E                'terminalStationId': 'taiyuan'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_04_c" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_05_a" time="0.012" /><testcase classname="tests.test_travel" name="test_trv_05_c" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_06_a" time="0.023"><failure message="jsonschema.exceptions.ValidationError: 'endTime' is a required property&#10;&#10;Failed validating 'required' in schema['properties']['data']['items']['items']:&#10;    {'required': ['endTime',&#10;                  'startingStationId',&#10;                  'terminalStationId',&#10;                  'trainTypeId'],&#10;     'type': 'object',&#10;     'properties': {'tripId': {'$ref': '#/components/schemas/TripId'},&#10;                    'trainTypeId': {'type': 'string'},&#10;                    'routeId': {'type': 'string'},&#10;                    'startingTime': {'type': 'integer', 'format': 'int64'},&#10;                    'startingStationId': {'type': 'string'},&#10;                    'stationsId': {'type': 'string'},&#10;                    'terminalStationId': {'type': 'string'},&#10;                    'endTime': {'type': 'integer', 'format': 'int64'}}}&#10;&#10;On instance['data'][0][0]:&#10;    {'tripId': {'type': 'G', 'number': '67180333'},&#10;     'trainTypeId': 't4trv06afd01cctt',&#10;     'routeId': 't4-592bdc93-932b-4357-87fe-5e922e02b505',&#10;     'startingTime': 1894669200000,&#10;     'startingStationId': 't4trv06afd01ccx',&#10;     'stationsId': 't4trv06afd01ccy',&#10;     'terminalStationId': 't4trv06afd01ccz'}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb3882ac0&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_06_a&gt;&gt;
+
+    def test_trv_06_a(mongo, request):
+        prefix = tag("TRV-06-A")
+        a = Network(request, mongo, prefix)
+        b = Network(request, mongo, prefix + "n2")
+    
+        response = api(S, "POST", TR + "/trips/routes", [a.route_id, prefix + "unknown-route", b.route_id])
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_travel.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...ArrayListTrip', 'components': {'schemas': {'AdminTrip': {'properties': {'rou...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': [[{'routeId': 't4-592bdc93-932b-4357-87fe-5e922e02b505', 'startingStationId': 't4trv06afd01ccx', 'startingTi...afd01ccn2x', 'startingTime': 1894669200000, 'stationsId': 't4trv06afd01ccn2y', ...}]], 'msg': 'Success', 'status': 1},)
+kwargs = {}, error = &lt;ValidationError: "'endTime' is a required property"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: 'endTime' is a required property
+E           
+E           Failed validating 'required' in schema['properties']['data']['items']['items']:
+E               {'required': ['endTime',
+E                             'startingStationId',
+E                             'terminalStationId',
+E                             'trainTypeId'],
+E                'type': 'object',
+E                'properties': {'tripId': {'$ref': '#/components/schemas/TripId'},
+E                               'trainTypeId': {'type': 'string'},
+E                               'routeId': {'type': 'string'},
+E                               'startingTime': {'type': 'integer', 'format': 'int64'},
+E                               'startingStationId': {'type': 'string'},
+E                               'stationsId': {'type': 'string'},
+E                               'terminalStationId': {'type': 'string'},
+E                               'endTime': {'type': 'integer', 'format': 'int64'}}}
+E           
+E           On instance['data'][0][0]:
+E               {'tripId': {'type': 'G', 'number': '67180333'},
+E                'trainTypeId': 't4trv06afd01cctt',
+E                'routeId': 't4-592bdc93-932b-4357-87fe-5e922e02b505',
+E                'startingTime': 1894669200000,
+E                'startingStationId': 't4trv06afd01ccx',
+E                'stationsId': 't4trv06afd01ccy',
+E                'terminalStationId': 't4trv06afd01ccz'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_06_d" time="0.001" /><testcase classname="tests.test_travel" name="test_trv_07_a" time="0.082" /><testcase classname="tests.test_travel" name="test_trv_07_b" time="0.076" /><testcase classname="tests.test_travel" name="test_trv_07_d" time="0.029" /><testcase classname="tests.test_travel" name="test_trv_07_e" time="0.027" /><testcase classname="tests.test_travel" name="test_trv_07_f" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_08_a" time="0.079"><failure message="jsonschema.exceptions.ValidationError: {'tripResponse': {'tripId': {'type': 'G', 'number': '41462912'}, 'trainTypeId': 't4trv08a3d1d04tt', 'startingStation': 'X t4trv08a3d1d04', 'terminalStation': 'Z t4trv08a3d1d04', 'startingTime': 1894669200000, 'endTime': 1894687200000, 'economyClass': 5, 'confortClass': 3, 'priceForEconomyClass': '105.0', 'priceForConfortClass': '375.0'}, 'trip': {'tripId': {'type': 'G', 'number': '41462912'}, 'trainTypeId': 't4trv08a3d1d04tt', 'routeId': 't4-64dbd7bc-e5bb-44d2-ba08-d74a7dfe9803', 'startingTime': 1894669200000, 'startingStationId': 't4trv08a3d1d04x', 'stationsId': 't4trv08a3d1d04y', 'terminalStationId': 't4trv08a3d1d04z'}} is not valid under any of the given schemas&#10;&#10;Failed validating 'anyOf' in schema['properties']['data']:&#10;    {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TripAllDetail'}]},&#10;               {'type': 'object', 'nullable': True, 'enum': [None]}]}&#10;&#10;On instance['data']:&#10;    {'tripResponse': {'tripId': {'type': 'G', 'number': '41462912'},&#10;                      'trainTypeId': 't4trv08a3d1d04tt',&#10;                      'startingStation': 'X t4trv08a3d1d04',&#10;                      'terminalStation': 'Z t4trv08a3d1d04',&#10;                      'startingTime': 1894669200000,&#10;                      'endTime': 1894687200000,&#10;                      'economyClass': 5,&#10;                      'confortClass': 3,&#10;                      'priceForEconomyClass': '105.0',&#10;                      'priceForConfortClass': '375.0'},&#10;     'trip': {'tripId': {'type': 'G', 'number': '41462912'},&#10;              'trainTypeId': 't4trv08a3d1d04tt',&#10;              'routeId': 't4-64dbd7bc-e5bb-44d2-ba08-d74a7dfe9803',&#10;              'startingTime': 1894669200000,&#10;              'startingStationId': 't4trv08a3d1d04x',&#10;              'stationsId': 't4trv08a3d1d04y',&#10;              'terminalStationId': 't4trv08a3d1d04z'}}">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffffb3882ac0&gt;
+request = &lt;FixtureRequest for &lt;Function test_trv_08_a&gt;&gt;
+
+    def test_trv_08_a(mongo, request):
+        net = Network(request, mongo, tag("TRV-08-A"))
+    
+        response = api(S, "POST", TR + "/trip_detail", detail(net))
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_travel.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...TripAllDetail', 'components': {'schemas': {'AdminTrip': {'properties': {'rou...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': {'trip': {'routeId': 't4-64dbd7bc-e5bb-44d2-ba08-d74a7dfe9803', 'startingStationId': 't4trv08a3d1d04x', 'sta..., 'economyClass': 5, 'endTime': 1894687200000, 'priceForConfortClass': '375.0', ...}}, 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = &lt;ValidationError: "{'tripResponse': {'tripId': {'type': 'G', 'number': '41462912'}, 'trainTypeId': 't4trv08a3d1d04tt',...'stationsId': 't4trv08a3d1d04y', 'terminalStationId': 't4trv08a3d1d04z'}} is not valid under any of the given schemas"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: {'tripResponse': {'tripId': {'type': 'G', 'number': '41462912'}, 'trainTypeId': 't4trv08a3d1d04tt', 'startingStation': 'X t4trv08a3d1d04', 'terminalStation': 'Z t4trv08a3d1d04', 'startingTime': 1894669200000, 'endTime': 1894687200000, 'economyClass': 5, 'confortClass': 3, 'priceForEconomyClass': '105.0', 'priceForConfortClass': '375.0'}, 'trip': {'tripId': {'type': 'G', 'number': '41462912'}, 'trainTypeId': 't4trv08a3d1d04tt', 'routeId': 't4-64dbd7bc-e5bb-44d2-ba08-d74a7dfe9803', 'startingTime': 1894669200000, 'startingStationId': 't4trv08a3d1d04x', 'stationsId': 't4trv08a3d1d04y', 'terminalStationId': 't4trv08a3d1d04z'}} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TripAllDetail'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'tripResponse': {'tripId': {'type': 'G', 'number': '41462912'},
+E                                 'trainTypeId': 't4trv08a3d1d04tt',
+E                                 'startingStation': 'X t4trv08a3d1d04',
+E                                 'terminalStation': 'Z t4trv08a3d1d04',
+E                                 'startingTime': 1894669200000,
+E                                 'endTime': 1894687200000,
+E                                 'economyClass': 5,
+E                                 'confortClass': 3,
+E                                 'priceForEconomyClass': '105.0',
+E                                 'priceForConfortClass': '375.0'},
+E                'trip': {'tripId': {'type': 'G', 'number': '41462912'},
+E                         'trainTypeId': 't4trv08a3d1d04tt',
+E                         'routeId': 't4-64dbd7bc-e5bb-44d2-ba08-d74a7dfe9803',
+E                         'startingTime': 1894669200000,
+E                         'startingStationId': 't4trv08a3d1d04x',
+E                         'stationsId': 't4trv08a3d1d04y',
+E                         'terminalStationId': 't4trv08a3d1d04z'}}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase><testcase classname="tests.test_travel" name="test_trv_08_d" time="0.023" /><testcase classname="tests.test_travel" name="test_trv_08_e" time="0.003" /><testcase classname="tests.test_travel" name="test_trv_08_f" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_09_a" time="0.003" /><testcase classname="tests.test_travel" name="test_trv_09_c" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_10_a" time="0.004" /><testcase classname="tests.test_travel" name="test_trv_10_c" time="0.002" /><testcase classname="tests.test_travel" name="test_trv_10_d" time="0.001" /><testcase classname="tests.test_travel" name="test_trv_11_a" time="0.016"><failure message="jsonschema.exceptions.ValidationError: 'endTime' is a required property&#10;&#10;Failed validating 'required' in schema['properties']['data']['items']['properties']['trip']:&#10;    {'required': ['endTime',&#10;                  'startingStationId',&#10;                  'terminalStationId',&#10;                  'trainTypeId'],&#10;     'type': 'object',&#10;     'properties': {'tripId': {'$ref': '#/components/schemas/TripId'},&#10;                    'trainTypeId': {'type': 'string'},&#10;                    'routeId': {'type': 'string'},&#10;                    'startingTime': {'type': 'integer', 'format': 'int64'},&#10;                    'startingStationId': {'type': 'string'},&#10;                    'stationsId': {'type': 'string'},&#10;                    'terminalStationId': {'type': 'string'},&#10;                    'endTime': {'type': 'integer', 'format': 'int64'}}}&#10;&#10;On instance['data'][0]['trip']:&#10;    {'tripId': {'type': 'G', 'number': '1234'},&#10;     'trainTypeId': 'GaoTieOne',&#10;     'routeId': '92708982-77af-4318-be25-57ccb0ff69ad',&#10;     'startingTime': 1367629200000,&#10;     'startingStationId': 'shanghai',&#10;     'stationsId': 'suzhou',&#10;     'terminalStationId': 'taiyuan'}">def test_trv_11_a():
+        response = api(S, "GET", TR + "/admin_trip")
+    
+        assert response.status_code == 200
+&gt;       validate_response(S, response)
+
+tests/test_travel.py:485: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...ListAdminTrip', 'components': {'schemas': {'AdminTrip': {'properties': {'rou...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']&gt;)
+args = ({'data': [{'route': {'distances': [0, 100, 150, 200, 250], 'id': '92708982-77af-4318-be25-57ccb0ff69ad', 'startStatio...tationId': 'shanghai', 'startingTime': 1894698000000, 'stationsId': 'nanjing', ...}}], 'msg': 'Success', 'status': 1},)
+kwargs = {}, error = &lt;ValidationError: "'endTime' is a required property"&gt;
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+&gt;           raise error
+E           jsonschema.exceptions.ValidationError: 'endTime' is a required property
+E           
+E           Failed validating 'required' in schema['properties']['data']['items']['properties']['trip']:
+E               {'required': ['endTime',
+E                             'startingStationId',
+E                             'terminalStationId',
+E                             'trainTypeId'],
+E                'type': 'object',
+E                'properties': {'tripId': {'$ref': '#/components/schemas/TripId'},
+E                               'trainTypeId': {'type': 'string'},
+E                               'routeId': {'type': 'string'},
+E                               'startingTime': {'type': 'integer', 'format': 'int64'},
+E                               'startingStationId': {'type': 'string'},
+E                               'stationsId': {'type': 'string'},
+E                               'terminalStationId': {'type': 'string'},
+E                               'endTime': {'type': 'integer', 'format': 'int64'}}}
+E           
+E           On instance['data'][0]['trip']:
+E               {'tripId': {'type': 'G', 'number': '1234'},
+E                'trainTypeId': 'GaoTieOne',
+E                'routeId': '92708982-77af-4318-be25-57ccb0ff69ad',
+E                'startingTime': 1367629200000,
+E                'startingStationId': 'shanghai',
+E                'stationsId': 'suzhou',
+E                'terminalStationId': 'taiyuan'}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,21 @@
+{
+  "change": "M055",
+  "strategy": "B",
+  "repetition": 2,
+  "duration": 1.3138072920264676,
+  "exit_code": 0,
+  "selected": [
+    "tests/test_preserve.py::test_prs_01_a",
+    "tests/test_preserve.py::test_prs_01_c",
+    "tests/test_preserve.py::test_prs_01_d",
+    "tests/test_preserve.py::test_prs_01_e",
+    "tests/test_preserve.py::test_prs_01_f"
+  ],
+  "results": {
+    "tests/test_preserve.py::test_prs_01_a": "passed",
+    "tests/test_preserve.py::test_prs_01_c": "passed",
+    "tests/test_preserve.py::test_prs_01_d": "passed",
+    "tests/test_preserve.py::test_prs_01_e": "passed",
+    "tests/test_preserve.py::test_prs_01_f": "passed"
+  }
+}

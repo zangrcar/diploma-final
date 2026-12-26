@@ -1,0 +1,1123 @@
+..FF...F...                                                              [100%]
+=================================== FAILURES ===================================
+________________________________ test_trv_07_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffafb24360>
+request = <FixtureRequest for <Function test_trv_07_a>>
+
+    def test_trv_07_a(mongo, request):
+        prefix = tag("TRV-07-A")
+        net = Network(request, mongo, prefix)
+        # A consistent trip on the reverse route Z -> Y -> X over the same stations must be excluded.
+        reverse_route = "t4-" + prefix + "rev"
+        reverse_trip = trip_number()
+        request.addfinalizer(lambda: mongo("route").routes.delete_many({"_id": reverse_route}))
+        request.addfinalizer(lambda: mongo("price").price_config.delete_many({"routeId": reverse_route}))
+        own_trip_cleanup(request, mongo, reverse_trip)
+        setup = api("route", "POST", RT, {"id": reverse_route, "startStation": net.ids[2], "endStation": net.ids[0],
+                                          "stationList": ",".join(reversed(net.ids)), "distanceList": "0,180,300"})
+        assert setup.json()["status"] == 1, setup.text
+        setup = api("price", "POST", PR, {"routeId": reverse_route, "trainType": net.train_type,
+                                          "basicPriceRate": Network.BASIC, "firstClassPriceRate": Network.FIRST})
+        assert setup.json()["status"] == 1, setup.text
+        setup = api("travel", "POST", TR + "/trips", {
+            "tripId": reverse_trip, "trainTypeId": net.train_type, "routeId": reverse_route,
+            "startingStationId": net.ids[2], "stationsId": net.ids[1], "terminalStationId": net.ids[0],
+            "startingTime": TRIP_START_MS, "endTime": TRIP_START_MS + 300 * 60 * 1000})
+        assert setup.json()["status"] == 1, setup.text
+    
+        response = api(S, "POST", TR + "/trips/left", search(net))
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_travel.py:280: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'components': {'schemas': {'AdminTrip': {'properties': {'route': {'$ref': '#/components/schemas/Rout...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'data': [{'confortClass': 3, 'economyClass': 5, 'endTime': 1894687200000, 'priceForConfortClass': '375.0', ...}], 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = <ValidationError: "{'status': 1, 'msg': 'Success', 'data': [{'tripId': {'type': 'G', 'number': '72265365'}, 'trainType...ss': 3, 'priceForEconomyClass': 105.0, 'priceForConfortClass': '375.0'}]} is not valid under any of the given schemas">
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: {'status': 1, 'msg': 'Success', 'data': [{'tripId': {'type': 'G', 'number': '72265365'}, 'trainTypeId': 't4trv07ae0034dtt', 'startingStation': 'X t4trv07ae0034d', 'terminalStation': 'Z t4trv07ae0034d', 'startingTime': 1894669200000, 'endTime': 1894687200000, 'economyClass': 5, 'confortClass': 3, 'priceForEconomyClass': 105.0, 'priceForConfortClass': '375.0'}]} is not valid under any of the given schemas
+E           
+E           Failed validating 'oneOf' in schema:
+E               {'oneOf': [{'$ref': '#/components/schemas/TripSearchResponse'},
+E                          {'$ref': '#/components/schemas/TripResponseList'}],
+E                'components': {'schemas': {'TravelInfo': {'required': ['tripId'],
+E                                                          'type': 'object',
+E                                                          'properties': {'tripId': {'type': 'string'},
+E                                                                         'trainTypeId': {'type': 'string'},
+E                                                                         'routeId': {'type': 'string'},
+E                                                                         'startingStationId': {'type': 'string'},
+E                                                                         'stationsId': {'type': 'string'},
+E                                                                         'terminalStationId': {'type': 'string'},
+E                                                                         'startingTime': {'type': 'integer',
+E                                                                                          'description': 'Serialized '
+E                                                                                                         'as '
+E                                                                                                         'epoch '
+E                                                                                                         'milliseconds; '
+E                                                                                                         'on '
+E                                                                                                         'input '
+E                                                                                                         'ISO-8601 '
+E                                                                                                         'date/time '
+E                                                                                                         'strings '
+E                                                                                                         '(e.g. '
+E                                                                                                         '2030-01-15 '
+E                                                                                                         'or '
+E                                                                                                         '2030-01-15T08:00:00.000+0000) '
+E                                                                                                         'are '
+E                                                                                                         'also '
+E                                                                                                         'accepted.',
+E                                                                                          'format': 'int64'},
+E                                                                         'endTime': {'type': 'integer',
+E                                                                                     'description': 'Serialized '
+E                                                                                                    'as '
+E                                                                                                    'epoch '
+E                                                                                                    'milliseconds; '
+E                                                                                                    'on '
+E                                                                                                    'input '
+E                                                                                                    'ISO-8601 '
+E                                                                                                    'date/time '
+E                                                                                                    'strings '
+E                                                                                                    '(e.g. '
+E                                                                                                    '2030-01-15 '
+E                                                                                                    'or '
+E                                                                                                    '2030-01-15T08:00:00.000+0000) '
+E                                                                                                    'are '
+E                                                                                                    'also '
+E                                                                                                    'accepted.',
+E                                                                                     'format': 'int64'}}},
+E                                           'ResponseTrip': {'type': 'object',
+E                                                            'properties': {'status': {'type': 'integer',
+E                                                                                      'description': '1 '
+E                                                                                                     '= '
+E                                                                                                     'success, '
+E                                                                                                     '0 '
+E                                                                                                     '= '
+E                                                                                                     'application '
+E                                                                                                     'failure; '
+E                                                                                                     'null '
+E                                                                                                     'in '
+E                                                                                                     'Hystrix '
+E                                                                                                     'fallback '
+E                                                                                                     'envelopes',
+E                                                                                      'format': 'int32',
+E                                                                                      'nullable': True},
+E                                                                           'msg': {'type': 'string',
+E                                                                                   'nullable': True},
+E                                                                           'data': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Trip'}]},
+E                                                                                              {'type': 'object',
+E                                                                                               'nullable': True,
+E                                                                                               'enum': [None]}]}}},
+E                                           'Trip': {'required': ['endTime',
+E                                                                 'startingStationId',
+E                                                                 'terminalStationId',
+E                                                                 'trainTypeId'],
+E                                                    'type': 'object',
+E                                                    'properties': {'tripId': {'$ref': '#/components/schemas/TripId'},
+E                                                                   'trainTypeId': {'type': 'string'},
+E                                                                   'routeId': {'type': 'string'},
+E                                                                   'startingTime': {'type': 'integer',
+E                                                                                    'format': 'int64'},
+E                                                                   'startingStationId': {'type': 'string'},
+E                                                                   'stationsId': {'type': 'string'},
+E                                                                   'terminalStationId': {'type': 'string'},
+E                                                                   'endTime': {'type': 'integer',
+E                                                                               'format': 'int64'}}},
+E                                           'TripId': {'type': 'object',
+E                                                      'properties': {'type': {'type': 'string',
+E                                                                              'enum': ['G',
+E                                                                                       'D']},
+E                                                                     'number': {'type': 'string'}}},
+E                                           'ResponseVoid': {'type': 'object',
+E                                                            'properties': {'status': {'type': 'integer',
+E                                                                                      'description': '1 '
+E                                                                                                     '= '
+E                                                                                                     'success, '
+E                                                                                                     '0 '
+E                                                                                                     '= '
+E                                                                                                     'application '
+E                                                                                                     'failure; '
+E                                                                                                     'null '
+E                                                                                                     'in '
+E                                                                                                     'Hystrix '
+E                                                                                                     'fallback '
+E                                                                                                     'envelopes',
+E                                                                                      'format': 'int32',
+E                                                                                      'nullable': True},
+E                                                                           'msg': {'type': 'string',
+E                                                                                   'nullable': True},
+E                                                                           'data': {'type': 'object',
+E                                                                                    'nullable': True}}},
+E                                           'ResponseListTrip': {'type': 'object',
+E                                                                'properties': {'status': {'type': 'integer',
+E                                                                                          'description': '1 '
+E                                                                                                         '= '
+E                                                                                                         'success, '
+E                                                                                                         '0 '
+E                                                                                                         '= '
+E                                                                                                         'application '
+E                                                                                                         'failure; '
+E                                                                                                         'null '
+E                                                                                                         'in '
+E                                                                                                         'Hystrix '
+E                                                                                                         'fallback '
+E                                                                                                         'envelopes',
+E                                                                                          'format': 'int32',
+E                                                                                          'nullable': True},
+E                                                                               'msg': {'type': 'string',
+E                                                                                       'nullable': True},
+E                                                                               'data': {'type': 'array',
+E                                                                                        'nullable': True,
+E                                                                                        'items': {'$ref': '#/components/schemas/Trip'}}}},
+E                                           'ResponseString': {'type': 'object',
+E                                                              'properties': {'status': {'type': 'integer',
+E                                                                                        'description': '1 '
+E                                                                                                       '= '
+E                                                                                                       'success, '
+E                                                                                                       '0 '
+E                                                                                                       '= '
+E                                                                                                       'application '
+E                                                                                                       'failure; '
+E                                                                                                       'null '
+E                                                                                                       'in '
+E                                                                                                       'Hystrix '
+E                                                                                                       'fallback '
+E                                                                                                       'envelopes',
+E                                                                                        'format': 'int32',
+E                                                                                        'nullable': True},
+E                                                                             'msg': {'type': 'string',
+E                                                                                     'nullable': True},
+E                                                                             'data': {'type': 'string',
+E                                                                                      'nullable': True}}},
+E                                           'ResponseArrayListArrayListTrip': {'type': 'object',
+E                                                                              'properties': {'status': {'type': 'integer',
+E                                                                                                        'description': '1 '
+E                                                                                                                       '= '
+E                                                                                                                       'success, '
+E                                                                                                                       '0 '
+E                                                                                                                       '= '
+E                                                                                                                       'application '
+E                                                                                                                       'failure; '
+E                                                                                                                       'null '
+E                                                                                                                       'in '
+E                                                                                                                       'Hystrix '
+E                                                                                                                       'fallback '
+E                                                                                                                       'envelopes',
+E                                                                                                        'format': 'int32',
+E                                                                                                        'nullable': True},
+E                                                                                             'msg': {'type': 'string',
+E                                                                                                     'nullable': True},
+E                                                                                             'data': {'type': 'array',
+E                                                                                                      'nullable': True,
+E                                                                                                      'items': {'type': 'array',
+E                                                                                                                'items': {'$ref': '#/components/schemas/Trip'}}}}},
+E                                           'TripInfo': {'required': ['endPlace',
+E                                                                     'startingPlace'],
+E                                                        'type': 'object',
+E                                                        'properties': {'startingPlace': {'minLength': 1,
+E                                                                                         'type': 'string',
+E                                                                                         'description': 'Missing '
+E                                                                                                        'or '
+E                                                                                                        'empty '
+E                                                                                                        'values '
+E                                                                                                        'return '
+E                                                                                                        'a '
+E                                                                                                        'bare '
+E                                                                                                        'empty '
+E                                                                                                        'list'},
+E                                                                       'endPlace': {'minLength': 1,
+E                                                                                    'type': 'string',
+E                                                                                    'description': 'Missing '
+E                                                                                                   'or '
+E                                                                                                   'empty '
+E                                                                                                   'values '
+E                                                                                                   'return '
+E                                                                                                   'a '
+E                                                                                                   'bare '
+E                                                                                                   'empty '
+E                                                                                                   'list'},
+E                                                                       'departureTime': {'type': 'integer',
+E                                                                                         'description': 'Defaults '
+E                                                                                                        'to '
+E                                                                                                        'the '
+E                                                                                                        'current '
+E                                                                                                        'time '
+E                                                                                                        'when '
+E                                                                                                        'absent. '
+E                                                                                                        'Serialized '
+E                                                                                                        'as '
+E                                                                                                        'epoch '
+E                                                                                                        'milliseconds; '
+E                                                                                                        'ISO-8601 '
+E                                                                                                        'strings '
+E                                                                                                        'are '
+E                                                                                                        'also '
+E                                                                                                        'accepted '
+E                                                                                                        'on '
+E                                                                                                        'input.',
+E                                                                                         'format': 'int64'}}},
+E                                           'TripResponse': {'type': 'object',
+E                                                            'properties': {'tripId': {'$ref': '#/components/schemas/TripId'},
+E                                                                           'trainTypeId': {'type': 'string'},
+E                                                                           'startingStation': {'type': 'string'},
+E                                                                           'terminalStation': {'type': 'string'},
+E                                                                           'startingTime': {'type': 'integer',
+E                                                                                            'format': 'int64'},
+E                                                                           'endTime': {'type': 'integer',
+E                                                                                       'format': 'int64'},
+E                                                                           'economyClass': {'type': 'integer',
+E                                                                                            'format': 'int32'},
+E                                                                           'confortClass': {'type': 'integer',
+E                                                                                            'format': 'int32'},
+E                                                                           'priceForEconomyClass': {'type': 'string'},
+E                                                                           'priceForConfortClass': {'type': 'string'}}},
+E                                           'TripSearchResponse': {'type': 'object',
+E                                                                  'properties': {'status': {'type': 'integer',
+E                                                                                            'description': '1 '
+E                                                                                                           '= '
+E                                                                                                           'success, '
+E                                                                                                           '0 '
+E                                                                                                           '= '
+E                                                                                                           'application '
+E                                                                                                           'failure; '
+E                                                                                                           'null '
+E                                                                                                           'in '
+E                                                                                                           'Hystrix '
+E                                                                                                           'fallback '
+E                                                                                                           'envelopes',
+E                                                                                            'format': 'int32',
+E                                                                                            'nullable': True},
+E                                                                                 'msg': {'type': 'string',
+E                                                                                         'nullable': True},
+E                                                                                 'data': {'type': 'array',
+E                                                                                          'nullable': True,
+E                                                                                          'items': {'$ref': '#/components/schemas/TripResponse'}}}},
+E                                           'TripResponseList': {'type': 'array',
+E                                                                'items': {'$ref': '#/components/schemas/TripResponse'}},
+E                                           'TripAllDetailInfo': {'required': ['from',
+E                                                                              'to',
+E                                                                              'travelDate',
+E                                                                              'tripId'],
+E                                                                 'type': 'object',
+E                                                                 'properties': {'tripId': {'type': 'string'},
+E                                                                                'travelDate': {'type': 'integer',
+E                                                                                               'description': 'Serialized '
+E                                                                                                              'as '
+E                                                                                                              'epoch '
+E                                                                                                              'milliseconds; '
+E                                                                                                              'on '
+E                                                                                                              'input '
+E                                                                                                              'ISO-8601 '
+E                                                                                                              'date/time '
+E                                                                                                              'strings '
+E                                                                                                              '(e.g. '
+E                                                                                                              '2030-01-15 '
+E                                                                                                              'or '
+E                                                                                                              '2030-01-15T08:00:00.000+0000) '
+E                                                                                                              'are '
+E                                                                                                              'also '
+E                                                                                                              'accepted.',
+E                                                                                               'format': 'int64'},
+E                                                                                'from': {'type': 'string'},
+E                                                                                'to': {'type': 'string'}}},
+E                                           'ResponseTripAllDetail': {'type': 'object',
+E                                                                     'properties': {'status': {'type': 'integer',
+E                                                                                               'description': '1 '
+E                                                                                                              '= '
+E                                                                                                              'success, '
+E                                                                                                              '0 '
+E                                                                                                              '= '
+E                                                                                                              'application '
+E                                                                                                              'failure; '
+E                                                                                                              'null '
+E                                                                                                              'in '
+E                                                                                                              'Hystrix '
+E                                                                                                              'fallback '
+E                                                                                                              'envelopes',
+E                                                                                               'format': 'int32',
+E                                                                                               'nullable': True},
+E                                                                                    'msg': {'type': 'string',
+E                                                                                            'nullable': True},
+E                                                                                    'data': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TripAllDetail'}]},
+E                                                                                                       {'type': 'object',
+E                                                                                                        'nullable': True,
+E                                                                                                        'enum': [None]}]}}},
+E                                           'TripAllDetail': {'type': 'object',
+E                                                             'properties': {'tripResponse': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TripResponse'}]},
+E                                                                                                       {'type': 'object',
+E                                                                                                        'nullable': True,
+E                                                                                                        'enum': [None]}]},
+E                                                                            'trip': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Trip'}]},
+E                                                                                               {'type': 'object',
+E                                                                                                'nullable': True,
+E                                                                                                'enum': [None]}]}}},
+E                                           'ResponseTrainType': {'type': 'object',
+E                                                                 'properties': {'status': {'type': 'integer',
+E                                                                                           'description': '1 '
+E                                                                                                          '= '
+E                                                                                                          'success, '
+E                                                                                                          '0 '
+E                                                                                                          '= '
+E                                                                                                          'application '
+E                                                                                                          'failure; '
+E                                                                                                          'null '
+E                                                                                                          'in '
+E                                                                                                          'Hystrix '
+E                                                                                                          'fallback '
+E                                                                                                          'envelopes',
+E                                                                                           'format': 'int32',
+E                                                                                           'nullable': True},
+E                                                                                'msg': {'type': 'string',
+E                                                                                        'nullable': True},
+E                                                                                'data': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TrainType'}]},
+E                                                                                                   {'type': 'object',
+E                                                                                                    'nullable': True,
+E                                                                                                    'enum': [None]}]}}},
+E                                           'TrainType': {'type': 'object',
+E                                                         'properties': {'id': {'type': 'string'},
+E                                                                        'economyClass': {'type': 'integer',
+E                                                                                         'format': 'int32'},
+E                                                                        'confortClass': {'type': 'integer',
+E                                                                                         'format': 'int32'},
+E                                                                        'averageSpeed': {'type': 'integer',
+E                                                                                         'format': 'int32'}}},
+E                                           'ResponseRoute': {'type': 'object',
+E                                                             'properties': {'status': {'type': 'integer',
+E                                                                                       'description': '1 '
+E                                                                                                      '= '
+E                                                                                                      'success, '
+E                                                                                                      '0 '
+E                                                                                                      '= '
+E                                                                                                      'application '
+E                                                                                                      'failure; '
+E                                                                                                      'null '
+E                                                                                                      'in '
+E                                                                                                      'Hystrix '
+E                                                                                                      'fallback '
+E                                                                                                      'envelopes',
+E                                                                                       'format': 'int32',
+E                                                                                       'nullable': True},
+E                                                                            'msg': {'type': 'string',
+E                                                                                    'nullable': True},
+E                                                                            'data': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},
+E                                                                                               {'type': 'object',
+E                                                                                                'nullable': True,
+E                                                                                                'enum': [None]}]}}},
+E                                           'Route': {'type': 'object',
+E                                                     'properties': {'id': {'type': 'string'},
+E                                                                    'stations': {'type': 'array',
+E                                                                                 'items': {'type': 'string'}},
+E                                                                    'distances': {'type': 'array',
+E                                                                                  'items': {'type': 'integer',
+E                                                                                            'format': 'int32'}},
+E                                                                    'startStationId': {'type': 'string'},
+E                                                                    'terminalStationId': {'type': 'string'}}},
+E                                           'AdminTrip': {'type': 'object',
+E                                                         'properties': {'trip': {'$ref': '#/components/schemas/Trip'},
+E                                                                        'trainType': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TrainType'}]},
+E                                                                                                {'type': 'object',
+E                                                                                                 'nullable': True,
+E                                                                                                 'enum': [None]}]},
+E                                                                        'route': {'$ref': '#/components/schemas/Route'}}},
+E                                           'ResponseListAdminTrip': {'type': 'object',
+E                                                                     'properties': {'status': {'type': 'integer',
+E                                                                                               'description': '1 '
+E                                                                                                              '= '
+E                                                                                                              'success, '
+E                                                                                                              '0 '
+E                                                                                                              '= '
+E                                                                                                              'application '
+E                                                                                                              'failure; '
+E                                                                                                              'null '
+E                                                                                                              'in '
+E                                                                                                              'Hystrix '
+E                                                                                                              'fallback '
+E                                                                                                              'envelopes',
+E                                                                                               'format': 'int32',
+E                                                                                               'nullable': True},
+E                                                                                    'msg': {'type': 'string',
+E                                                                                            'nullable': True},
+E                                                                                    'data': {'type': 'array',
+E                                                                                             'nullable': True,
+E                                                                                             'items': {'$ref': '#/components/schemas/AdminTrip'}}}},
+E                                           'ValidationErrorResponse': {'required': ['error',
+E                                                                                    'exception',
+E                                                                                    'message',
+E                                                                                    'path',
+E                                                                                    'status',
+E                                                                                    'timestamp'],
+E                                                                       'type': 'object',
+E                                                                       'properties': {'timestamp': {'type': 'integer',
+E                                                                                                    'description': 'Epoch '
+E                                                                                                                   'milliseconds',
+E                                                                                                    'format': 'int64'},
+E                                                                                      'status': {'type': 'integer',
+E                                                                                                 'format': 'int32',
+E                                                                                                 'example': 400},
+E                                                                                      'error': {'type': 'string',
+E                                                                                                'example': 'Bad '
+E                                                                                                           'Request'},
+E                                                                                      'exception': {'type': 'string',
+E                                                                                                    'description': 'Fully '
+E                                                                                                                   'qualified '
+E                                                                                                                   'exception '
+E                                                                                                                   'class, '
+E                                                                                                                   'e.g. '
+E                                                                                                                   'org.springframework.web.bind.MethodArgumentNotValidException '
+E                                                                                                                   'or '
+E                                                                                                                   'org.springframework.http.converter.HttpMessageNotReadableException'},
+E                                                                                      'message': {'type': 'string'},
+E                                                                                      'path': {'type': 'string',
+E                                                                                               'description': 'Request '
+E                                                                                                              'path'},
+E                                                                                      'errors': {'type': 'array',
+E                                                                                                 'description': 'Present '
+E                                                                                                                'only '
+E                                                                                                                'for '
+E                                                                                                                'Bean '
+E                                                                                                                'Validation '
+E                                                                                                                'failures '
+E                                                                                                                '(MethodArgumentNotValidException)',
+E                                                                                                 'items': {'$ref': '#/components/schemas/ValidationFieldError'}}},
+E                                                                       'description': 'Spring '
+E                                                                                      'Boot '
+E                                                                                      'default '
+E                                                                                      'error '
+E                                                                                      'body '
+E                                                                                      'returned '
+E                                                                                      'with '
+E                                                                                      'HTTP '
+E                                                                                      '400'},
+E                                           'ValidationFieldError': {'type': 'object',
+E                                                                    'properties': {'codes': {'type': 'array',
+E                                                                                             'items': {'type': 'string'}},
+E                                                                                   'arguments': {'type': 'array',
+E                                                                                                 'items': {'description': 'Any '
+E                                                                                                                          'JSON '
+E                                                                                                                          'value '
+E                                                                                                                          '(object, '
+E                                                                                                                          'string, '
+E                                                                                                                          'number, '
+E                                                                                                                          'integer '
+E                                                                                                                          'or '
+E                                                                                                                          'boolean)'}},
+E                                                                                   'defaultMessage': {'type': 'string'},
+E                                                                                   'objectName': {'type': 'string'},
+E                                                                                   'field': {'type': 'string'},
+E                                                                                   'rejectedValue': {'description': 'Rejected '
+E                                                                                                                    'value '
+E                                                                                                                    '(any '
+E                                                                                                                    'JSON '
+E                                                                                                                    'type)',
+E                                                                                                     'nullable': True},
+E                                                                                   'bindingFailure': {'type': 'boolean'},
+E                                                                                   'code': {'type': 'string'}},
+E                                                                    'description': 'Serialized '
+E                                                                                   'org.springframework.validation.FieldError'}}}}
+E           
+E           On instance:
+E               {'status': 1,
+E                'msg': 'Success',
+E                'data': [{'tripId': {'type': 'G', 'number': '72265365'},
+E                          'trainTypeId': 't4trv07ae0034dtt',
+E                          'startingStation': 'X t4trv07ae0034d',
+E                          'terminalStation': 'Z t4trv07ae0034d',
+E                          'startingTime': 1894669200000,
+E                          'endTime': 1894687200000,
+E                          'economyClass': 5,
+E                          'confortClass': 3,
+E                          'priceForEconomyClass': 105.0,
+E                          'priceForConfortClass': '375.0'}]}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+________________________________ test_trv_07_b _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffafb24360>
+request = <FixtureRequest for <Function test_trv_07_b>>
+
+    def test_trv_07_b(mongo, request):
+        net = Network(request, mongo, tag("TRV-07-B"))
+        query = search(net)
+        # departureTime omitted: default "now" (an explicit null would yield the bare [] branch).
+        query.pop("departureTime")
+    
+        response = api(S, "POST", TR + "/trips/left", query)
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_travel.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'components': {'schemas': {'AdminTrip': {'properties': {'route': {'$ref': '#/components/schemas/Rout...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'data': [{'confortClass': 3, 'economyClass': 5, 'endTime': 1894687200000, 'priceForConfortClass': '375.0', ...}], 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = <ValidationError: "{'status': 1, 'msg': 'Success', 'data': [{'tripId': {'type': 'G', 'number': '92974549'}, 'trainType...ss': 3, 'priceForEconomyClass': 105.0, 'priceForConfortClass': '375.0'}]} is not valid under any of the given schemas">
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: {'status': 1, 'msg': 'Success', 'data': [{'tripId': {'type': 'G', 'number': '92974549'}, 'trainTypeId': 't4trv07b30511btt', 'startingStation': 'X t4trv07b30511b', 'terminalStation': 'Z t4trv07b30511b', 'startingTime': 1894669200000, 'endTime': 1894687200000, 'economyClass': 5, 'confortClass': 3, 'priceForEconomyClass': 105.0, 'priceForConfortClass': '375.0'}]} is not valid under any of the given schemas
+E           
+E           Failed validating 'oneOf' in schema:
+E               {'oneOf': [{'$ref': '#/components/schemas/TripSearchResponse'},
+E                          {'$ref': '#/components/schemas/TripResponseList'}],
+E                'components': {'schemas': {'TravelInfo': {'required': ['tripId'],
+E                                                          'type': 'object',
+E                                                          'properties': {'tripId': {'type': 'string'},
+E                                                                         'trainTypeId': {'type': 'string'},
+E                                                                         'routeId': {'type': 'string'},
+E                                                                         'startingStationId': {'type': 'string'},
+E                                                                         'stationsId': {'type': 'string'},
+E                                                                         'terminalStationId': {'type': 'string'},
+E                                                                         'startingTime': {'type': 'integer',
+E                                                                                          'description': 'Serialized '
+E                                                                                                         'as '
+E                                                                                                         'epoch '
+E                                                                                                         'milliseconds; '
+E                                                                                                         'on '
+E                                                                                                         'input '
+E                                                                                                         'ISO-8601 '
+E                                                                                                         'date/time '
+E                                                                                                         'strings '
+E                                                                                                         '(e.g. '
+E                                                                                                         '2030-01-15 '
+E                                                                                                         'or '
+E                                                                                                         '2030-01-15T08:00:00.000+0000) '
+E                                                                                                         'are '
+E                                                                                                         'also '
+E                                                                                                         'accepted.',
+E                                                                                          'format': 'int64'},
+E                                                                         'endTime': {'type': 'integer',
+E                                                                                     'description': 'Serialized '
+E                                                                                                    'as '
+E                                                                                                    'epoch '
+E                                                                                                    'milliseconds; '
+E                                                                                                    'on '
+E                                                                                                    'input '
+E                                                                                                    'ISO-8601 '
+E                                                                                                    'date/time '
+E                                                                                                    'strings '
+E                                                                                                    '(e.g. '
+E                                                                                                    '2030-01-15 '
+E                                                                                                    'or '
+E                                                                                                    '2030-01-15T08:00:00.000+0000) '
+E                                                                                                    'are '
+E                                                                                                    'also '
+E                                                                                                    'accepted.',
+E                                                                                     'format': 'int64'}}},
+E                                           'ResponseTrip': {'type': 'object',
+E                                                            'properties': {'status': {'type': 'integer',
+E                                                                                      'description': '1 '
+E                                                                                                     '= '
+E                                                                                                     'success, '
+E                                                                                                     '0 '
+E                                                                                                     '= '
+E                                                                                                     'application '
+E                                                                                                     'failure; '
+E                                                                                                     'null '
+E                                                                                                     'in '
+E                                                                                                     'Hystrix '
+E                                                                                                     'fallback '
+E                                                                                                     'envelopes',
+E                                                                                      'format': 'int32',
+E                                                                                      'nullable': True},
+E                                                                           'msg': {'type': 'string',
+E                                                                                   'nullable': True},
+E                                                                           'data': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Trip'}]},
+E                                                                                              {'type': 'object',
+E                                                                                               'nullable': True,
+E                                                                                               'enum': [None]}]}}},
+E                                           'Trip': {'required': ['endTime',
+E                                                                 'startingStationId',
+E                                                                 'terminalStationId',
+E                                                                 'trainTypeId'],
+E                                                    'type': 'object',
+E                                                    'properties': {'tripId': {'$ref': '#/components/schemas/TripId'},
+E                                                                   'trainTypeId': {'type': 'string'},
+E                                                                   'routeId': {'type': 'string'},
+E                                                                   'startingTime': {'type': 'integer',
+E                                                                                    'format': 'int64'},
+E                                                                   'startingStationId': {'type': 'string'},
+E                                                                   'stationsId': {'type': 'string'},
+E                                                                   'terminalStationId': {'type': 'string'},
+E                                                                   'endTime': {'type': 'integer',
+E                                                                               'format': 'int64'}}},
+E                                           'TripId': {'type': 'object',
+E                                                      'properties': {'type': {'type': 'string',
+E                                                                              'enum': ['G',
+E                                                                                       'D']},
+E                                                                     'number': {'type': 'string'}}},
+E                                           'ResponseVoid': {'type': 'object',
+E                                                            'properties': {'status': {'type': 'integer',
+E                                                                                      'description': '1 '
+E                                                                                                     '= '
+E                                                                                                     'success, '
+E                                                                                                     '0 '
+E                                                                                                     '= '
+E                                                                                                     'application '
+E                                                                                                     'failure; '
+E                                                                                                     'null '
+E                                                                                                     'in '
+E                                                                                                     'Hystrix '
+E                                                                                                     'fallback '
+E                                                                                                     'envelopes',
+E                                                                                      'format': 'int32',
+E                                                                                      'nullable': True},
+E                                                                           'msg': {'type': 'string',
+E                                                                                   'nullable': True},
+E                                                                           'data': {'type': 'object',
+E                                                                                    'nullable': True}}},
+E                                           'ResponseListTrip': {'type': 'object',
+E                                                                'properties': {'status': {'type': 'integer',
+E                                                                                          'description': '1 '
+E                                                                                                         '= '
+E                                                                                                         'success, '
+E                                                                                                         '0 '
+E                                                                                                         '= '
+E                                                                                                         'application '
+E                                                                                                         'failure; '
+E                                                                                                         'null '
+E                                                                                                         'in '
+E                                                                                                         'Hystrix '
+E                                                                                                         'fallback '
+E                                                                                                         'envelopes',
+E                                                                                          'format': 'int32',
+E                                                                                          'nullable': True},
+E                                                                               'msg': {'type': 'string',
+E                                                                                       'nullable': True},
+E                                                                               'data': {'type': 'array',
+E                                                                                        'nullable': True,
+E                                                                                        'items': {'$ref': '#/components/schemas/Trip'}}}},
+E                                           'ResponseString': {'type': 'object',
+E                                                              'properties': {'status': {'type': 'integer',
+E                                                                                        'description': '1 '
+E                                                                                                       '= '
+E                                                                                                       'success, '
+E                                                                                                       '0 '
+E                                                                                                       '= '
+E                                                                                                       'application '
+E                                                                                                       'failure; '
+E                                                                                                       'null '
+E                                                                                                       'in '
+E                                                                                                       'Hystrix '
+E                                                                                                       'fallback '
+E                                                                                                       'envelopes',
+E                                                                                        'format': 'int32',
+E                                                                                        'nullable': True},
+E                                                                             'msg': {'type': 'string',
+E                                                                                     'nullable': True},
+E                                                                             'data': {'type': 'string',
+E                                                                                      'nullable': True}}},
+E                                           'ResponseArrayListArrayListTrip': {'type': 'object',
+E                                                                              'properties': {'status': {'type': 'integer',
+E                                                                                                        'description': '1 '
+E                                                                                                                       '= '
+E                                                                                                                       'success, '
+E                                                                                                                       '0 '
+E                                                                                                                       '= '
+E                                                                                                                       'application '
+E                                                                                                                       'failure; '
+E                                                                                                                       'null '
+E                                                                                                                       'in '
+E                                                                                                                       'Hystrix '
+E                                                                                                                       'fallback '
+E                                                                                                                       'envelopes',
+E                                                                                                        'format': 'int32',
+E                                                                                                        'nullable': True},
+E                                                                                             'msg': {'type': 'string',
+E                                                                                                     'nullable': True},
+E                                                                                             'data': {'type': 'array',
+E                                                                                                      'nullable': True,
+E                                                                                                      'items': {'type': 'array',
+E                                                                                                                'items': {'$ref': '#/components/schemas/Trip'}}}}},
+E                                           'TripInfo': {'required': ['endPlace',
+E                                                                     'startingPlace'],
+E                                                        'type': 'object',
+E                                                        'properties': {'startingPlace': {'minLength': 1,
+E                                                                                         'type': 'string',
+E                                                                                         'description': 'Missing '
+E                                                                                                        'or '
+E                                                                                                        'empty '
+E                                                                                                        'values '
+E                                                                                                        'return '
+E                                                                                                        'a '
+E                                                                                                        'bare '
+E                                                                                                        'empty '
+E                                                                                                        'list'},
+E                                                                       'endPlace': {'minLength': 1,
+E                                                                                    'type': 'string',
+E                                                                                    'description': 'Missing '
+E                                                                                                   'or '
+E                                                                                                   'empty '
+E                                                                                                   'values '
+E                                                                                                   'return '
+E                                                                                                   'a '
+E                                                                                                   'bare '
+E                                                                                                   'empty '
+E                                                                                                   'list'},
+E                                                                       'departureTime': {'type': 'integer',
+E                                                                                         'description': 'Defaults '
+E                                                                                                        'to '
+E                                                                                                        'the '
+E                                                                                                        'current '
+E                                                                                                        'time '
+E                                                                                                        'when '
+E                                                                                                        'absent. '
+E                                                                                                        'Serialized '
+E                                                                                                        'as '
+E                                                                                                        'epoch '
+E                                                                                                        'milliseconds; '
+E                                                                                                        'ISO-8601 '
+E                                                                                                        'strings '
+E                                                                                                        'are '
+E                                                                                                        'also '
+E                                                                                                        'accepted '
+E                                                                                                        'on '
+E                                                                                                        'input.',
+E                                                                                         'format': 'int64'}}},
+E                                           'TripResponse': {'type': 'object',
+E                                                            'properties': {'tripId': {'$ref': '#/components/schemas/TripId'},
+E                                                                           'trainTypeId': {'type': 'string'},
+E                                                                           'startingStation': {'type': 'string'},
+E                                                                           'terminalStation': {'type': 'string'},
+E                                                                           'startingTime': {'type': 'integer',
+E                                                                                            'format': 'int64'},
+E                                                                           'endTime': {'type': 'integer',
+E                                                                                       'format': 'int64'},
+E                                                                           'economyClass': {'type': 'integer',
+E                                                                                            'format': 'int32'},
+E                                                                           'confortClass': {'type': 'integer',
+E                                                                                            'format': 'int32'},
+E                                                                           'priceForEconomyClass': {'type': 'string'},
+E                                                                           'priceForConfortClass': {'type': 'string'}}},
+E                                           'TripSearchResponse': {'type': 'object',
+E                                                                  'properties': {'status': {'type': 'integer',
+E                                                                                            'description': '1 '
+E                                                                                                           '= '
+E                                                                                                           'success, '
+E                                                                                                           '0 '
+E                                                                                                           '= '
+E                                                                                                           'application '
+E                                                                                                           'failure; '
+E                                                                                                           'null '
+E                                                                                                           'in '
+E                                                                                                           'Hystrix '
+E                                                                                                           'fallback '
+E                                                                                                           'envelopes',
+E                                                                                            'format': 'int32',
+E                                                                                            'nullable': True},
+E                                                                                 'msg': {'type': 'string',
+E                                                                                         'nullable': True},
+E                                                                                 'data': {'type': 'array',
+E                                                                                          'nullable': True,
+E                                                                                          'items': {'$ref': '#/components/schemas/TripResponse'}}}},
+E                                           'TripResponseList': {'type': 'array',
+E                                                                'items': {'$ref': '#/components/schemas/TripResponse'}},
+E                                           'TripAllDetailInfo': {'required': ['from',
+E                                                                              'to',
+E                                                                              'travelDate',
+E                                                                              'tripId'],
+E                                                                 'type': 'object',
+E                                                                 'properties': {'tripId': {'type': 'string'},
+E                                                                                'travelDate': {'type': 'integer',
+E                                                                                               'description': 'Serialized '
+E                                                                                                              'as '
+E                                                                                                              'epoch '
+E                                                                                                              'milliseconds; '
+E                                                                                                              'on '
+E                                                                                                              'input '
+E                                                                                                              'ISO-8601 '
+E                                                                                                              'date/time '
+E                                                                                                              'strings '
+E                                                                                                              '(e.g. '
+E                                                                                                              '2030-01-15 '
+E                                                                                                              'or '
+E                                                                                                              '2030-01-15T08:00:00.000+0000) '
+E                                                                                                              'are '
+E                                                                                                              'also '
+E                                                                                                              'accepted.',
+E                                                                                               'format': 'int64'},
+E                                                                                'from': {'type': 'string'},
+E                                                                                'to': {'type': 'string'}}},
+E                                           'ResponseTripAllDetail': {'type': 'object',
+E                                                                     'properties': {'status': {'type': 'integer',
+E                                                                                               'description': '1 '
+E                                                                                                              '= '
+E                                                                                                              'success, '
+E                                                                                                              '0 '
+E                                                                                                              '= '
+E                                                                                                              'application '
+E                                                                                                              'failure; '
+E                                                                                                              'null '
+E                                                                                                              'in '
+E                                                                                                              'Hystrix '
+E                                                                                                              'fallback '
+E                                                                                                              'envelopes',
+E                                                                                               'format': 'int32',
+E                                                                                               'nullable': True},
+E                                                                                    'msg': {'type': 'string',
+E                                                                                            'nullable': True},
+E                                                                                    'data': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TripAllDetail'}]},
+E                                                                                                       {'type': 'object',
+E                                                                                                        'nullable': True,
+E                                                                                                        'enum': [None]}]}}},
+E                                           'TripAllDetail': {'type': 'object',
+E                                                             'properties': {'tripResponse': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TripResponse'}]},
+E                                                                                                       {'type': 'object',
+E                                                                                                        'nullable': True,
+E                                                                                                        'enum': [None]}]},
+E                                                                            'trip': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Trip'}]},
+E                                                                                               {'type': 'object',
+E                                                                                                'nullable': True,
+E                                                                                                'enum': [None]}]}}},
+E                                           'ResponseTrainType': {'type': 'object',
+E                                                                 'properties': {'status': {'type': 'integer',
+E                                                                                           'description': '1 '
+E                                                                                                          '= '
+E                                                                                                          'success, '
+E                                                                                                          '0 '
+E                                                                                                          '= '
+E                                                                                                          'application '
+E                                                                                                          'failure; '
+E                                                                                                          'null '
+E                                                                                                          'in '
+E                                                                                                          'Hystrix '
+E                                                                                                          'fallback '
+E                                                                                                          'envelopes',
+E                                                                                           'format': 'int32',
+E                                                                                           'nullable': True},
+E                                                                                'msg': {'type': 'string',
+E                                                                                        'nullable': True},
+E                                                                                'data': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TrainType'}]},
+E                                                                                                   {'type': 'object',
+E                                                                                                    'nullable': True,
+E                                                                                                    'enum': [None]}]}}},
+E                                           'TrainType': {'type': 'object',
+E                                                         'properties': {'id': {'type': 'string'},
+E                                                                        'economyClass': {'type': 'integer',
+E                                                                                         'format': 'int32'},
+E                                                                        'confortClass': {'type': 'integer',
+E                                                                                         'format': 'int32'},
+E                                                                        'averageSpeed': {'type': 'integer',
+E                                                                                         'format': 'int32'}}},
+E                                           'ResponseRoute': {'type': 'object',
+E                                                             'properties': {'status': {'type': 'integer',
+E                                                                                       'description': '1 '
+E                                                                                                      '= '
+E                                                                                                      'success, '
+E                                                                                                      '0 '
+E                                                                                                      '= '
+E                                                                                                      'application '
+E                                                                                                      'failure; '
+E                                                                                                      'null '
+E                                                                                                      'in '
+E                                                                                                      'Hystrix '
+E                                                                                                      'fallback '
+E                                                                                                      'envelopes',
+E                                                                                       'format': 'int32',
+E                                                                                       'nullable': True},
+E                                                                            'msg': {'type': 'string',
+E                                                                                    'nullable': True},
+E                                                                            'data': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/Route'}]},
+E                                                                                               {'type': 'object',
+E                                                                                                'nullable': True,
+E                                                                                                'enum': [None]}]}}},
+E                                           'Route': {'type': 'object',
+E                                                     'properties': {'id': {'type': 'string'},
+E                                                                    'stations': {'type': 'array',
+E                                                                                 'items': {'type': 'string'}},
+E                                                                    'distances': {'type': 'array',
+E                                                                                  'items': {'type': 'integer',
+E                                                                                            'format': 'int32'}},
+E                                                                    'startStationId': {'type': 'string'},
+E                                                                    'terminalStationId': {'type': 'string'}}},
+E                                           'AdminTrip': {'type': 'object',
+E                                                         'properties': {'trip': {'$ref': '#/components/schemas/Trip'},
+E                                                                        'trainType': {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TrainType'}]},
+E                                                                                                {'type': 'object',
+E                                                                                                 'nullable': True,
+E                                                                                                 'enum': [None]}]},
+E                                                                        'route': {'$ref': '#/components/schemas/Route'}}},
+E                                           'ResponseListAdminTrip': {'type': 'object',
+E                                                                     'properties': {'status': {'type': 'integer',
+E                                                                                               'description': '1 '
+E                                                                                                              '= '
+E                                                                                                              'success, '
+E                                                                                                              '0 '
+E                                                                                                              '= '
+E                                                                                                              'application '
+E                                                                                                              'failure; '
+E                                                                                                              'null '
+E                                                                                                              'in '
+E                                                                                                              'Hystrix '
+E                                                                                                              'fallback '
+E                                                                                                              'envelopes',
+E                                                                                               'format': 'int32',
+E                                                                                               'nullable': True},
+E                                                                                    'msg': {'type': 'string',
+E                                                                                            'nullable': True},
+E                                                                                    'data': {'type': 'array',
+E                                                                                             'nullable': True,
+E                                                                                             'items': {'$ref': '#/components/schemas/AdminTrip'}}}},
+E                                           'ValidationErrorResponse': {'required': ['error',
+E                                                                                    'exception',
+E                                                                                    'message',
+E                                                                                    'path',
+E                                                                                    'status',
+E                                                                                    'timestamp'],
+E                                                                       'type': 'object',
+E                                                                       'properties': {'timestamp': {'type': 'integer',
+E                                                                                                    'description': 'Epoch '
+E                                                                                                                   'milliseconds',
+E                                                                                                    'format': 'int64'},
+E                                                                                      'status': {'type': 'integer',
+E                                                                                                 'format': 'int32',
+E                                                                                                 'example': 400},
+E                                                                                      'error': {'type': 'string',
+E                                                                                                'example': 'Bad '
+E                                                                                                           'Request'},
+E                                                                                      'exception': {'type': 'string',
+E                                                                                                    'description': 'Fully '
+E                                                                                                                   'qualified '
+E                                                                                                                   'exception '
+E                                                                                                                   'class, '
+E                                                                                                                   'e.g. '
+E                                                                                                                   'org.springframework.web.bind.MethodArgumentNotValidException '
+E                                                                                                                   'or '
+E                                                                                                                   'org.springframework.http.converter.HttpMessageNotReadableException'},
+E                                                                                      'message': {'type': 'string'},
+E                                                                                      'path': {'type': 'string',
+E                                                                                               'description': 'Request '
+E                                                                                                              'path'},
+E                                                                                      'errors': {'type': 'array',
+E                                                                                                 'description': 'Present '
+E                                                                                                                'only '
+E                                                                                                                'for '
+E                                                                                                                'Bean '
+E                                                                                                                'Validation '
+E                                                                                                                'failures '
+E                                                                                                                '(MethodArgumentNotValidException)',
+E                                                                                                 'items': {'$ref': '#/components/schemas/ValidationFieldError'}}},
+E                                                                       'description': 'Spring '
+E                                                                                      'Boot '
+E                                                                                      'default '
+E                                                                                      'error '
+E                                                                                      'body '
+E                                                                                      'returned '
+E                                                                                      'with '
+E                                                                                      'HTTP '
+E                                                                                      '400'},
+E                                           'ValidationFieldError': {'type': 'object',
+E                                                                    'properties': {'codes': {'type': 'array',
+E                                                                                             'items': {'type': 'string'}},
+E                                                                                   'arguments': {'type': 'array',
+E                                                                                                 'items': {'description': 'Any '
+E                                                                                                                          'JSON '
+E                                                                                                                          'value '
+E                                                                                                                          '(object, '
+E                                                                                                                          'string, '
+E                                                                                                                          'number, '
+E                                                                                                                          'integer '
+E                                                                                                                          'or '
+E                                                                                                                          'boolean)'}},
+E                                                                                   'defaultMessage': {'type': 'string'},
+E                                                                                   'objectName': {'type': 'string'},
+E                                                                                   'field': {'type': 'string'},
+E                                                                                   'rejectedValue': {'description': 'Rejected '
+E                                                                                                                    'value '
+E                                                                                                                    '(any '
+E                                                                                                                    'JSON '
+E                                                                                                                    'type)',
+E                                                                                                     'nullable': True},
+E                                                                                   'bindingFailure': {'type': 'boolean'},
+E                                                                                   'code': {'type': 'string'}},
+E                                                                    'description': 'Serialized '
+E                                                                                   'org.springframework.validation.FieldError'}}}}
+E           
+E           On instance:
+E               {'status': 1,
+E                'msg': 'Success',
+E                'data': [{'tripId': {'type': 'G', 'number': '92974549'},
+E                          'trainTypeId': 't4trv07b30511btt',
+E                          'startingStation': 'X t4trv07b30511b',
+E                          'terminalStation': 'Z t4trv07b30511b',
+E                          'startingTime': 1894669200000,
+E                          'endTime': 1894687200000,
+E                          'economyClass': 5,
+E                          'confortClass': 3,
+E                          'priceForEconomyClass': 105.0,
+E                          'priceForConfortClass': '375.0'}]}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+________________________________ test_trv_08_a _________________________________
+
+mongo = <function mongo.<locals>.database at 0xffffafb24360>
+request = <FixtureRequest for <Function test_trv_08_a>>
+
+    def test_trv_08_a(mongo, request):
+        net = Network(request, mongo, tag("TRV-08-A"))
+    
+        response = api(S, "POST", TR + "/trip_detail", detail(net))
+    
+        assert response.status_code == 200
+>       validate_response(S, response)
+
+tests/test_travel.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contract.py:108: in validate_response
+    ).validate(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Validator(schema={'$ref': '#/components...TripAllDetail', 'components': {'schemas': {'AdminTrip': {'properties': {'rou...'email', 'float', 'idn-email', 'idn-hostname', 'int32', 'int64', 'ipv4', 'ipv6', 'password', 'regex', 'time', 'uuid']>)
+args = ({'data': {'trip': {'endTime': 1894687200000, 'routeId': 't4-3e9dc691-e529-4e51-863b-e31ef887a585', 'startingStationId..., 'economyClass': 5, 'endTime': 1894687200000, 'priceForConfortClass': '375.0', ...}}, 'msg': 'Success', 'status': 1},)
+kwargs = {}
+error = <ValidationError: "{'tripResponse': {'tripId': {'type': 'G', 'number': '27459913'}, 'trainTypeId': 't4trv08adda0e3tt',...0e3y', 'terminalStationId': 't4trv08adda0e3z', 'endTime': 1894687200000}} is not valid under any of the given schemas">
+
+    def validate(self, *args, **kwargs):
+        for error in self.iter_errors(*args, **kwargs):
+>           raise error
+E           jsonschema.exceptions.ValidationError: {'tripResponse': {'tripId': {'type': 'G', 'number': '27459913'}, 'trainTypeId': 't4trv08adda0e3tt', 'startingStation': 'X t4trv08adda0e3', 'terminalStation': 'Z t4trv08adda0e3', 'startingTime': 1894669200000, 'endTime': 1894687200000, 'economyClass': 5, 'confortClass': 3, 'priceForEconomyClass': 105.0, 'priceForConfortClass': '375.0'}, 'trip': {'tripId': {'type': 'G', 'number': '27459913'}, 'trainTypeId': 't4trv08adda0e3tt', 'routeId': 't4-3e9dc691-e529-4e51-863b-e31ef887a585', 'startingTime': 1894669200000, 'startingStationId': 't4trv08adda0e3x', 'stationsId': 't4trv08adda0e3y', 'terminalStationId': 't4trv08adda0e3z', 'endTime': 1894687200000}} is not valid under any of the given schemas
+E           
+E           Failed validating 'anyOf' in schema['properties']['data']:
+E               {'anyOf': [{'allOf': [{'$ref': '#/components/schemas/TripAllDetail'}]},
+E                          {'type': 'object', 'nullable': True, 'enum': [None]}]}
+E           
+E           On instance['data']:
+E               {'tripResponse': {'tripId': {'type': 'G', 'number': '27459913'},
+E                                 'trainTypeId': 't4trv08adda0e3tt',
+E                                 'startingStation': 'X t4trv08adda0e3',
+E                                 'terminalStation': 'Z t4trv08adda0e3',
+E                                 'startingTime': 1894669200000,
+E                                 'endTime': 1894687200000,
+E                                 'economyClass': 5,
+E                                 'confortClass': 3,
+E                                 'priceForEconomyClass': 105.0,
+E                                 'priceForConfortClass': '375.0'},
+E                'trip': {'tripId': {'type': 'G', 'number': '27459913'},
+E                         'trainTypeId': 't4trv08adda0e3tt',
+E                         'routeId': 't4-3e9dc691-e529-4e51-863b-e31ef887a585',
+E                         'startingTime': 1894669200000,
+E                         'startingStationId': 't4trv08adda0e3x',
+E                         'stationsId': 't4trv08adda0e3y',
+E                         'terminalStationId': 't4trv08adda0e3z',
+E                         'endTime': 1894687200000}}
+
+/usr/local/lib/python3.12/site-packages/jsonschema/validators.py:451: ValidationError
+------- generated xml file: /experiment/results/M001/tests/C/2/junit.xml -------
+=========================== short test summary info ============================
+FAILED tests/test_travel.py::test_trv_07_a - jsonschema.exceptions.Validation...
+FAILED tests/test_travel.py::test_trv_07_b - jsonschema.exceptions.Validation...
+FAILED tests/test_travel.py::test_trv_08_a - jsonschema.exceptions.Validation...
+3 failed, 8 passed in 0.83s

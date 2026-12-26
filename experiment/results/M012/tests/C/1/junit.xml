@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.124" timestamp="2026-12-25T21:15:32.016088+00:00" hostname="cc8a18aa5aa6"><testcase classname="tests.test_order" name="test_ord_12_a" time="0.009"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code">mongo = &lt;function mongo.&lt;locals&gt;.database at 0xffff7db90e00&gt;
+request = &lt;FixtureRequest for &lt;Function test_ord_12_a&gt;&gt;
+
+    def test_ord_12_a(mongo, request):
+        created, _ = own_order(request, mongo, tag("ORD-12-A"), price="123.45")
+    
+        response = api(S, "GET", f"{BASE}/price/{created['id']}")
+    
+&gt;       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400]&gt;.status_code
+
+tests/test_order.py:660: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_ord_12_c" time="0.003"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code">def test_ord_12_c():
+        response = api(S, "GET", f"{BASE}/price/{uuid.uuid4()}")
+    
+&gt;       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400]&gt;.status_code
+
+tests/test_order.py:671: AssertionError</failure></testcase></testsuite></testsuites>
